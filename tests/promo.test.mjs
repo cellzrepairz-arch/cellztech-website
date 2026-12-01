@@ -6,7 +6,7 @@ import handler from '../api/promo.js';
 import * as core from '../lib/promo-core.js';
 
 const RealDate = Date;
-const NOW = RealDate.parse('2026-11-15T12:00:00Z');
+const NOW = RealDate.parse('2026-12-15T12:00:00Z');
 globalThis.Date = class extends RealDate { constructor(...args) { super(...(args.length ? args : [NOW])); } static now() { return NOW; } };
 const originalFetch = globalThis.fetch;
 const oldEnv = { ...process.env };
@@ -14,8 +14,8 @@ const ADMIN = 'unit-test-only-not-a-real-secret';
 const ID = '11111111-1111-4111-8111-111111111111';
 const NONCE = '22222222-2222-4222-8222-222222222222';
 const REQUEST = '33333333-3333-4333-8333-333333333333';
-const CODE = 'NOV10-ABCDEF123456';
-let calls, emailCalls, dbFailure, mailFailure, rateAllowed, rpcResult, rows, preferenceResult, redeemedResult;
+const CODE = 'DEC10-ABCDEF123456';
+let calls, emailCalls, dbFailure, mailFailure, rateAllowed, rpcResult, rows, preferenceResult, redeemedResult, healthResult;
 function record(overrides = {}) { return { id: ID, email: 'owner@example.com', language: 'en', coupon_code: CODE, status: 'pending', marketing_opt_in: true, consent_nonce: NONCE, created_at: new Date().toISOString(), last_email_attempt_at: new Date().toISOString(), email_status: 'not_sent', ...overrides }; }
 function response(body, status = 200) { return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } }); }
 function request(action, { method = 'GET', body, headers, query } = {}) { return { method, body, headers: { origin: 'https://cellztech.com', ...(headers || {}) }, query: { action, ...(query || {}) }, socket: { remoteAddress: '192.0.2.1' } }; }
@@ -38,13 +38,14 @@ beforeEach(() => {
   delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
   calls=[];emailCalls=[];dbFailure=false;mailFailure=false;rateAllowed=true;
   rpcResult={record:record(),isNew:true,isReplay:false,shouldSend:true};rows=[];preferenceResult=true;redeemedResult=true;
+  healthResult={ready:true,schemaVersion:core.VERSION,campaignId:'repair-email-2026-12',signupStart:'2026-12-01T00:00:00-06:00',signupEnd:'2027-01-01T00:00:00-06:00'};
   globalThis.fetch=async (url, init={}) => {
     const parsed=new URL(url); const body=init.body ? JSON.parse(init.body) : undefined;
     if(parsed.hostname==='api.resend.com') { emailCalls.push({url,init,body}); return mailFailure ? response({message:'testing restriction'},403) : response({id:'test-email-id'}); }
     assert.equal(parsed.hostname,'unit-test.invalid','No unexpected external requests');
     calls.push({url,init,body});
     if(dbFailure) return response({message:'DO_NOT_EXPOSE_owner@example.com'},503);
-    if(parsed.pathname.endsWith('/rpc/cellztech_promo_ready')) return response({ready:true,schemaVersion:core.VERSION});
+    if(parsed.pathname.endsWith('/rpc/cellztech_promo_ready')) return response(healthResult);
     if(parsed.pathname.endsWith('/rpc/cellztech_promo_rate_limit')) return response(rateAllowed);
     if(parsed.pathname.endsWith('/rpc/cellztech_promo_signup_v2')) return response(rpcResult);
     if(parsed.pathname.endsWith('/rpc/cellztech_promo_preference')) return response(preferenceResult);
@@ -55,11 +56,11 @@ beforeEach(() => {
 });
 after(() => { globalThis.fetch=originalFetch; globalThis.Date=RealDate; for(const key of Object.keys(process.env)) if(!(key in oldEnv)) delete process.env[key]; Object.assign(process.env,oldEnv); });
 
-test('campaign uses November boundaries across DST, including entire Nov 30',()=>{
-  assert.equal(core.activeCampaign(RealDate.parse('2026-11-01T04:59:59Z')),false);
-  assert.equal(core.activeCampaign(RealDate.parse('2026-11-01T05:00:00Z')),true);
-  assert.equal(core.activeCampaign(RealDate.parse('2026-12-01T05:59:59Z')),true);
-  assert.equal(core.activeCampaign(RealDate.parse('2026-12-01T06:00:00Z')),false);
+test('campaign covers December 1 through December 31 in Chicago',()=>{
+  assert.equal(core.activeCampaign(RealDate.parse('2026-12-01T05:59:59Z')),false);
+  assert.equal(core.activeCampaign(RealDate.parse('2026-12-01T06:00:00Z')),true);
+  assert.equal(core.activeCampaign(RealDate.parse('2027-01-01T05:59:59Z')),true);
+  assert.equal(core.activeCampaign(RealDate.parse('2027-01-01T06:00:00Z')),false);
 });
 test('all four public and email translations have identical complete keys',()=>{ const keys=Object.keys(core.copy.en).sort();for(const lang of ['en','pl','es','uk']) {assert.deepEqual(Object.keys(core.copy[lang]).sort(),keys);for(const s of Object.values(core.copy[lang])) assert.equal(typeof s,'string');} });
 test('ready status tests the new schema without revealing configuration',async()=>{const r=await invoke(request('status'));assert.deepEqual(r.body,{ok:true,ready:true,active:true});assert(!JSON.stringify(r.body).includes('key'));});
@@ -171,7 +172,7 @@ test('untrusted origins cannot access diagnostics even with an admin header', as
   assert.equal(calls.length,0);
 });
 
-test('November signup can safely resume an existing September coupon',async()=>{rpcResult={record:record({coupon_code:'BTS10-ABCDEF123456'}),isNew:false,isReplay:true,shouldSend:false};const r=await invoke(signup());assert.equal(r.statusCode,200);assert.equal(r.body.code,'BTS10-ABCDEF123456');assert.equal(emailCalls.length,0);});
+test('December signup can safely resume an existing September coupon',async()=>{rpcResult={record:record({coupon_code:'BTS10-ABCDEF123456'}),isNew:false,isReplay:true,shouldSend:false};const r=await invoke(signup());assert.equal(r.statusCode,200);assert.equal(r.body.code,'BTS10-ABCDEF123456');assert.equal(emailCalls.length,0);});
 
 // Coupon delivery is a requested transactional message, not automatic marketing consent.
 for (const lang of ['en','pl','es','uk']) test(`${lang}: marketing opt-in is optional and never implied by coupon signup`,async()=>{
@@ -203,4 +204,41 @@ test('an opted-out existing customer receives no confirmation invitation in a co
   rpcResult={record:record({status:'unsubscribed',marketing_opt_in:false}),isNew:false,isReplay:false,shouldSend:true};
   const r=await invoke(signup({marketingOptIn:false}));assert.equal(r.statusCode,200);assert.equal(r.body.code,undefined);
   assert(!emailCalls[0].body.html.includes('action=confirm'));
+});
+
+// A compatible November schema is not proof that December signup is installed.
+test('November-only readiness never enables December signup or sends email', async () => {
+  healthResult={ready:true,schemaVersion:core.VERSION};
+  const status=await invoke(request('status'));
+  assert.deepEqual(status.body,{ok:true,ready:false,active:true});
+  const signupResult=await invoke(signup());
+  assert.equal(signupResult.statusCode,503);
+  assert.equal(emailCalls.length,0);
+  assert(!calls.some(x=>x.url.endsWith('cellztech_promo_signup_v2')));
+  assert(!calls.some(x=>x.url.endsWith('cellztech_promo_rate_limit')));
+});
+for(const patch of [
+  {campaignId:'repair-email-2026-11'},
+  {signupStart:'2026-11-01T00:00:00-05:00'},
+  {signupEnd:'2026-12-01T00:00:00-06:00'},
+  {signupEnd:'invalid'}
+]) test(`mismatched campaign readiness fails closed: ${JSON.stringify(patch)}`,async()=>{
+  Object.assign(healthResult,patch);
+  const r=await invoke(admin('diagnostics'));
+  assert.equal(r.body.ready,false);
+  assert.equal(r.body.status,'setup_required');
+  assert(r.body.message.includes('december_coupon.sql'));
+  assert.equal(emailCalls.length,0);
+});
+test('readiness accepts equivalent UTC calendar boundaries',async()=>{
+  healthResult.signupStart='2026-12-01T06:00:00Z';
+  healthResult.signupEnd='2027-01-01T06:00:00Z';
+  assert.equal((await invoke(request('status'))).body.ready,true);
+});
+test('existing November coupons survive the December campaign change',async()=>{
+  rpcResult={record:record({coupon_code:'NOV10-ABCDEF123456'}),isNew:false,isReplay:true,shouldSend:false};
+  const r=await invoke(signup());
+  assert.equal(r.statusCode,200);
+  assert.equal(r.body.code,'NOV10-ABCDEF123456');
+  assert.equal(emailCalls.length,0);
 });

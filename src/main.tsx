@@ -3137,6 +3137,7 @@ function App() {
       <Header page={page} setPage={setPage} lang={lang} setLang={setLang} />
       <PageDetail page={page} lang={lang} />
       <Footer lang={lang} />
+      {!['home', 'repairs', 'book', 'sim', 'admin'].includes(page) && <RepairCoupon lang={lang} dialogOnly navigatePath={goToPath} />}
     </>
   );
 }

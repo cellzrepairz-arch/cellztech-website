@@ -1,9 +1,11 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Gift, Phone, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Gift, Phone, ShieldCheck, Smartphone, Wrench, X } from 'lucide-react';
 import campaign from '../shared/campaign.json';
 import couponCopy from '../shared/coupon-copy.json';
 import { RepairCouponForm } from './RepairCouponForm';
 import { useRepairOffer } from './useRepairOffer';
+import { welcomeCopy } from './welcome-copy';
+import { WelcomeUltraForm } from './WelcomeUltraForm';
 import { DISMISS_KEY, CLAIM_KEY, CODE_KEY, readPreference as readLocal, writePreference as writeLocal, validCouponCode } from '../shared/coupon-presentation';
 
 type CouponLanguage = 'en' | 'pl' | 'es' | 'uk';
@@ -30,13 +32,16 @@ function CouponSupport({ t, checking, onRetry, onBook }: {
   </div>;
 }
 
-export function RepairCoupon({ lang, navigatePath, compact = false, initialEmail = '' }: { lang: CouponLanguage; navigatePath: (path: string) => void; compact?: boolean; initialEmail?: string }) {
+export function RepairCoupon({ lang, navigatePath, compact = false, dialogOnly = false, initialEmail = '' }: { lang: CouponLanguage; navigatePath: (path: string) => void; compact?: boolean; dialogOnly?: boolean; initialEmail?: string }) {
   const t = couponCopy[lang];
+  const w = welcomeCopy[lang];
   const id = React.useId();
   const ticketRef = React.useRef<HTMLButtonElement>(null);
   const dialogRef = React.useRef<HTMLDialogElement>(null);
   const emailRef = React.useRef<HTMLInputElement>(null);
   const successRef = React.useRef<HTMLHeadingElement>(null);
+  const welcomeTitleRef = React.useRef<HTMLHeadingElement>(null);
+  const autoShownRef = React.useRef(false);
   const openerRef = React.useRef<HTMLElement | null>(null);
   const requestRef = React.useRef('');
   const sendingRef = React.useRef(false);
@@ -46,10 +51,12 @@ export function RepairCoupon({ lang, navigatePath, compact = false, initialEmail
   const [checking, setChecking] = React.useState(true);
   const [active, setActive] = React.useState(() => Date.now() >= START && Date.now() < END);
   const [open, setOpen] = React.useState(false);
+  const [choice, setChoice] = React.useState<'repair' | 'ultra'>('repair');
   const [email, setEmail] = React.useState(initialEmail);
   const [consent, setConsent] = React.useState(false);
   const [website, setWebsite] = React.useState('');
   const [saving, setSaving] = React.useState(false);
+  const [ultraSaving, setUltraSaving] = React.useState(false);
   const [error, setError] = React.useState('');
   const [copyStatus, setCopyStatus] = React.useState('');
   const [result, setResult] = React.useState<CouponResult | null>(() => {
@@ -58,7 +65,20 @@ export function RepairCoupon({ lang, navigatePath, compact = false, initialEmail
     return validCouponCode(code) ? { ok: true, code, emailStatus: 'saved' } : null;
   });
 
-  const nudge = useRepairOffer(!compact && ready === true && active && !result && !open);
+  const arrivalOffer = useRepairOffer(!compact && active && !result && !open);
+
+  React.useEffect(() => {
+    if (!arrivalOffer || open || autoShownRef.current) return;
+    autoShownRef.current = true;
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // One invitation per dismissal period; it does not reappear on each page.
+    writeLocal(DISMISS_KEY, String(Date.now()));
+    dialogRef.current?.showModal();
+    setOpen(true);
+    // Focus the heading, avoiding an unsolicited mobile keyboard.
+    welcomeTitleRef.current?.focus({ preventScroll: true });
+    couponEvent('december_welcome_open', lang);
+  }, [arrivalOffer, open, lang]);
 
   const checkAvailability = React.useCallback(async () => {
     if (statusControllerRef.current) return;
@@ -144,6 +164,7 @@ export function RepairCoupon({ lang, navigatePath, compact = false, initialEmail
   }
   function openCoupon(event: React.MouseEvent<HTMLButtonElement>) {
     openerRef.current = event.currentTarget;
+    setChoice('repair');
     dismissNudge();
     setCopyStatus('');
     dialogRef.current?.showModal();
@@ -227,8 +248,8 @@ export function RepairCoupon({ lang, navigatePath, compact = false, initialEmail
 
   if (!active && !result) return null;
   return (
-    <section id="repair-offer" className={`septCouponSection${compact ? ' couponCompact' : ''}`} aria-labelledby={`${id}-heading`}>
-      <div className="wrap">
+    <section id="repair-offer" className={`septCouponSection${compact ? ' couponCompact' : ''}${dialogOnly ? ' welcomeDialogOnly' : ''}`} aria-labelledby={dialogOnly ? undefined : `${id}-heading`}>
+      {!dialogOnly && <div className="wrap">
         <div className={`septCouponTicket${ready === false && !result ? ' couponNeedsHelp' : ''}`}>
           <div className="septCouponAmount" aria-label={t.percentLabel}><strong>10<span>%</span></strong><span>{t.off}</span></div>
           <div className="septCouponTicketCopy"><span>{t.eyebrow}</span><h2 id={`${id}-heading`}>{t.title}</h2><p>{t.intro}</p></div>
@@ -239,25 +260,22 @@ export function RepairCoupon({ lang, navigatePath, compact = false, initialEmail
             <details className="couponInlineTerms"><summary><ShieldCheck size={14} aria-hidden="true" />{t.termsTitle}</summary><p>{t.terms}</p></details>
           </div>
         </div>
-      </div>
-      {nudge && !open && <aside className="repairOfferCard" aria-label={t.percentLabel} onKeyDown={(event)=>{if(event.key==='Escape' && !saving) dismissNudge();}}>
-        <div className="repairOfferDesktop">
-          <div className="repairOfferTop"><span className="repairOfferIcon"><Gift size={21} aria-hidden="true" /></span><span>{t.nudgeTag}</span></div>
-          <h2>{t.nudgeTitle}</h2><p className="repairOfferValue"><strong>10<span>%</span></strong><span>{t.off}</span></p>
-          <p className="repairOfferIntro">{t.nudgeText}</p>
-          <RepairCouponForm t={t} id={`${id}-card`} surface="card" email={email} consent={consent} website={website} saving={saving} error={error}
-            onEmail={(value)=>{setEmail(value);setError('');requestRef.current='';}} onConsent={(value)=>{setConsent(value);requestRef.current='';}} onWebsite={setWebsite} onSubmit={event=>void submit(event)} />
-          <button type="button" className="repairOfferTerms" onClick={openCoupon}>{t.termsTitle}<ArrowRight size={13} aria-hidden="true" /></button>
-        </div>
-        <button type="button" className="repairOfferMobile" onClick={openCoupon}><span className="repairOfferIcon"><Gift size={22} aria-hidden="true" /></span><span><strong>{t.nudgeMobile}</strong><span>{t.nudgeMobileDetail}</span></span><ArrowRight size={18} aria-hidden="true" /></button>
-        <button type="button" className="septCouponClose" onClick={dismissNudge} aria-label={t.close} disabled={saving}><X size={19} aria-hidden="true" /></button>
-      </aside>}
-      <dialog ref={dialogRef} className="septCouponDialog" aria-labelledby={`${id}-title`} onClose={onClosed} onKeyDown={keepDialogFocus}
+      </div>}
+      <dialog ref={dialogRef} className={`septCouponDialog${compact ? '' : ' welcomeDialog'}`} aria-labelledby={`${id}-title`} onClose={onClosed} onKeyDown={keepDialogFocus}
         onClick={(event) => { if (event.target === event.currentTarget) { const r = event.currentTarget.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeCoupon(); } }}>
         <div className="septCouponDialogInner">
-          <button className="septCouponClose" type="button" onClick={closeCoupon} aria-label={t.close}><X size={22} /></button>
-          <span className="septCouponDialogBadge"><Gift size={16} aria-hidden="true" />{t.eyebrow}</span>
-          {result?.ok ? <div className="septCouponSuccess">
+          <button className="septCouponClose" type="button" onClick={closeCoupon} aria-label={compact ? t.close : w.close}><X size={22} /></button>
+          <span className="septCouponDialogBadge"><Gift size={16} aria-hidden="true" />{compact ? t.eyebrow : w.tag}</span>
+          {!compact && !(result?.ok && choice === 'repair') && <>
+            <h2 id={`${id}-title`} ref={welcomeTitleRef} tabIndex={-1}>{w.title}</h2><p className="welcomeIntro">{w.intro}</p>
+            <div className="welcomeChoices" role="group" aria-label={w.choice}>
+              <button type="button" aria-pressed={choice === 'repair'} disabled={saving || ultraSaving} onClick={() => setChoice('repair')}><Wrench size={20} aria-hidden="true" /><span>{w.repair}</span></button>
+              <button type="button" aria-pressed={choice === 'ultra'} disabled={saving || ultraSaving} onClick={() => setChoice('ultra')}><Smartphone size={20} aria-hidden="true" /><span>{w.ultra}</span></button>
+            </div>
+            <a className="welcomeUltraLink" href="/ultra-mobile" onClick={closeCoupon}>{w.what}</a>
+          </>}
+          {!compact && <div hidden={choice !== 'ultra'}><WelcomeUltraForm lang={lang} id={`${id}-ultra`} onDone={closeCoupon} onBusyChange={setUltraSaving} /><p className="welcomeSmallPrint welcomeScope">{w.switchNote}</p><button type="button" className="septCouponTextButton" onClick={closeCoupon}>{t.notNow}</button></div>}
+          {(compact || choice === 'repair') && (result?.ok ? <div className="septCouponSuccess">
             <CheckCircle2 size={34} aria-hidden="true" />
             <h2 id={`${id}-title`} ref={successRef} tabIndex={-1}>{result.code ? t.successTitle : t.pendingTitle}</h2>
             <p>{result.code ? t.successText : t.duplicate}</p>
@@ -267,14 +285,16 @@ export function RepairCoupon({ lang, navigatePath, compact = false, initialEmail
             <button type="button" className="septCouponSubmit" onClick={() => { closeCoupon(); navigatePath('/book-repair?source=repair-coupon'); }}>{t.book}<ArrowRight size={18} /></button>
             <button type="button" className="septCouponTextButton" onClick={closeCoupon}>{t.done}</button>
           </div> : <>
-            <h2 id={`${id}-title`}>{t.modalTitle}</h2><p>{t.modalIntro}</p><p className="septCouponScope">{t.scope}</p>
+            {compact ? <><h2 id={`${id}-title`}>{t.modalTitle}</h2><p>{t.modalIntro}</p></> : <div className="welcomeRepairValue"><strong>10<span>%</span></strong><div><h3>{w.repairTitle}</h3><p>{w.repairIntro}</p></div></div>}
+            <p className="septCouponScope">{t.scope}</p>
             {ready === true ? <RepairCouponForm t={t} id={`${id}-dialog`} surface="dialog" emailRef={emailRef} email={email} consent={consent} website={website} saving={saving} error={error}
               onEmail={(value)=>{setEmail(value);setError('');requestRef.current='';}} onConsent={(value)=>{setConsent(value);requestRef.current='';}} onWebsite={setWebsite} onSubmit={event=>void submit(event)} />
+              : checking && ready === null ? <p role="status" className="welcomeChecking">{t.checking}</p>
               : <CouponSupport t={t} checking={checking} onRetry={() => { setError(''); void checkAvailability(); }} onBook={() => { closeCoupon(); navigatePath('/book-repair?source=coupon-help'); }} />}
             <button type="button" className="septCouponTextButton" onClick={closeCoupon}>{t.notNow}</button>
             <details className="septCouponDetails"><summary>{t.termsTitle}</summary><p>{t.terms}</p></details>
             <details className="septCouponDetails"><summary>{t.privacyTitle}</summary><p>{t.privacy}</p></details>
-          </>}
+          </>)}
         </div>
       </dialog>
     </section>

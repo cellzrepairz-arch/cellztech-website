@@ -1,4 +1,4 @@
-/* November: quieter surfaces, strong typography, accessible controls. CellzTech, not an Apple affiliation. */
+/* CellzTech base: quieter surfaces, strong typography, accessible controls. CellzTech, not an Apple affiliation. */
 :root{font-synthesis:none}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.header{background:rgba(255,255,255,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #e8e8ed;box-shadow:none}.header .bookHeaderButton{border-radius:999px!important;background:#0071e3!important}.header .callButton{border-radius:999px!important}.topbar{background:#f5f5f7!important;color:#62626a!important;border-bottom:1px solid #eaeaf0}.topbar a{color:#42424a!important}.novNotice{background:#f0f4fa;color:#4b5565;border-bottom:1px solid #e5eaf2;padding:13px 0;font-size:12px}.novNotice>.oct-container{display:flex;align-items:center;justify-content:center;gap:20px}.novNotice strong{font-size:9px;letter-spacing:.11em;font-weight:750;color:#44536a}.novNotice a{display:inline-flex;align-items:center;gap:6px;color:#0066cc;font-weight:600;white-space:nowrap}.nov-modern{--oc-ink:#1d1d1f;--oc-muted:#62626a;--oc-blue:#0071e3;--oc-paper:#f5f5f7;--oc-border:#e5e5ea;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.nov-modern :is(h1,h2,h3){font-family:inherit}.nov-modern h1{letter-spacing:-.045em;font-weight:700}.nov-modern h2{letter-spacing:-.038em}.nov-modern .oct-home-hero{padding-top:60px;background:#f5f5f7}.nov-modern .oct-home-grid{gap:72px}.nov-modern .oct-location{font-size:11px;margin-bottom:24px}.nov-modern .oct-home-copy .oct-eyebrow{color:#6c6c73;font-weight:650;letter-spacing:.10em;font-size:10px}.nov-modern .oct-home-copy h1{font-size:clamp(38px,4.4vw,64px);line-height:1.07}.nov-modern .oct-home-copy h1>span{color:#707078}.nov-modern .oct-lede{font-size:17px;line-height:1.75;max-width:560px}.nov-modern .oct-button{border-radius:999px;padding:13px 22px;font-weight:600;font-size:14px;box-shadow:none}.nov-modern .oct-button-secondary{background:transparent;color:#0066cc!important;border-color:transparent;padding-left:10px}.nov-modern .oct-button-secondary:hover{background:#eaeef5}.nov-modern .oct-device-card{height:478px;background:linear-gradient(155deg,#fefefe,#e9e9ef);color:#1d1d1f;border:1px solid #e5e5eb;border-radius:30px;box-shadow:0 10px 50px #1e1e3706}.nov-modern .oct-device-label{color:#62626a;font-size:11px;padding:25px 28px 0}.nov-modern .oct-device-card picture{height:382px;width:87%;filter:drop-shadow(0 18px 18px #1e1e3720)}.nov-modern .oct-device-caption{background:#ffffffb8;border-top:1px solid #e3e3e9;color:#62626a;padding:16px 25px}.nov-modern .oct-device-caption svg{color:#0066cc}.nov-modern .oct-hero-offer{border-radius:20px;background:#342148;gap:24px;padding:25px 30px;margin-top:40px}.nov-modern .oct-hero-offer strong{font-size:26px;letter-spacing:-.02em}.nov-modern .oct-hero-price b{font-size:35px}.nov-modern .oct-trust{background:#fff}.nov-modern .oct-trust .oct-container>div{font-size:11px;font-weight:500;color:#62626a;padding-block:22px}.nov-modern .oct-trust svg{stroke-width:1.5}.nov-modern .oct-section{padding:90px 0}.nov-modern .oct-section-heading p{font-size:16px}.nov-modern .oct-summary{border-radius:25px;border-color:#e7e7ed;background:#f5f5f7;padding:32px;transition:transform .2s,box-shadow .2s}.nov-modern .oct-summary-purple{background:#f3eef8;border-color:#e8dfef}.nov-modern .oct-summary h3{font-size:25px;font-weight:650;min-height:66px}.nov-modern .oct-summary-number{font-size:59px;font-weight:650;letter-spacing:-.05em;margin-block:25px}.nov-modern .oct-summary>a{font-weight:600}.nov-modern .oct-repairs{background:#f5f5f7}.nov-modern .oct-repair-grid>a{background:#fff;border:1px solid #e8e8ed;border-radius:22px;box-shadow:none;transition:transform .2s,box-shadow .2s}.nov-modern .oct-repair-grid>a h3{font-weight:650}.nov-modern .oct-shop-card{border-radius:25px;background:#f5f5f7;border-color:#e6e6eb}.nov-modern .oct-shop-card h3{font-weight:650}.nov-modern .oct-contact{background:#1d1d1f}.nov-modern .oct-contact h2{color:#fff}.nov-modern .oct-contact .oct-button-secondary{color:#fff!important;border-color:#62626a}.nov-modern .oct-contact .oct-button-secondary:hover{background:#35353a}.nov-modern .oct-ultra-hero{background:#10263d;color:#fff}.nov-modern .oct-terms{border-radius:14px}.nov-modern .oct-plan-card{border-radius:22px}.nov-modern .oct-section-heading .oct-season-label{background:none;border:0;color:#6c6c73;padding:0}.nov-modern .oct-season-label svg{display:none}.nov-modern .oct-call-inline{color:#62626a}.nov-modern .oct-process li{font-size:13px}.nov-modern .oct-faq details{border-color:#e7e7ed}.nov-modern .oct-faq summary{font-weight:550}
 /* A permanent homepage invitation plus a small, dismissible timed nudge. */
 .septCouponSection{background:#fff;padding:64px 0!important}.septCouponTicket{background:#f5f5f7!important;border:1px solid #e6e6eb!important;border-radius:26px!important;box-shadow:none!important;position:relative;overflow:hidden}.septCouponAmount{background:#1d1d1f!important;color:#fff!important;border-color:#1d1d1f!important}.septCouponTicketCopy>span{color:#6c6c73!important;letter-spacing:.1em!important;font-size:10px!important}.septCouponTicketCopy h2{color:#1d1d1f!important;font-weight:650!important;letter-spacing:-.035em!important}.septCouponTicketCopy p{color:#62626a!important;font-size:14px!important}.septCouponTicketAction>button,.septCouponSubmit{background:#0071e3!important;border-radius:999px!important}.septCouponTicketAction>button:disabled{background:#dfe3e9!important}.septCouponDialog{border-radius:26px!important;border:1px solid #e5e5eb!important;box-shadow:0 30px 100px #0004!important}.septCouponDialog::backdrop{background:#12121b66;backdrop-filter:blur(5px)}.septCouponDialog h2{letter-spacing:-.035em!important;color:#1d1d1f!important;font-weight:650!important}.septCouponDialogBadge{background:#f3f3f6!important;color:#62626a!important}.septCouponNudge{border-radius:18px!important;box-shadow:0 12px 40px #13132620!important;border:1px solid #dedee6!important;bottom:22px!important;z-index:65!important}.septCouponNudge>svg{color:#0066cc!important}.septCouponNudgeAction{border-radius:999px!important;background:#0071e3!important}.septCouponNudge>div>strong{color:#1d1d1f!important}.septCouponNudge>div>span{color:#62626a!important}.septCouponClose{min-width:40px!important;min-height:40px!important}.septCouponDetails{font-size:12px!important}.septCouponDetails summary{min-height:34px}.septCouponTerms{font-size:12px!important;line-height:1.75!important}.septCouponConsent{line-height:1.65!important}.septCouponEmailNote{font-size:12px!important}.couponCompact{padding:0!important;background:transparent!important;font-size:14px}.couponCompact>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}.couponCompact .septCouponTicket{display:flex!important;flex-direction:column!important;gap:12px!important;padding:22px!important;border-radius:20px!important;background:#edf4fc!important;align-items:flex-start!important;text-align:left!important}.couponCompact .septCouponAmount{background:none!important;border:0!important;color:#0066cc!important;display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;padding:0!important}.couponCompact .septCouponAmount strong{font-size:37px!important;line-height:1!important}.couponCompact .septCouponAmount strong span{font-size:24px!important}.couponCompact .septCouponAmount>span{font-size:12px!important}.couponCompact .septCouponTicketCopy{padding:0!important}.couponCompact .septCouponTicketCopy>span{display:none!important}.couponCompact .septCouponTicketCopy h2{font-size:19px!important;line-height:1.25!important;margin:0 0 8px!important}.couponCompact .septCouponTicketCopy p{font-size:12px!important;line-height:1.6!important}.couponCompact .septCouponTicketAction{padding:0!important;align-items:flex-start!important;width:100%!important}.couponCompact .septCouponTicketAction>button{font-size:12px!important;padding:11px 15px!important;min-height:42px!important;width:100%}.couponCompact .septCouponTicketAction>span{font-size:10px!important}.bmSuccess .couponCompact{margin-top:30px}.bmSuccess .couponCompact .septCouponTicket{align-items:center!important;text-align:center!important}.bmSuccess .couponCompact .septCouponTicketAction{max-width:270px!important}
@@ -20,29 +20,29 @@
 
 .septCouponScope{font-size:12px!important;line-height:1.6!important;background:#f5f5f7;padding:12px 15px;border-radius:12px;color:#424249!important}
 
-/* NOVEMBER OPTION C: CellzTech blue with restrained amber warmth.
+/* DECEMBER: CellzTech blue with winter color and restrained Christmas accents.
    Keep these scoped styles AFTER the baseline; never put pale surfaces under white copy. */
 :root { --nov-blue: #0868d4; --nov-ink: #10263d; --nov-amber: #96601d; --nov-cream: #fbf7f0; }
-.novNotice { background: #fcf8f2; border-color: #ece2d4; color: #414e60; }
-.novNotice strong { display: inline-flex; align-items: center; gap: 7px; color: #77501e; }
-.novNotice strong svg { display: block; width: 20px; height: 20px; flex-shrink: 0; color: #96601d; }
-.novNotice a { color: #075ab8; }
-.nov-modern .oct-home-hero { background: linear-gradient(115deg, #fbf8f3 0%, #f5f7fb 62%, #eef4fc 100%); }
+.novNotice { background: #10263d; border-color: #274765; color: #ecf3fb; }
+.novNotice strong { display: inline-flex; align-items: center; gap: 7px; color: #f6d799; }
+.novNotice strong svg { display: block; width: 20px; height: 20px; flex-shrink: 0; color: #f6d799; }
+.novNotice a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.nov-modern .oct-home-hero { background: linear-gradient(115deg, #fff 0%, #f4f8fd 50%, #e8f1fc 100%); }
 .nov-modern .oct-home-copy h1 > span { color: #075fc5; }
-.nov-modern .oct-home-copy .oct-eyebrow { color: #80531d; }
-.nov-modern .oct-device-card { background: linear-gradient(155deg,#ffffff 22%,#f1f5fc 65%,#f8ead7); border-color: #e0e6ef; }
+.nov-modern .oct-home-copy .oct-eyebrow { color: #245b4e; }
+.nov-modern .oct-device-card { background: linear-gradient(150deg,#ffffff 8%,#eef5fe 58%,#dce9f7 100%); border-color: #e0e6ef; }
 .nov-modern .oct-device-card picture, .nov-modern .oct-device-caption { position: relative; z-index: 1; }
 .nov-modern .oct-device-caption { background: #fffffff2; }
-.nov-modern .oct-hero-offer { background: #283557; border: 1px solid #d9b986; }
+.nov-modern .oct-hero-offer { background: linear-gradient(105deg,#172d4c,#302347); border: 1px solid #d6b77b; }
 .nov-modern .oct-summary { background: #f6f8fc; }
 .nov-modern .oct-summary-purple { background: #f3eef8; }
-.nov-modern .oct-shop-card { background: #fbf7f0; border-color: #e8dece; }
-.nov-modern .oct-section-heading .oct-season-label { display: inline-flex; align-items: center; gap: 7px; color: #80531d; }
+.nov-modern .oct-shop-card { background: #f3f8fb; border-color: #dce6ed; }
+.nov-modern .oct-section-heading .oct-season-label { display: inline-flex; align-items: center; gap: 7px; color: #245b4e; }
 .nov-modern .oct-section-heading .oct-season-label svg { display: inline-block; width: 22px; height: 22px; }
-.nov-autumn-details { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-.nov-autumn-details svg { position: absolute; color: #ad762d; }
-.nov-autumn-device .nov-autumn-leaf-one { width: 85px; height: 85px; right: 13px; top: 60px; transform: rotate(16deg); opacity: .36; }
-.nov-autumn-device .nov-autumn-leaf-two { width: 47px; height: 47px; left: 18px; bottom: 83px; transform: rotate(-17deg); opacity: .32; }
+.dec-winter-details { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.dec-winter-details svg { position: absolute; color: #7195b8; }
+.dec-winter-device .dec-flake-one { width: 64px; height: 64px; left: 21px; top: 88px; transform: rotate(15deg); opacity: .5; }
+.dec-winter-device .dec-flake-two { width: 80px; height: 80px; right: 25px; bottom: 90px; transform: rotate(-10deg); opacity: .45; }
 /* Hero text, decorative art and the white pricing card have independent color scopes. */
 .nov-modern .oct-ultra-hero { position: relative; isolation: isolate; background: #10263d; color: #fff; border-bottom: 3px solid #d6ad6a; padding: 64px 0; }
 .nov-modern .oct-ultra-grid { position: relative; z-index: 1; gap: 64px; }
@@ -58,8 +58,8 @@
 .nov-modern .nov-ultra-copy .oct-button-secondary { color: #fff !important; border-color: #8d9fb3; padding-inline: 20px; }
 .nov-modern .nov-ultra-copy .oct-button-secondary:hover { background: #213a54; }
 .nov-modern .nov-ultra-copy :is(a,button):focus-visible { outline-color: #f4cf8b; }
-.nov-autumn-ultra .nov-autumn-leaf-one { right: 20px; top: 12px; width: 120px; height: 120px; color: #f4cf8b; opacity: .15; transform: rotate(25deg); }
-.nov-autumn-ultra .nov-autumn-leaf-two { left: 18px; bottom: 15px; width: 65px; height: 65px; color: #f4cf8b; opacity: .15; transform: rotate(-14deg); }
+.dec-winter-ultra .dec-flake-one { right: 20px; top: 12px; width: 120px; height: 120px; color: #f4cf8b; opacity: .15; transform: rotate(25deg); }
+.dec-winter-ultra .dec-flake-two { left: 18px; bottom: 15px; width: 65px; height: 65px; color: #f4cf8b; opacity: .15; transform: rotate(-14deg); }
 .nov-modern .oct-ultra-hero .oct-plan-preview { background: #fff; color: #152538; border: 1px solid #e5d9ef; border-radius: 26px; box-shadow: 0 16px 40px #0000001c; padding: 32px; }
 .nov-modern .oct-plan-preview :is(h2,strong,b) { color: #152538; }
 .nov-modern .oct-plan-preview p, .nov-modern .oct-plan-preview .oct-preview-price > span, .nov-modern .oct-plan-preview .oct-preview-renewal { color: #4c5c70; }
@@ -101,6 +101,45 @@
  .nov-modern .nov-ultra-copy .oct-actions { gap: 10px; }
  .nov-modern .nov-ultra-copy .oct-button { flex: 1 1 145px; font-size: 13px; padding: 12px; }
  .couponNeedsHelp .septCouponTicketAction { padding: 0 22px 18px; }
- .nov-autumn-device .nov-autumn-leaf-one { width: 60px; height: 60px; }
+ .dec-winter-device .dec-flake-one { width: 60px; height: 60px; }
 }
-@media(prefers-reduced-motion:reduce) { .nov-autumn-details { animation: none; transition: none; } }
+@media(prefers-reduced-motion:reduce) { .dec-winter-details { animation: none; transition: none; } }
+
+/* December Christmas accents with a navy/white contrast boundary. */
+.novNotice { position: relative; z-index: 2; border-bottom: 2px solid #c49d65; }
+.novNotice > .oct-container { position: relative; z-index: 1; }
+.dec-holiday-lights { position: absolute; top: calc(100% - 5px); left: 0; right: 0; height: 49px; display: flex; overflow: hidden; pointer-events: none; user-select: none; }
+.dec-light { position: relative; display: flex; justify-content: center; flex: 1 0 50px; height: 47px; color: var(--bulb-color); }
+.dec-light-wire { position: absolute; top: 0; left: 0; width: 100%; height: 9px; overflow: visible; }
+.dec-c7-bulb { position: relative; top: 3px; flex: 0 0 24px; overflow: visible; transform: rotate(var(--bulb-tilt)); transform-origin: 50% 2px; }
+.dec-c7-glass { opacity: .93; animation: dec-c7-twinkle var(--twinkle-duration) ease-in-out var(--twinkle-delay) infinite; }
+.dec-c7-glow { opacity: .2; filter: blur(3px); }
+@keyframes dec-c7-twinkle {
+  0%, 100% { opacity: .77; filter: brightness(.94); }
+  34%, 45% { opacity: 1; filter: brightness(1.14); }
+  72% { opacity: .87; filter: brightness(1.02); }
+}
+.nov-modern .oct-device-card { isolation:isolate; }
+.nov-modern .oct-device-label { position:relative; z-index:2; max-width:65%; }
+.dec-winter-device .dec-flake-three { width:31px; height:31px; left:27px; bottom:105px; opacity:.48; }
+.dec-winter-device .dec-pine { top:0; right:0; width:142px; height:142px; opacity:.94; }
+.dec-winter-ultra .dec-flake-three { width:56px; height:56px; left:48%; top:21px; color:#b6d7f6; opacity:.17; }
+.nov-modern .oct-ultra-hero .oct-plan-preview { border-top:3px solid #d6b77b; }
+.nov-modern .oct-section#ultra-offers .oct-summary { box-shadow:0 1px 0 #d8e5ef; }
+.nov-modern .oct-summary-purple { background:#f4effa; }
+.nov-modern .oct-summary-purple .oct-eyebrow { color:#61328e; }
+.nov-modern .oct-shop-card { border-top:3px solid #aac7d8; }
+.nov-modern .oct-contact { background:#10263d; }
+@media(max-width:700px) {
+ .novNotice > .oct-container { gap:4px 10px; }
+ .novNotice strong { color:#f6d799; }
+ .dec-holiday-lights { height: 41px; }
+ .dec-c7-bulb { width: 20px; height: 36px; flex-basis: 20px; }
+ .dec-winter-device .dec-pine { width:102px; height:102px; }
+ .dec-winter-device .dec-flake-one { left:13px; top:68px; width:43px; height:43px; }
+ .dec-winter-device .dec-flake-two { width:48px; height:48px; right:15px; bottom:70px; }
+ .nov-modern .oct-device-label { max-width:68%; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .dec-c7-glass { animation: none; opacity: .93; filter: none; }
+}
