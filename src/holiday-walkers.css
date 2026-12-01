@@ -1,0 +1,54 @@
+/* CellzTech Christmas cameo: Santa and an elf occasionally walk along the bottom edge. */
+.dec-holiday-parade {
+  position: fixed;
+  bottom: 5px;
+  left: 0;
+  width: 240px;
+  height: 109px;
+  z-index: 24;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  contain: layout paint;
+  animation: dec-parade-cross 58s linear infinite;
+}
+.dec-holiday-parade-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 3px 2px rgb(13 27 42 / 19%));
+}
+.dec-parade-santa-body, .dec-parade-elf-body {
+  animation: dec-parade-step .55s ease-in-out infinite alternate;
+}
+.dec-parade-elf-body { animation-delay: -.28s; }
+.dec-parade-foot {
+  transform-box: view-box;
+  animation: dec-parade-boot .55s ease-in-out infinite alternate;
+}
+.dec-parade-foot-two, .dec-parade-elf-foot-one { animation-direction: alternate-reverse; }
+.dec-parade-elf-foot-one, .dec-parade-elf-foot-two { animation-delay: -.18s; }
+@keyframes dec-parade-step {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+@keyframes dec-parade-boot {
+  from { transform: rotate(-13deg); }
+  to { transform: rotate(13deg); }
+}
+@keyframes dec-parade-cross {
+  0%, 3% { transform: translate3d(-245px, 0, 0); opacity: 0; }
+  5% { opacity: 1; }
+  39% { transform: translate3d(calc(100vw + 18px), 0, 0); opacity: 1; }
+  40%, 100% { transform: translate3d(calc(100vw + 18px), 0, 0); opacity: 0; }
+}
+@media (max-width: 700px) {
+  .dec-holiday-parade { width: 166px; height: 76px; bottom: 0; }
+}
+/* The cameo never distracts from the coupon or repair dialogs. */
+body:has(dialog[open]) .dec-holiday-parade,
+body:has([aria-modal="true"]) .dec-holiday-parade { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .dec-holiday-parade { display: none; }
+}
