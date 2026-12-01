@@ -24,16 +24,26 @@ npm run dev
 
 Vite alone does not run the production `/api` functions. Real signup requires the existing Vercel server configuration and the correct CellzTech database. Local fixtures used for visual QA are excluded from this repository.
 
-## Required live rollout
+## Uploading this complete source
+
+The supplied December ZIP matches the latest uploaded November project and includes the complete updated source. Extract it before uploading. Put its contents at the root of the existing `cellzrepairz-arch/cellztech-website` repository, alongside `package.json` and `vercel.json`; do not upload the ZIP itself or nest the project inside another folder.
+
+For GitHub's browser uploader, use two uploads to the same review branch: first upload everything except `public`, then upload the `public` folder from the repository root. This stays within GitHub's 100-file upload limit. After both uploads, wait for the Vercel preview build before merging to `main`. `GITHUB_UPLOAD_NOTE.txt` contains the short owner instructions.
+
+This source package omits old generated `dist` files, dependencies and local QA fixtures. Vercel regenerates `dist` using the existing `npm test && npm run build` configuration. Keep the current Vercel project, domain and environment variables.
+
+## Enable December repair coupons
 
 1. In the existing **CellzTech** Supabase project, inspect the installed coupon schema and retain the current function definitions. Do not use the separate CellzTV project.
 2. Apply `supabase/december_coupon.sql`. It updates two existing functions in one transaction and leaves subscriber rows, coupon codes, redemptions and consent history intact. It refuses to run without the existing v2 coupon installation.
 3. Confirm the final SQL result reports `ready: true`, `campaignId: repair-email-2026-12`, and `signupEnd: 2027-01-01T00:00:00-06:00`.
-4. Deploy this tested source through the existing `cellztech-website` Vercel project. Keep its current environment variables and custom domain.
+4. Deploy this tested source through the existing `cellztech-website` Vercel project, or let the existing GitHub integration deploy after the source is merged to `main`.
 5. Check `/api/promo?action=status` on the deployed site. During December it must report `ok: true`, `ready: true`, and `active: true`.
 6. Verify the immediate popup, dismissal, the Ultra page link and an authorized test submission. Confirm coupon storage and email acceptance separately. A passing local fixture does not prove delivery to a real inbox.
 
 The new API intentionally keeps repair signup unavailable until the database proves it supports the December campaign. Existing September and November codes remain supported alongside new `DEC10` codes.
+
+The source can also be deployed before the SQL step. The Christmas theme, welcome popup, Ultra link and existing Ultra inquiry workflow are available then; the repair coupon form clearly reports that signup is paused. Existing coupon administration remains available when the November v2 storage is healthy. Run the SQL step to enable December repair signups; uploading website files does not execute SQL in Supabase.
 
 ## Rollback
 

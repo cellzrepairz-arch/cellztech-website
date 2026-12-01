@@ -242,3 +242,41 @@ test('existing November coupons survive the December campaign change',async()=>{
   assert.equal(r.body.code,'NOV10-ABCDEF123456');
   assert.equal(emailCalls.length,0);
 });
+
+// Staff must retain access to already-issued coupons while December signup is paused.
+test('November storage supports private coupon management without enabling December signup',async()=>{
+  healthResult={ready:true,schemaVersion:core.VERSION};
+  rows=[record({coupon_code:'NOV10-ABCDEF123456',status:'subscribed',confirmed_at:new Date().toISOString()})];
+  const diagnosis=await invoke(admin('diagnostics'));
+  assert.equal(diagnosis.body.storageReady,true);
+  assert.equal(diagnosis.body.ready,false);
+  assert(diagnosis.body.message.includes('redemption'));
+  const publicStatus=await invoke(request('status'));
+  assert.deepEqual(publicStatus.body,{ok:true,ready:false,active:true});
+  assert(!Object.hasOwn(publicStatus.body,'storageReady'));
+  const list=await invoke(admin('admin'));
+  assert.equal(list.statusCode,200);
+  assert.equal(list.body.records[0].coupon_code,'NOV10-ABCDEF123456');
+  const exported=await invoke(admin('export'));
+  assert.equal(exported.statusCode,200);
+  assert(exported.body.includes('owner@example.com'));
+  const redeemed=await invoke(admin('redeem',{method:'POST',body:{id:ID}}));
+  assert.equal(redeemed.statusCode,200);
+  assert.equal(redeemed.body.ok,true);
+  assert.equal((await invoke(signup())).statusCode,503);
+  assert.equal(emailCalls.length,0);
+  assert(!calls.some(x=>x.url.endsWith('cellztech_promo_signup_v2')));
+});
+test('December readiness confirms both storage and signup only in private diagnostics',async()=>{
+  const diagnosis=await invoke(admin('diagnostics'));
+  assert.equal(diagnosis.body.storageReady,true);
+  assert.equal(diagnosis.body.ready,true);
+  assert.deepEqual((await invoke(request('status'))).body,{ok:true,ready:true,active:true});
+});
+for(const health of [{ready:false,schemaVersion:core.VERSION},{ready:true,schemaVersion:'outdated'}])
+  test(`invalid storage never reports usable staff coupon storage: ${JSON.stringify(health)}`,async()=>{
+    healthResult=health;
+    const diagnosis=await invoke(admin('diagnostics'));
+    assert.equal(diagnosis.body.storageReady,false);
+    assert.equal(diagnosis.body.ready,false);
+  });
