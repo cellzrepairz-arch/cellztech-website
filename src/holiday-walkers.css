@@ -1,54 +1,109 @@
-/* CellzTech Christmas cameo: Santa and an elf occasionally walk along the bottom edge. */
-.dec-holiday-parade {
+/* Santa and the repair elf: small fixed corner cameo, never an interstitial. */
+.dec-holiday-helpers {
   position: fixed;
-  bottom: 5px;
-  left: 0;
-  width: 240px;
-  height: 109px;
-  z-index: 24;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-  will-change: transform;
-  contain: layout paint;
-  animation: dec-parade-cross 58s linear infinite;
+  z-index: 40;
+  left: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: flex-end;
+  width: 226px;
+  height: 144px;
+  opacity: 0;
+  transform: translate3d(0, 45px, 0) scale(.82);
+  transform-origin: 15% 100%;
+  animation: dec-helpers-enter .62s cubic-bezier(.2,1.5,.32,1) 5.5s forwards;
+  filter: drop-shadow(0 3px 3px rgb(11 25 43 / 20%));
 }
-.dec-holiday-parade-art {
-  width: 100%;
-  height: 100%;
+.dec-helper-link {
   display: block;
-  filter: drop-shadow(0 3px 2px rgb(13 27 42 / 19%));
+  flex: 0 0 auto;
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: 136px;
+  outline-offset: -2px;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter .18s ease, transform .18s ease;
 }
-.dec-parade-santa-body, .dec-parade-elf-body {
-  animation: dec-parade-step .55s ease-in-out infinite alternate;
+.dec-helper-santa { width: 120px; }
+.dec-helper-elf { width: 106px; margin-left: -5px; }
+.dec-helper-link svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dec-helper-link:hover, .dec-helper-link:focus-visible { transform: translateY(-5px); filter: brightness(1.05); }
+.dec-helper-link:focus-visible { outline: 3px solid #0071e3; border-radius: 12px; }
+.dec-helper-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #d1d7df;
+  border-radius: 100%;
+  background: #fff;
+  color: #253648;
+  font: 20px/1 system-ui,sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 5px #14263b20;
 }
-.dec-parade-elf-body { animation-delay: -.28s; }
-.dec-parade-foot {
-  transform-box: view-box;
-  animation: dec-parade-boot .55s ease-in-out infinite alternate;
+.dec-helper-close:focus-visible { outline: 3px solid #0071e3; outline-offset: 2px; }
+.dec-santa-wave-arm {
+  transform-origin: 90px 90px;
+  animation: dec-santa-wave .58s ease-in-out 6.2s 6 alternate;
 }
-.dec-parade-foot-two, .dec-parade-elf-foot-one { animation-direction: alternate-reverse; }
-.dec-parade-elf-foot-one, .dec-parade-elf-foot-two { animation-delay: -.18s; }
-@keyframes dec-parade-step {
-  from { transform: translateY(0); }
-  to { transform: translateY(-3px); }
+.dec-elf-wave-arm {
+  transform-origin: 31px 92px;
+  animation: dec-elf-wave .6s ease-in-out 6.3s 6 alternate;
 }
-@keyframes dec-parade-boot {
-  from { transform: rotate(-13deg); }
-  to { transform: rotate(13deg); }
+.dec-elf-tool-arm {
+  transform-origin: 81px 93px;
+  animation: dec-tool-tilt .65s ease-in-out 6.2s 5 alternate;
 }
-@keyframes dec-parade-cross {
-  0%, 3% { transform: translate3d(-245px, 0, 0); opacity: 0; }
-  5% { opacity: 1; }
-  39% { transform: translate3d(calc(100vw + 18px), 0, 0); opacity: 1; }
-  40%, 100% { transform: translate3d(calc(100vw + 18px), 0, 0); opacity: 0; }
+.dec-helper-santa:hover .dec-santa-wave-arm,
+.dec-helper-santa:focus-visible .dec-santa-wave-arm {
+  animation: dec-santa-wave .45s ease-in-out infinite alternate;
 }
-@media (max-width: 700px) {
-  .dec-holiday-parade { width: 166px; height: 76px; bottom: 0; }
+.dec-helper-elf:hover .dec-elf-wave-arm,
+.dec-helper-elf:focus-visible .dec-elf-wave-arm {
+  animation: dec-elf-wave .45s ease-in-out infinite alternate;
 }
-/* The cameo never distracts from the coupon or repair dialogs. */
-body:has(dialog[open]) .dec-holiday-parade,
-body:has([aria-modal="true"]) .dec-holiday-parade { visibility: hidden; }
+.dec-helper-elf:hover .dec-elf-tool-arm,
+.dec-helper-elf:focus-visible .dec-elf-tool-arm {
+  animation: dec-tool-tilt .55s ease-in-out infinite alternate;
+}
+@keyframes dec-helpers-enter {
+  0% { opacity: 0; transform: translate3d(0,45px,0) scale(.82); }
+  75% { opacity: 1; transform: translate3d(0,-5px,0) scale(1.03); }
+  100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes dec-santa-wave { from { transform: rotate(-2deg); } to { transform: rotate(22deg); } }
+@keyframes dec-elf-wave { from { transform: rotate(0); } to { transform: rotate(-26deg); } }
+@keyframes dec-tool-tilt { from { transform: rotate(-3deg); } to { transform: rotate(11deg); } }
+@media (max-width: 767px) {
+  .dec-holiday-helpers {
+    width: 153px; height: 98px;
+    left: 4px;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .dec-helper-link { height: 93px; }
+  .dec-helper-santa { width: 83px; }
+  .dec-helper-elf { width: 74px; margin-left: -5px; }
+  .dec-helper-close { top: 0; right: 0; width: 26px; height: 26px; }
+}
+/* Avoid obstructing the repair coupon, modal content, checkout, or forms. */
+body:has(.repairOfferCard) .dec-holiday-helpers,
+body:has(dialog[open]) .dec-holiday-helpers,
+body:has([aria-modal="true"]) .dec-holiday-helpers,
+body:has(.mobileNav) .dec-holiday-helpers,
+body:has(.savingsModal) .dec-holiday-helpers { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .dec-holiday-parade { display: none; }
+  .dec-holiday-helpers { animation: none; opacity: 1; transform: none; }
+  .dec-santa-wave-arm, .dec-elf-wave-arm, .dec-elf-tool-arm,
+  .dec-helper-link:hover .dec-santa-wave-arm,
+  .dec-helper-link:hover .dec-elf-wave-arm,
+  .dec-helper-link:hover .dec-elf-tool-arm { animation: none; }
+  .dec-helper-link { transition: none; }
 }
+@media print { .dec-holiday-helpers { display: none !important; } }
