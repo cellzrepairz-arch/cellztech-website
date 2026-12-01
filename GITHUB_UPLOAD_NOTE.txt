@@ -1,10 +1,68 @@
-NOVEMBER 2026 - REPAIR OFFER REVISION 2
-Read NOVEMBER_RELEASE.md first. This is complete SOURCE, not a compiled deployment.
-Upload the contents of this folder to a review/non-production branch in the EXISTING
-cellzrepairz-arch/cellztech-website repository. Do not nest this folder.
-Keep api, lib, shared, public, src, tests and package-lock.json together.
-A successful npm ci, npm test and npm run build are required before release.
-Run ONLY supabase/november_coupon.sql in the VERIFIED CellzTech database, not CellzTV.
-Revision 2 requires schemaVersion 2026-11-v2. Do not use the older downloaded SQL.
-Verify real coupon email/optional marketing and booking receipt before promotion.
-The source has NOT been pushed or deployed by this revision.
+CELLZTECH - DECEMBER 2026 WEBSITE UPLOAD
+
+This is the COMPLETE updated website source, based on your most recent November ZIP.
+Includes Christmas lights, December wording, the immediate welcome popup, the
+10% repair-coupon flow, the Ultra switch request form, and the Ultra information link.
+Existing customer Ultra Mobile plan prices remain unchanged.
+
+1. UPLOAD THE WEBSITE
+
+Extract CellzTech-December-2026-Website-Upload.zip on your computer.
+Open your EXISTING repository:
+https://github.com/cellzrepairz-arch/cellztech-website
+
+Use a review branch based on main, then choose Add file > Upload files.
+The extracted files belong in the repository ROOT, where package.json already is.
+Do not upload the ZIP itself, and do not nest the extracted folder inside the repo.
+
+GitHub accepts up to 100 files per browser upload, so use two batches:
+  Batch 1: every extracted file/folder EXCEPT the public folder.
+  Batch 2: the public folder. Start this upload from the repository ROOT too.
+Commit both batches to the SAME review branch, preserving all folder paths.
+
+Wait for Vercel to finish its test/build checks after the second batch.
+Merge the complete branch into main to publish through the existing Vercel project.
+Keep your current domain and Vercel environment variables.
+
+No separate installation on your computer is needed for this upload method.
+Vercel installs dependencies and builds the site. The ZIP omits old generated dist
+files; Vercel rebuilds them. Do not upload node_modules or any .env credentials.
+
+2. ENABLE DECEMBER REPAIR COUPONS - ONE DATABASE STEP
+
+Uploading website files does NOT run the database update.
+You may do this step before publishing, or afterward to activate the repair form.
+
+Open the EXISTING CellzTech project in Supabase, then SQL Editor > New query.
+Open the included supabase/december_coupon.sql in a text editor.
+Copy the ENTIRE file into the new SQL query and run it once.
+Use the CellzTech database, not the separate CellzTV project.
+No new keys, tables, or other setup scripts are needed for your existing v2 setup.
+
+The final result must include:
+  "ready": true
+  "campaignId": "repair-email-2026-12"
+  "signupEnd": "2027-01-01T00:00:00-06:00"
+
+Existing subscribers, coupon codes, redemptions, and consent records are retained.
+Previously issued unused coupons stay valid. New December codes use DEC10.
+Do not run the older September/November setup files for this December update.
+
+Until this SQL step is complete, the holiday site and Ultra inquiry can go live,
+but the repair form will honestly say online coupon signup is paused.
+
+3. CHECK THE LIVE RESULT
+
+Open https://www.cellztech.com/ in a private/incognito window.
+Check the arrival popup, its close button, and the What is Ultra Mobile? link.
+Check https://www.cellztech.com/api/promo?action=status
+After the database update and December source deployment, it should show:
+  {"ok":true,"ready":true,"active":true}
+
+When ready, submit your own email once to check the real coupon and email delivery.
+The automated and local browser tests did not send real emails or create customers.
+
+If anything goes wrong, keep the exact error and use README.md for rollback details.
+
+GitHub upload reference:
+https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
