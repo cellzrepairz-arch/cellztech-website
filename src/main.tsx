@@ -38,6 +38,8 @@ import './repair-coupon.css';
 import './november-polish.css';
 import './repair-offer.css';
 import { PromoAdmin } from './PromoAdmin';
+import { getInitialLanguage, localizedPath, rememberLanguage } from './site-language';
+import { shellCopy } from './shell-copy';
 
 type PageKey = 'home' | 'repairs' | 'ultra' | 'xfinity' | 'buyback' | 'phones' | 'accessories' | 'about' | 'contact' | 'book' | 'sim' | 'admin';
 type LanguageKey = 'en' | 'es' | 'pl' | 'uk';
@@ -72,7 +74,7 @@ const languages: { key: LanguageKey; label: string; name: string }[] = [
 const navLabels: Record<LanguageKey, Record<PageKey, string>> = {
   en: { home: 'Home', repairs: 'Repairs', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Buyback', phones: 'Phones', accessories: 'Accessories', about: 'About', contact: 'Contact', book: 'Book Repair', sim: 'SIM Request', admin: 'Admin' },
   pl: { home: 'Start', repairs: 'Naprawy', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Skup', phones: 'Telefony', accessories: 'Akcesoria', about: 'O nas', contact: 'Kontakt', book: 'Zgłoś naprawę', sim: 'Zamów SIM', admin: 'Admin' },
-  es: { home: 'Inicio', repairs: 'Reparaciones', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Compra', phones: 'Teléfonos', accessories: 'Accesorios', about: 'Nosotros', contact: 'Contacto', book: 'Solicitar reparación', sim: 'Pedir SIM', admin: 'Admin' },
+  es: { home: 'Inicio', repairs: 'Reparaciones', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Recompra', phones: 'Teléfonos', accessories: 'Accesorios', about: 'Nosotros', contact: 'Contacto', book: 'Solicitar reparación', sim: 'Pedir SIM', admin: 'Admin' },
   uk: { home: 'Головна', repairs: 'Ремонт', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Викуп', phones: 'Телефони', accessories: 'Аксесуари', about: 'Про нас', contact: 'Контакти', book: 'Заявка на ремонт', sim: 'Запит SIM', admin: 'Admin' }
 };
 
@@ -336,23 +338,24 @@ const localizedTrustItems: Record<LanguageKey, typeof trustItems> = {
 };
 
 function goTo(page: PageKey) {
-  const path = routes[page];
+  const path = localizedPath(routes[page], getInitialLanguage());
   window.history.pushState({}, '', path);
   window.dispatchEvent(new PopStateEvent('popstate'));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function goToPath(path: string) {
-  window.history.pushState({}, '', path);
+  window.history.pushState({}, '', localizedPath(path, getInitialLanguage()));
   window.dispatchEvent(new PopStateEvent('popstate'));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function Logo() {
+function Logo({ lang }: { lang: LanguageKey }) {
+  const copy = shellCopy[lang];
   return (
-    <button className="logoWordmark" onClick={() => goTo('home')} aria-label="CellzTech home">
+    <button className="logoWordmark" onClick={() => goTo('home')} aria-label={copy.logoHome}>
       <span className="logoText">Cellz<span>Tech</span></span>
-      <small>Operated by Cellz Repairz LLC</small>
+      <small>{copy.operated}</small>
     </button>
   );
 }
@@ -364,7 +367,7 @@ function Header({ page, setPage, lang, setLang }: { page: PageKey; setPage: (p: 
     en: { call: 'Call', language: 'Language', menu: 'Menu' },
     pl: { call: 'Zadzwoń', language: 'Język', menu: 'Menu' },
     es: { call: 'Llamar', language: 'Idioma', menu: 'Menú' },
-    uk: { call: 'Дзвінок', language: 'Мова', menu: 'Меню' }
+    uk: { call: 'Зателефонувати', language: 'Мова', menu: 'Меню' }
   }[lang];
   const nav: PageKey[] = ['home', 'repairs', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories', 'about', 'contact'];
 
@@ -384,17 +387,17 @@ function Header({ page, setPage, lang, setLang }: { page: PageKey; setPage: (p: 
       </div>
       <header className="header">
         <div className="wrap headerInner">
-          <Logo />
+          <Logo lang={lang} />
           <nav className="desktopNav">
             {nav.map((item) => (
-              <a key={item} href={routes[item]} className={page === item ? 'active' : ''} aria-current={page === item ? 'page' : undefined}>{labels[item]}</a>
+              <a key={item} href={localizedPath(routes[item], lang)} className={page === item ? 'active' : ''} aria-current={page === item ? 'page' : undefined}>{labels[item]}</a>
             ))}
           </nav>
           <div className="headerActions">
             <div className="languageSelect">
               <Languages size={17} />
               <select value={lang} onChange={(e) => setLang(e.target.value as LanguageKey)} aria-label={chromeText.language}>
-                {languages.map((language) => <option key={language.key} value={language.key}>{language.label}</option>)}
+                {languages.map((language) => <option key={language.key} value={language.key} lang={language.key} aria-label={language.name} title={language.name}>{language.label}</option>)}
               </select>
             </div>
             <button className="bookHeaderButton" onClick={() => navigate('book')}>{labels.book}</button>
@@ -404,7 +407,7 @@ function Header({ page, setPage, lang, setLang }: { page: PageKey; setPage: (p: 
         </div>
         {open && (
           <div id="mobile-site-nav" className="mobileNav wrap">
-            {nav.map((item) => <a key={item} href={routes[item]}>{labels[item]}</a>)}
+            {nav.map((item) => <a key={item} href={localizedPath(routes[item], lang)}>{labels[item]}</a>)}
           </div>
         )}
       </header>
@@ -1397,7 +1400,7 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
               {data.external ? (
                 <a className="primaryBtn" href={data.external} target="_blank" rel="noreferrer">{data.cta} <ArrowRight size={18} /></a>
               ) : (
-                <a className="primaryBtn" href="tel:7734137489">{data.cta || 'Call CellzTech'} <ArrowRight size={18} /></a>
+                <a className="primaryBtn" href="tel:7734137489">{data.cta || shellCopy[lang].call} <ArrowRight size={18} /></a>
               )}
               <button className="secondaryBtn" onClick={() => goTo('contact')}>{homeText[lang].visit}</button>
             </div>
@@ -1410,13 +1413,14 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
           </div>
         </div>
       </section>
-      {page === 'about' && <FeaturedReviews />}
-      {page === 'contact' && <ContactDetails />}
+      {page === 'about' && <FeaturedReviews lang={lang} />}
+      {page === 'contact' && <ContactDetails lang={lang} />}
     </main>
   );
 }
 
-function FeaturedReviews() {
+function FeaturedReviews({ lang }: { lang: LanguageKey }) {
+  const copy = shellCopy[lang].reviews;
   const shuffledReviews = useMemo(() => [...featuredReviews].sort(() => Math.random() - 0.5), []);
 
   return (
@@ -1424,28 +1428,29 @@ function FeaturedReviews() {
       <div className="wrap">
         <div className="reviewHeader">
           <div>
-            <span className="label">Google reviews</span>
-            <h2>Trusted by local customers who needed real repair help.</h2>
-            <p>Featured 5-star reviews from customers who trusted Cellz Repairz for phone repair and local tech help.</p>
+            <span className="label">{copy.label}</span>
+            <h2>{copy.title}</h2>
+            <p>{copy.intro}</p>
           </div>
-          <a className="secondaryBtn compact" href="https://www.google.com/search?q=Cellz+Repairz+3412+N+Harlem+Ave+Chicago+reviews" target="_blank" rel="noreferrer">View on Google</a>
+          <a className="secondaryBtn compact" href="https://www.google.com/search?q=Cellz+Repairz+3412+N+Harlem+Ave+Chicago+reviews" target="_blank" rel="noreferrer">{copy.view}</a>
         </div>
 
-        <div className="reviewRail" aria-label="Featured 5-star reviews">
+        <div className="reviewRail" aria-label={copy.rail}>
           {shuffledReviews.map((review) => (
             <article className="reviewCard" key={review.name}>
               <div className="reviewTopline">
                 <div className="reviewAvatar" aria-hidden="true">{review.name.charAt(0)}</div>
                 <div>
                   <strong>{review.name}</strong>
-                  <span>Google customer</span>
+                  <span>{copy.customer}</span>
                 </div>
-                <div className="googleMark" aria-label="Google review">G</div>
+                <div className="googleMark" aria-label={copy.review}>G</div>
               </div>
-              <div className="stars" aria-label="5 star review">
+              <div className="stars" aria-label={copy.stars}>
                 {Array.from({ length: review.rating }).map((_, index) => <Star key={index} size={17} fill="currentColor" />)}
               </div>
-              <p>“{review.text}”</p>
+              <p>“{copy.texts[featuredReviews.indexOf(review)]}”</p>
+              {lang !== 'en' && <small>{copy.translated}</small>}
             </article>
           ))}
         </div>
@@ -2438,7 +2443,7 @@ function XfinityPrepaidPage({ lang }: { lang: LanguageKey }) {
             <article className="xfinityOfficialCard mutedPlan" aria-label={copy.mutedAria}>
               <div className="planTopLine">
                 <h3>100 <span>Mbps</span></h3>
-                <strong>$30/mo</strong>
+                <strong>$30{shellCopy[lang].month}</strong>
               </div>
               <button className="xfinityGhostButton" type="button" disabled>{copy.mutedButton}</button>
               <p>{copy.mutedText}</p>
@@ -2448,7 +2453,7 @@ function XfinityPrepaidPage({ lang }: { lang: LanguageKey }) {
               <span className="featuredBadge">{copy.featuredBadge}</span>
               <div className="planTopLine">
                 <h3>200 <span>Mbps</span></h3>
-                <strong>$45/mo</strong>
+                <strong>$45{shellCopy[lang].month}</strong>
               </div>
               <a className="xfinityAddCart" href="tel:7734137489">{copy.askNow}</a>
               <button className="pricingLink" type="button" onClick={() => document.getElementById('xfinity-facts')?.scrollIntoView({ behavior: 'smooth' })}>{copy.pricingLink}</button>
@@ -2998,18 +3003,19 @@ function UltraDetails({ lang }: { lang: LanguageKey }) {
   );
 }
 
-function ContactDetails() {
+function ContactDetails({ lang }: { lang: LanguageKey }) {
+  const copy = shellCopy[lang].contact;
   return (
     <section className="section light">
       <div className="wrap contactGrid">
         <div className="contactBox">
-          <h2>Visit CellzTech</h2>
+          <h2>{copy.visit}</h2>
           <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p>
-          <a className="primaryBtn compact" href="https://maps.google.com/?q=3412+N+Harlem+Ave+STE+A+Chicago+IL+60634" target="_blank" rel="noreferrer">Get directions</a>
+          <a className="primaryBtn compact" href="https://maps.google.com/?q=3412+N+Harlem+Ave+STE+A+Chicago+IL+60634" target="_blank" rel="noreferrer">{copy.directions}</a>
         </div>
         <div className="contactBox">
-          <h2>Call the shop</h2>
-          <p>Questions about a repair, Ultra Mobile, buyback, phones, or accessories?</p>
+          <h2>{copy.call}</h2>
+          <p>{copy.questions}</p>
           <a className="primaryBtn compact" href="tel:7734137489">773-413-7489</a>
         </div>
       </div>
@@ -3053,7 +3059,7 @@ function Footer({ lang }: { lang: LanguageKey }) {
         </div>
         <div>
           <h3>{footerText.services}</h3>
-          {(['repairs', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories'] as PageKey[]).map((item) => <a key={item} className="footer-route" href={routes[item]}>{navLabels[lang][item]}</a>)}
+          {(['repairs', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories'] as PageKey[]).map((item) => <a key={item} className="footer-route" href={localizedPath(routes[item], lang)}>{navLabels[lang][item]}</a>)}
         </div>
         <div>
           <h3>{footerText.visit}</h3>
@@ -3062,7 +3068,7 @@ function Footer({ lang }: { lang: LanguageKey }) {
         </div>
         <div>
           <h3>{footerText.websites}</h3>
-          <a href="https://cellztech.com">cellztech.com</a>
+          <a href={localizedPath('/', lang)}>cellztech.com</a>
           <a href="https://www.apextechexchange.com">apextechexchange.com</a>
           <a href="https://www.serwiskomorkowy.com">serwiskomorkowy.com</a>
         </div>
@@ -3078,26 +3084,18 @@ function currentPagePath() {
 
 function App() {
   const [page, setPage] = useState<PageKey>(() => pathToPage[currentPagePath()] || 'home');
-  const [lang, setLangState] = useState<LanguageKey>(() => {
-    try {
-      const saved = window.localStorage.getItem('cellztech-language');
-      return saved === 'pl' || saved === 'es' || saved === 'uk' || saved === 'en' ? saved : 'en';
-    } catch {
-      return 'en';
-    }
-  });
+  const [lang, setLangState] = useState<LanguageKey>(getInitialLanguage);
 
   const setLang = (nextLanguage: LanguageKey) => {
+    rememberLanguage(nextLanguage);
     setLangState(nextLanguage);
-    try {
-      window.localStorage.setItem('cellztech-language', nextLanguage);
-    } catch {
-      // Language switching should still work when storage is unavailable.
-    }
   };
 
   React.useEffect(() => {
-    const handler = () => setPage(pathToPage[currentPagePath()] || 'home');
+    const handler = () => {
+      setPage(pathToPage[currentPagePath()] || 'home');
+      setLangState(getInitialLanguage());
+    };
     window.addEventListener('popstate', handler);
     return () => window.removeEventListener('popstate', handler);
   }, []);
@@ -3128,6 +3126,7 @@ function App() {
   }, [page, lang]);
 
   React.useEffect(() => {
+    rememberLanguage(lang);
     const data = localizedPageData[lang][page];
     applySiteSeo(routes[page], lang, { title: `${data.eyebrow} | CellzTech Chicago`, description: data.text });
   }, [page, lang]);

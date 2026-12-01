@@ -6,10 +6,13 @@ import { RepairCouponForm } from './RepairCouponForm';
 import { useRepairOffer } from './useRepairOffer';
 import { welcomeCopy } from './welcome-copy';
 import { WelcomeUltraForm } from './WelcomeUltraForm';
+import { validEmail } from '../shared/booking-rules.js';
+import { localizedPath } from './site-language';
 import { DISMISS_KEY, CLAIM_KEY, CODE_KEY, readPreference as readLocal, writePreference as writeLocal, validCouponCode } from '../shared/coupon-presentation';
 
 type CouponLanguage = 'en' | 'pl' | 'es' | 'uk';
 type CouponResult = { ok: boolean; code?: string; emailStatus?: string; error?: string };
+type CouponErrorKey = '' | 'unavailable' | 'validation' | 'rateError' | 'closed' | 'error';
 const START = Date.parse(campaign.repairCoupon.signupStart);
 const END = Date.parse(campaign.repairCoupon.signupEnd);
 
@@ -57,8 +60,8 @@ export function RepairCoupon({ lang, navigatePath, compact = false, dialogOnly =
   const [website, setWebsite] = React.useState('');
   const [saving, setSaving] = React.useState(false);
   const [ultraSaving, setUltraSaving] = React.useState(false);
-  const [error, setError] = React.useState('');
-  const [copyStatus, setCopyStatus] = React.useState('');
+  const [error, setError] = React.useState<CouponErrorKey>('');
+  const [copyStatus, setCopyStatus] = React.useState<'' | 'copied' | 'copyFallback'>('');
   const [result, setResult] = React.useState<CouponResult | null>(() => {
     // Coupon only; email and authorization tokens are never persisted in the browser.
     const code = readLocal(CODE_KEY) || readLocal('cellztech-sep26-coupon-code');
@@ -195,8 +198,12 @@ export function RepairCoupon({ lang, navigatePath, compact = false, dialogOnly =
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sendingRef.current || result?.ok) return;
-    if (ready !== true) { setError(t.unavailable); return; }
-    if (!event.currentTarget.checkValidity() || !email.trim()) { setError(t.validation); return; }
+    if (ready !== true) { setError('unavailable'); return; }
+    if (!validEmail(email.trim())) {
+      setError('validation');
+      (event.currentTarget.elements.namedItem('email') as HTMLInputElement | null)?.focus();
+      return;
+    }
     const fromCard = event.currentTarget.dataset.couponSurface === 'card';
     if (fromCard) openerRef.current = event.currentTarget.querySelector('button[type=submit]');
     sendingRef.current = true;
@@ -211,17 +218,17 @@ export function RepairCoupon({ lang, navigatePath, compact = false, dialogOnly =
         body: JSON.stringify({ email: email.trim(), language: lang, consent: true, marketingOptIn: consent, website, requestId: requestRef.current, consentVersion: campaign.repairCoupon.consentVersion })
       });
       const data: CouponResult = await response.json();
-      if (!response.ok || !data.ok) {
-        if (response.status === 429) setError(t.rateError);
-        else if (response.status === 410) setError(t.closed);
-        else if (response.status === 400) setError(t.validation);
+      if (!response.ok || data.ok !== true) {
+        if (response.status === 429) setError('rateError');
+        else if (response.status === 410) setError('closed');
+        else if (response.status === 400) setError('validation');
         else if (response.status === 503) {
           // Keep the entered email and request ID in memory for a safe retry.
           // A stopped service must never turn into a generated/fake coupon.
           if (fromCard) { dialogRef.current?.showModal(); setOpen(true); }
           setReady(false);
-          setError(t.error);
-        } else setError(t.error);
+          setError('error');
+        } else setError('error');
         return;
       }
       if (fromCard) { dialogRef.current?.showModal(); setOpen(true); }
@@ -233,7 +240,7 @@ export function RepairCoupon({ lang, navigatePath, compact = false, dialogOnly =
       couponEvent('repair_coupon_saved', lang);
     } catch {
       // No success state is shown without an acknowledged database save.
-      setError(t.error);
+      setError('error');
     } finally {
       window.clearTimeout(timeout);
       sendingRef.current = false;
@@ -242,8 +249,8 @@ export function RepairCoupon({ lang, navigatePath, compact = false, dialogOnly =
   }
   async function copyCode() {
     if (!result?.code) return;
-    try { await navigator.clipboard.writeText(result.code); setCopyStatus(t.copied); }
-    catch { setCopyStatus(t.copyFallback); }
+    try { await navigator.clipboard.writeText(result.code); setCopyStatus('copied'); }
+    catch { setCopyStatus('copyFallback'); }
   }
 
   if (!active && !result) return null;
@@ -256,7 +263,7 @@ export function RepairCoupon({ lang, navigatePath, compact = false, dialogOnly =
           <div className="septCouponTicketAction">
             {ready || result ? <button ref={ticketRef} type="button" onClick={openCoupon}>{result?.code ? t.codeLabel : t.cta}<ArrowRight size={18} aria-hidden="true" /></button>
               : checking && ready === null ? <button type="button" disabled aria-busy="true">{t.checking}</button>
-              : <CouponSupport t={t} checking={checking} onRetry={() => void checkAvailability()} onBook={() => navigatePath('/book-repair?source=coupon-help')} />}
+              : <CouponSupport t={t} checking={checking} onRetry={() => void checkAvailability()} onBook={() => navigatePath(localizedPath('/book-repair?source=coupon-help', lang))} />}
             <details className="couponInlineTerms"><summary><ShieldCheck size={14} aria-hidden="true" />{t.termsTitle}</summary><p>{t.terms}</p></details>
           </div>
         </div>
@@ -272,25 +279,25 @@ export function RepairCoupon({ lang, navigatePath, compact = false, dialogOnly =
               <button type="button" aria-pressed={choice === 'repair'} disabled={saving || ultraSaving} onClick={() => setChoice('repair')}><Wrench size={20} aria-hidden="true" /><span>{w.repair}</span></button>
               <button type="button" aria-pressed={choice === 'ultra'} disabled={saving || ultraSaving} onClick={() => setChoice('ultra')}><Smartphone size={20} aria-hidden="true" /><span>{w.ultra}</span></button>
             </div>
-            <a className="welcomeUltraLink" href="/ultra-mobile" onClick={closeCoupon}>{w.what}</a>
+            <a className="welcomeUltraLink" href={localizedPath('/ultra-mobile', lang)} onClick={closeCoupon}>{w.what}</a>
           </>}
           {!compact && <div hidden={choice !== 'ultra'}><WelcomeUltraForm lang={lang} id={`${id}-ultra`} onDone={closeCoupon} onBusyChange={setUltraSaving} /><p className="welcomeSmallPrint welcomeScope">{w.switchNote}</p><button type="button" className="septCouponTextButton" onClick={closeCoupon}>{t.notNow}</button></div>}
           {(compact || choice === 'repair') && (result?.ok ? <div className="septCouponSuccess">
             <CheckCircle2 size={34} aria-hidden="true" />
             <h2 id={`${id}-title`} ref={successRef} tabIndex={-1}>{result.code ? t.successTitle : t.pendingTitle}</h2>
             <p>{result.code ? t.successText : t.duplicate}</p>
-            {result.code && <><label htmlFor={`${id}-code`}>{t.codeLabel}</label><div className="septCouponCode"><input id={`${id}-code`} readOnly value={result.code} onFocus={(event) => event.currentTarget.select()} /><button type="button" onClick={() => void copyCode()}>{t.copy}</button></div><p role="status">{copyStatus}</p></>}
+            {result.code && <><label htmlFor={`${id}-code`}>{t.codeLabel}</label><div className="septCouponCode"><input id={`${id}-code`} readOnly value={result.code} onFocus={(event) => event.currentTarget.select()} /><button type="button" onClick={() => void copyCode()}>{t.copy}</button></div><p role="status">{copyStatus ? t[copyStatus] : ''}</p></>}
             {result.code && result.emailStatus !== 'saved' && <p className="septCouponEmailNote">{result.emailStatus === 'accepted' ? t.emailSent : t.emailNotSent}</p>}
             <p className="septCouponTerms">{t.terms}</p>
-            <button type="button" className="septCouponSubmit" onClick={() => { closeCoupon(); navigatePath('/book-repair?source=repair-coupon'); }}>{t.book}<ArrowRight size={18} /></button>
+            <button type="button" className="septCouponSubmit" onClick={() => { closeCoupon(); navigatePath(localizedPath('/book-repair?source=repair-coupon', lang)); }}>{t.book}<ArrowRight size={18} /></button>
             <button type="button" className="septCouponTextButton" onClick={closeCoupon}>{t.done}</button>
           </div> : <>
             {compact ? <><h2 id={`${id}-title`}>{t.modalTitle}</h2><p>{t.modalIntro}</p></> : <div className="welcomeRepairValue"><strong>10<span>%</span></strong><div><h3>{w.repairTitle}</h3><p>{w.repairIntro}</p></div></div>}
             <p className="septCouponScope">{t.scope}</p>
-            {ready === true ? <RepairCouponForm t={t} id={`${id}-dialog`} surface="dialog" emailRef={emailRef} email={email} consent={consent} website={website} saving={saving} error={error}
+            {ready === true ? <RepairCouponForm t={t} id={`${id}-dialog`} surface="dialog" emailRef={emailRef} email={email} consent={consent} website={website} saving={saving} error={error ? t[error] : ''} emailInvalid={error === 'validation'}
               onEmail={(value)=>{setEmail(value);setError('');requestRef.current='';}} onConsent={(value)=>{setConsent(value);requestRef.current='';}} onWebsite={setWebsite} onSubmit={event=>void submit(event)} />
               : checking && ready === null ? <p role="status" className="welcomeChecking">{t.checking}</p>
-              : <CouponSupport t={t} checking={checking} onRetry={() => { setError(''); void checkAvailability(); }} onBook={() => { closeCoupon(); navigatePath('/book-repair?source=coupon-help'); }} />}
+              : <CouponSupport t={t} checking={checking} onRetry={() => { setError(''); void checkAvailability(); }} onBook={() => { closeCoupon(); navigatePath(localizedPath('/book-repair?source=coupon-help', lang)); }} />}
             <button type="button" className="septCouponTextButton" onClick={closeCoupon}>{t.notNow}</button>
             <details className="septCouponDetails"><summary>{t.termsTitle}</summary><p>{t.terms}</p></details>
             <details className="septCouponDetails"><summary>{t.privacyTitle}</summary><p>{t.privacy}</p></details>
