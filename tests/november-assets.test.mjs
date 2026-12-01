@@ -40,6 +40,6 @@ test('coupon recovery text exists in every supported language',()=>{
 test('coupon details are available even when online signup is not ready',()=>{
  const jsx=read('src/RepairCoupon.tsx');assert(jsx.includes('<details className="couponInlineTerms">'));assert(jsx.includes('<p>{t.terms}</p>'));
 });
-test('automatic invitation still requires a ready backend and does not interrupt booking',()=>{
- const jsx=read('src/RepairCoupon.tsx');assert(jsx.includes('useRepairOffer(!compact && ready === true && active && !result && !open)'));
+test('welcome invitation keeps the Ultra choice available while repair signup requires readiness',()=>{
+ const jsx=read('src/RepairCoupon.tsx');assert(jsx.includes('useRepairOffer(!compact && active && !result && !open)'));assert(jsx.includes('ready === true ? <RepairCouponForm'));assert(jsx.includes('<WelcomeUltraForm'));assert(jsx.includes('href="/ultra-mobile"'));
 });

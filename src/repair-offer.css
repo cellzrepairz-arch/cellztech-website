@@ -49,3 +49,61 @@
 .repairOfferTop { color: #77501e; }
 .repairOfferIcon { background: #fbf4e8; border-color: #eadbc4; color: #0868d4; }
 .repairOfferCard .repairOfferValue { color: #0868d4 !important; }
+
+/* December welcome: one accessible arrival dialog for repair and Ultra requests. */
+.septCouponSection.welcomeDialogOnly { margin: 0; padding: 0; height: 0; background: transparent; }
+.septCouponDialog.welcomeDialog { width: min(600px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); border: 1px solid #c6d9ed; border-radius: 24px; color: #102b45; }
+.welcomeDialog *, .welcomeDialog *::before, .welcomeDialog *::after { box-sizing: border-box; }
+.welcomeDialog .septCouponDialogInner { padding: 30px 32px 20px; border-top: 5px solid #0868d4; background: linear-gradient(150deg, #edf6ff 0, #fff 180px); }
+.welcomeDialog .septCouponDialogBadge { color: #175d9d; background: transparent; font-size: .78rem; letter-spacing: .045em; padding-right: 34px; }
+.welcomeDialog h2[tabindex="-1"]:focus { outline: none; }
+.welcomeDialog .septCouponClose { top: 9px; right: 9px; min-width: 44px; min-height: 44px; color: #294c6b; }
+.welcomeDialog h2 { margin: 16px 0 9px; font-size: clamp(1.7rem, 5vw, 2.1rem); line-height: 1.15; letter-spacing: -.035em; }
+.welcomeDialog h3 { color: #142f49; font-size: 1.16rem; line-height: 1.3; letter-spacing: -.02em; margin: 0 0 8px; }
+.welcomeDialog p { font-size: 1rem; line-height: 1.5; color: #4c6278; }
+.welcomeDialog .welcomeIntro { margin-bottom: 20px; }
+.welcomeChoices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.welcomeChoices button { display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 64px; width: 100%; padding: 14px; border: 1px solid #c8d7e6; border-radius: 13px; font: inherit; font-size: .94rem; font-weight: 700; line-height: 1.35; text-align: left; color: #24435e; background: #fff; cursor: pointer; }
+.welcomeChoices svg { flex-shrink: 0; }
+.welcomeChoices button[aria-pressed="true"] { border: 2px solid #0868d4; padding: 13px; background: #edf6ff; color: #0755ad; }
+.welcomeChoices button:hover { background: #f0f6fc; }
+.welcomeChoices button:disabled { cursor: wait; opacity: .6; }
+.welcomeUltraLink { display: block; width: fit-content; margin: 9px 0 18px auto; padding: 4px 0; color: #075bb8; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
+.welcomeRepairValue { display: flex; align-items: center; gap: 20px; padding: 16px 18px; margin: 0 0 12px; background: #edf5fe; border: 1px solid #d3e4f7; border-radius: 14px; }
+.welcomeRepairValue > strong { color: #075cbd; font-size: 3.5rem; font-weight: 800; line-height: 1; letter-spacing: -.06em; white-space: nowrap; }
+.welcomeRepairValue > strong > span { font-size: 2rem; }
+.welcomeRepairValue h3 { font-size: 1.1rem; margin: 0 0 5px; }
+.welcomeDialog .welcomeRepairValue p { font-size: .875rem; margin: 0; }
+.welcomeDialog .septCouponScope { font-size: .81rem; margin: 0 0 14px; line-height: 1.45; }
+.welcomeDialog .repairCouponForm .septCouponEmailLabel, .welcomeUltraForm label { display: block; font-size: .875rem; font-weight: 650; color: #29435d; margin: 0 0 7px; }
+.welcomeDialog .repairCouponForm .septCouponConsent { font-size: .81rem; line-height: 1.5; margin: 13px 0; }
+.welcomeDialog .repairCouponForm .septCouponSubmit, .welcomeDialog .welcomeUltraForm .septCouponSubmit { font-size: 1rem; min-height: 48px; background: #0868d4; border-radius: 12px; }
+.welcomeDialog .repairCouponRequestNote, .welcomeDialog .septCouponConfirmNote, .welcomeDialog .welcomeSmallPrint, .welcomeDialog .septCouponTerms, .welcomeDialog .septCouponDetails, .welcomeDialog .septCouponDetails p { font-size: .81rem !important; line-height: 1.5 !important; color: #53677b; }
+.welcomeDialog .septCouponConfirmNote { margin: 8px 0 4px; }
+.welcomeDialog .septCouponDetails { padding: 10px 0; }
+.welcomeDialog .septCouponDetails summary { font-size: .875rem; }
+.welcomeDialog .septCouponTextButton { font-size: .875rem; min-height: 44px; }
+.welcomeUltraForm > p { margin: 0 0 16px; }
+.welcomeContactRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.welcomeUltraForm input:not([type=checkbox]) { display: block; width: 100%; min-height: 46px; margin: 7px 0 13px; padding: 11px 12px; border: 1px solid #bfcede; border-radius: 10px; background: #fff; color: #142f49; font: inherit; font-size: 1rem; font-weight: 400; }
+.welcomeUltraForm .septCouponSubmit { margin-top: 4px; }
+.welcomeUltraForm .welcomeSmallPrint { margin: 11px 0 0; }
+.welcomeDialog .welcomeScope { border-top: 1px solid #e1e8f1; padding-top: 10px; margin: 12px 0 0; }
+.welcomeUltraSuccess { padding: 22px; border-radius: 14px; background: #eff9f5; border: 1px solid #d2ebdf; }
+.welcomeUltraSuccess > svg { color: #17784f; margin-bottom: 12px; }
+.welcomeUltraSuccess a { color: #075bb8; font-size: .94rem; font-weight: 650; }
+.welcomeDialog .couponSupport { font-size: .94rem; }
+.welcomeDialog .couponSupport p { font-size: .94rem; }
+.welcomeDialog .welcomeChecking { border: 1px solid #dce6f0; border-radius: 10px; padding: 16px; background: #f6f9fd; }
+.welcomeDialog :is(button,a,input,summary):focus-visible { outline: 3px solid #1274df; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .welcomeDialog .septCouponDialogInner { padding: 25px 20px 14px; }
+  .welcomeChoices { gap: 8px; }
+  .welcomeChoices button { flex-direction: column; align-items: flex-start; gap: 8px; font-size: .875rem; padding: 12px; }
+  .welcomeChoices button[aria-pressed="true"] { padding: 11px; }
+  .welcomeRepairValue { gap: 14px; padding: 14px; }
+  .welcomeRepairValue > strong { font-size: 3rem; }
+  .welcomeRepairValue h3 { font-size: 1rem; }
+  .welcomeContactRow { grid-template-columns: 1fr; gap: 0; }
+}
+@media print { .welcomeDialog { display: none !important; } }

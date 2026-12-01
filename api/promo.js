@@ -68,7 +68,7 @@ export default async function handler(req, res) {
         || (body.website !== undefined && body.website !== '') || typeof body.language !== 'string' || !Object.hasOwn(copy, body.language)) {
         return json(res, 400, { ok: false, error: 'invalid_signup' });
       }
-      if (!configured()) return json(res, 503, { ok: false, error: 'temporarily_unavailable' });
+      if (!configured() || !(await couponHealth()).ready) return json(res, 503, { ok: false, error: 'temporarily_unavailable' });
       if (!await rateLimit(req, email)) { res.setHeader('Retry-After', '3600'); return json(res, 429, { ok: false, error: 'rate_limited' }); }
       const saved = await rpc('cellztech_promo_signup_v2', {
         p_email: email, p_language: lang, p_request_id: body.requestId,
@@ -76,7 +76,7 @@ export default async function handler(req, res) {
         p_marketing_opt_in: body.marketingOptIn === true
       });
       const row = saved?.record;
-      if (!row?.id || !/^(?:BTS10|NOV10)-[A-F0-9]{12}$/.test(row.coupon_code || '')) throw new Error('invalid_save_response');
+      if (!row?.id || !/^(?:BTS10|NOV10|DEC10)-[A-F0-9]{12}$/.test(row.coupon_code || '')) throw new Error('invalid_save_response');
       let emailStatus = row.email_status;
       if (saved.shouldSend === true) {
         emailStatus = await sendCouponEmail(row);

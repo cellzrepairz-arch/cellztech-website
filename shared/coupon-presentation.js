@@ -1,8 +1,9 @@
 // No customer email or tracking identifier is stored here: only UI preferences.
-export const DISMISS_KEY = 'cellztech-nov26-coupon-dismissed';
+export const DISMISS_KEY = 'cellztech-dec26-welcome-dismissed';
+// Retain these keys so a previously claimed repair coupon is not lost or reissued.
 export const CLAIM_KEY = 'cellztech-nov26-coupon-claimed';
 export const CODE_KEY = 'cellztech-nov26-coupon-code';
-export const OFFER_DELAY_MS = 18000;
+export const OFFER_DELAY_MS = 0;
 export const DISMISS_FOR_MS = 7 * 24 * 60 * 60 * 1000;
 const memory = new Map();
 export function readPreference(key) {
@@ -16,12 +17,12 @@ export function writePreference(key, value) {
 }
 export function eligibleOfferPath(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/';
-  return path === '/' || path === '/repairs';
+  return ['/', '/repairs', '/ultra-mobile', '/xfinity-prepaid', '/phones', '/accessories', '/buyback', '/about', '/contact'].includes(path);
 }
 export function recentlyDismissed(value, now = Date.now()) {
   const timestamp = Number(value);
   return Number.isFinite(timestamp) && timestamp > 0 && timestamp <= now && now - timestamp < DISMISS_FOR_MS;
 }
 export function validCouponCode(value) {
-  return typeof value === 'string' && /^(?:BTS10|NOV10)-[A-F0-9]{12}$/.test(value);
+  return typeof value === 'string' && /^(?:BTS10|NOV10|DEC10)-[A-F0-9]{12}$/.test(value);
 }

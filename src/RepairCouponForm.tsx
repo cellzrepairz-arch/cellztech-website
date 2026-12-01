@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import couponCopy from '../shared/coupon-copy.json';
 
 type Props = {
@@ -18,7 +17,7 @@ export function RepairCouponForm({t,id,email,consent,website,saving,error,surfac
     <div className="septCouponHoney" aria-hidden="true"><label htmlFor={`${id}-website`}>Website</label><input id={`${id}-website`} name="website" value={website} onChange={event=>onWebsite(event.target.value)} autoComplete="off" tabIndex={-1} /></div>
     <label className="septCouponConsent"><input type="checkbox" name="marketingOptIn" checked={consent} onChange={event=>onConsent(event.target.checked)} disabled={saving} /><span>{t.consent}</span></label>
     {error && <p id={`${id}-error`} className="septCouponError" role="alert">{error}</p>}
-    <button type="submit" className="septCouponSubmit" disabled={saving} aria-busy={saving}>{saving ? t.saving : t.submit}<ArrowRight size={17} aria-hidden="true" /></button>
+    <button type="submit" className="septCouponSubmit" disabled={saving} aria-busy={saving}>{saving ? t.saving : t.submit}</button>
     <p id={`${id}-note`} className="repairCouponRequestNote">{t.requestNote}</p>
     {surface === 'dialog' && <p className="septCouponConfirmNote">{t.confirmNote}</p>}
   </form>;

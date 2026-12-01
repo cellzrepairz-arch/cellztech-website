@@ -35,7 +35,7 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
     if (sending.current || status === 'success' || expired) return;
     sending.current = true; setStatus('sending');
     const plan = selection?.plan || x.help;
-    const notes = [selection?.notes, form.notes, `Website source: november-2026; offer=${kind}; language=${lang}.`].filter(Boolean).join('\n');
+    const notes = [selection?.notes, form.notes, `Website source: december-2026; offer=${kind}; language=${lang}.`].filter(Boolean).join('\n');
     try {
       const response = await fetch('/api/sim-request', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -44,7 +44,7 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error('Request not confirmed');
       setStatus('success');
-      void fetch('/api/track-visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: '/event/november_ultra_request_saved', page: 'november_ultra_request_saved', language: lang }) }).catch(() => undefined);
+      void fetch('/api/track-visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: '/event/december_ultra_request_saved', page: 'december_ultra_request_saved', language: lang }) }).catch(() => undefined);
     } catch { setStatus('error'); } finally { sending.current = false; }
   };
   if (status === 'success') return <main className="oct-page" id="main-content"><section className="oct-section"><div className="oct-container oct-inquiry-success" role="status"><CheckCircle2 size={40}/><h1>{x.sent}</h1><p>{x.next}</p><a className="oct-button" href="/ultra-mobile">{t.ui.compare}<ArrowRight size={18}/></a><a className="oct-call-inline" href="tel:7734137489"><Phone size={16}/>773-413-7489</a></div></section></main>;

@@ -1,3 +1,3 @@
-// Backward-compatible November entrypoint.
+// Backward-compatible seasonal entrypoint.
 export { siteCopy as octoberCopy } from './site-copy';
 export type { SiteLanguage as OctoberLanguage, SiteCopy as OctoberCopy } from './site-copy';

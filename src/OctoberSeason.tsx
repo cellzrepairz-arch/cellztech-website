@@ -1,2 +1,2 @@
-// Backward-compatible November entrypoint.
+// Backward-compatible seasonal entrypoint.
 export { AutumnLeaf, SeasonDetails as OctoberDetails } from './SeasonDetails';

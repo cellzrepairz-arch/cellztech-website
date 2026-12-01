@@ -1,7 +1,7 @@
 import { siteCopy, type SiteLanguage } from './site-copy';
 import { holidayPlans } from './ultra-offers';
 export const SITE_ORIGIN = 'https://cellztech.com';
-export const SEO_IMAGE = `${SITE_ORIGIN}/november/og-cellztech-november.png`;
+export const SEO_IMAGE = `${SITE_ORIGIN}/december/og-cellztech-december.png`;
 export const publicSeoPages: Record<string, { title: string; description: string }> = {
   '/': { title: siteCopy.en.seo.homeTitle, description: siteCopy.en.seo.homeDescription },
   '/ultra-mobile': { title: siteCopy.en.seo.ultraTitle, description: siteCopy.en.seo.ultraDescription },
@@ -22,7 +22,7 @@ export function schemaFor(path: string, lang: SiteLanguage) {
   if(path==='/' || path==='/ultra-mobile') {
     const faq=path==='/'?[t.faq[5],t.faq[0],t.faq[2]]:t.faq;
     graph.push({'@type':'FAQPage','@id':`${url}#faq`,mainEntity:faq.map(x=>({'@type':'Question',name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}))});
-    if(path==='/ultra-mobile' && Date.now()<Date.parse('2027-01-01T00:00:00-06:00')) graph.push({'@type':'OfferCatalog',name:t.holiday.subtitle,'@id':`${url}#holiday`,itemListElement:holidayPlans.map(p=>({'@type':'Offer',name:`Ultra ${p.name} — 12 months`,description:`${t.ui.newCustomer}. ${t.holiday.eligibility} ${t.ui.tax}`,price:p.total,priceCurrency:'USD',validFrom:'2026-11-01',validThrough:'2026-12-31',url:`${url}#holiday`,seller:{'@id':`${SITE_ORIGIN}/#business`},itemOffered:{'@type':'Service',name:`Ultra Mobile ${p.name} 12-month plan`}}))});
+    if(path==='/ultra-mobile' && Date.now()<Date.parse('2027-01-01T00:00:00-06:00')) graph.push({'@type':'OfferCatalog',name:t.holiday.subtitle,'@id':`${url}#holiday`,itemListElement:holidayPlans.map(p=>({'@type':'Offer',name:`Ultra ${p.name} — 12 months`,description:`${t.ui.newCustomer}. ${t.holiday.eligibility} ${t.ui.tax}`,price:p.total,priceCurrency:'USD',validFrom:'2026-10-01',validThrough:'2026-12-31',url:`${url}#holiday`,seller:{'@id':`${SITE_ORIGIN}/#business`},itemOffered:{'@type':'Service',name:`Ultra Mobile ${p.name} 12-month plan`}}))});
   }
   return {'@context':'https://schema.org','@graph':graph};
 }
