@@ -37,7 +37,9 @@ import './site-pages.css';
 import './repair-coupon.css';
 import './november-polish.css';
 import './repair-offer.css';
+import './site-header.css';
 import { PromoAdmin } from './PromoAdmin';
+import { HolidayNotice } from './NovemberNotice';
 import { getInitialLanguage, localizedPath, rememberLanguage } from './site-language';
 import { shellCopy } from './shell-copy';
 
@@ -3134,6 +3136,7 @@ function App() {
   return (
     <>
       <Header page={page} setPage={setPage} lang={lang} setLang={setLang} />
+      {page !== 'admin' && <HolidayNotice lang={lang} />}
       <PageDetail page={page} lang={lang} />
       <Footer lang={lang} />
       {!['home', 'repairs', 'book', 'sim', 'admin'].includes(page) && <RepairCoupon lang={lang} dialogOnly navigatePath={goToPath} />}

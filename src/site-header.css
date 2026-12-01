@@ -1,0 +1,41 @@
+/* Keep the full desktop navigation on one readable line in every language. */
+@media (min-width: 1280px) {
+  .header .headerInner {
+    width: min(100% - 40px, 1280px);
+    gap: 14px;
+  }
+
+  .header .desktopNav {
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  .header .desktopNav a {
+    padding: 10px 7px;
+    font-size: .8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .header .headerActions { gap: 8px; }
+  .header .bookHeaderButton,
+  .header .callButton {
+    padding: 12px 16px;
+    font-size: .8125rem;
+    white-space: nowrap;
+  }
+
+  .header .languageSelect { gap: 5px; padding: 8px 9px; }
+  .header .languageSelect select { font-size: .8125rem; }
+}
+
+/* Use the existing menu before longer labels would need to wrap or shrink. */
+@media (max-width: 1279px) {
+  .header .desktopNav { display: none; }
+  .header .menuButton { display: inline-flex; }
+  .header .mobileNav { display: block; }
+}
+
+@media (max-width: 700px) {
+  .novNotice + .bookingModern { padding-top: 48px; }
+}
