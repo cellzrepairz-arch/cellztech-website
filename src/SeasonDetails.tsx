@@ -22,8 +22,8 @@ export function ChristmasLights() {
       key={index}
       style={{
         '--bulb-color': bulbColors[index % bulbColors.length],
-        '--twinkle-delay': `${-((index * 1.37) % 7.2).toFixed(2)}s`,
-        '--twinkle-duration': `${(5.4 + (index % 5) * .6).toFixed(1)}s`,
+        '--twinkle-delay': `${-((index * 1.17) % 4.2).toFixed(2)}s`,
+        '--twinkle-duration': `${(2.8 + (index % 5) * .35).toFixed(2)}s`,
         '--bulb-tilt': `${[-9, 6, -4, 10, -6][index % 5]}deg`
       } as React.CSSProperties}
     >

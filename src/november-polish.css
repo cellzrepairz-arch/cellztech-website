@@ -113,11 +113,11 @@
 .dec-light-wire { position: absolute; top: 0; left: 0; width: 100%; height: 9px; overflow: visible; }
 .dec-c7-bulb { position: relative; top: 3px; flex: 0 0 24px; overflow: visible; transform: rotate(var(--bulb-tilt)); transform-origin: 50% 2px; }
 .dec-c7-glass { opacity: .93; animation: dec-c7-twinkle var(--twinkle-duration) ease-in-out var(--twinkle-delay) infinite; }
-.dec-c7-glow { opacity: .2; filter: blur(3px); }
+.dec-c7-glow { opacity: .58; filter: blur(3px); }
 @keyframes dec-c7-twinkle {
-  0%, 100% { opacity: .77; filter: brightness(.94); }
-  34%, 45% { opacity: 1; filter: brightness(1.14); }
-  72% { opacity: .87; filter: brightness(1.02); }
+  0%, 100% { opacity: .28; filter: brightness(.6) drop-shadow(0 0 0 transparent); }
+  24%, 42% { opacity: 1; filter: brightness(1.4) drop-shadow(0 0 5px currentColor); }
+  68% { opacity: .46; filter: brightness(.8) drop-shadow(0 0 2px currentColor); }
 }
 .nov-modern .oct-device-card { isolation:isolate; }
 .nov-modern .oct-device-label { position:relative; z-index:2; max-width:65%; }

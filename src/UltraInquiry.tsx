@@ -1,3 +1,4 @@
+import { localizedPath } from './site-language';
 import React, { useMemo, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Phone, ShieldCheck } from 'lucide-react';
 import { siteCopy, type SiteLanguage } from './site-copy';
@@ -47,7 +48,7 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
       void fetch('/api/track-visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: '/event/december_ultra_request_saved', page: 'december_ultra_request_saved', language: lang }) }).catch(() => undefined);
     } catch { setStatus('error'); } finally { sending.current = false; }
   };
-  if (status === 'success') return <main className="oct-page" id="main-content"><section className="oct-section"><div className="oct-container oct-inquiry-success" role="status"><CheckCircle2 size={40}/><h1>{x.sent}</h1><p>{x.next}</p><a className="oct-button" href="/ultra-mobile">{t.ui.compare}<ArrowRight size={18}/></a><a className="oct-call-inline" href="tel:7734137489"><Phone size={16}/>773-413-7489</a></div></section></main>;
+  if (status === 'success') return <main className="oct-page" id="main-content"><section className="oct-section"><div className="oct-container oct-inquiry-success" role="status"><CheckCircle2 size={40}/><h1>{x.sent}</h1><p>{x.next}</p><a className="oct-button" href={localizedPath('/ultra-mobile',lang)}>{t.ui.compare}<ArrowRight size={18}/></a><a className="oct-call-inline" href="tel:7734137489"><Phone size={16}/>773-413-7489</a></div></section></main>;
   return <main className="oct-page" id="main-content"><section className="oct-section oct-inquiry"><div className="oct-container">
     <span className="oct-eyebrow">ULTRA MOBILE · CELLZTECH</span><h1>{x.title}</h1><p className="oct-lede">{x.intro}</p>
     {oldRequest.includes('august') && oldRequest !== 'august-family-plan' && <p className="oct-notice">{x.legacy}</p>}
@@ -60,7 +61,7 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
         {kind !== 'family' && oneTotal > 0 && <label>{x.cards}<select value={form.simQuantity} onChange={e => update('simQuantity',e.target.value)}>{[1,2,3,4,5].map(n => <option key={n}>{n}</option>)}</select></label>}
         {selection && <div className="oct-selected-offer"><strong>{selection.plan}</strong><p>{selection.duration} {selection.price}</p>{total > 0 && <><small>{x.total}</small><b>{money(total)}</b><small>{kind === 'family' ? t.family.priceFor : t.ui.upfront} · {t.ui.tax}</small></>}<p>{selection.notes}</p></div>}
         {kind === '25gb' && <p className="oct-fine-print">{t.monthly.rule}</p>}
-        <a className="oct-text-link" href="/ultra-mobile">{t.ui.compare}<ArrowRight size={17}/></a>
+        <a className="oct-text-link" href={localizedPath('/ultra-mobile',lang)}>{t.ui.compare}<ArrowRight size={17}/></a>
         <p className="oct-fine-print"><ShieldCheck size={17}/>{t.ui.noPayment}</p>
       </section>
       <section className="oct-inquiry-fields" aria-labelledby="oct-contact-form"><h2 id="oct-contact-form">{x.contact}</h2>

@@ -1,7 +1,8 @@
 import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { welcomeCopy } from './welcome-copy';
-import { validPhone } from '../shared/booking-rules';
+import { contactFieldErrors, type ContactField } from './public-form-helpers';
+import { localizedPath } from './site-language';
 
 type Language = keyof typeof welcomeCopy;
 
@@ -10,19 +11,25 @@ export function WelcomeUltraForm({ lang, id, onDone, onBusyChange }: { lang: Lan
   const t = welcomeCopy[lang];
   const [form, setForm] = React.useState({ name: '', phone: '', email: '', website: '' });
   const [state, setState] = React.useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  const [phoneInvalid, setPhoneInvalid] = React.useState(false);
+  const [touched, setTouched] = React.useState<Partial<Record<ContactField, boolean>>>({});
   const sending = React.useRef(false);
   const successRef = React.useRef<HTMLHeadingElement>(null);
+  const errors = contactFieldErrors(form);
   const update = (key: keyof typeof form, value: string) => {
-    if (key === 'phone') setPhoneInvalid(false);
+    if (state === 'error') setState('idle');
     setForm(current => ({ ...current, [key]: value }));
   };
   React.useEffect(() => { if (state === 'saved') successRef.current?.focus(); }, [state]);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending.current || state === 'saved' || !event.currentTarget.checkValidity()) return;
+    if (sending.current || state === 'saved') return;
     if (form.website) { setState('error'); return; }
-    if (!validPhone(form.phone.trim())) { setPhoneInvalid(true); return; }
+    setTouched({ name: true, phone: true, email: true });
+    const invalidField = (['name', 'phone', 'email'] as const).find(key => errors[key]);
+    if (invalidField) {
+      (event.currentTarget.elements.namedItem(invalidField) as HTMLInputElement | null)?.focus();
+      return;
+    }
     sending.current = true;
     onBusyChange(true);
     setState('saving');
@@ -49,16 +56,14 @@ export function WelcomeUltraForm({ lang, id, onDone, onBusyChange }: { lang: Lan
   if (state === 'saved') return <div className="welcomeUltraSuccess" role="status">
     <CheckCircle2 size={32} aria-hidden="true" />
     <h3 ref={successRef} tabIndex={-1}>{t.received}</h3><p>{t.next}</p>
-    <a href="/ultra-mobile" onClick={onDone}>{t.compare}</a>
+    <a href={localizedPath('/ultra-mobile', lang)} onClick={onDone}>{t.compare}</a>
   </div>;
-  return <form className="welcomeUltraForm" onSubmit={event => void submit(event)}>
+  return <form className="welcomeUltraForm" noValidate onSubmit={event => void submit(event)}>
     <h3>{t.ultraTitle}</h3><p>{t.ultraIntro}</p>
     <div className="welcomeContactRow">
-      <label htmlFor={`${id}-name`}>{t.name}<input id={`${id}-name`} name="name" autoComplete="name" maxLength={120} required disabled={state === 'saving'} value={form.name} onChange={event => update('name', event.target.value)} /></label>
-      <label htmlFor={`${id}-phone`}>{t.phone}<input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" minLength={7} maxLength={32} required disabled={state === 'saving'} value={form.phone} onChange={event => update('phone', event.target.value)} aria-invalid={phoneInvalid || undefined} aria-describedby={phoneInvalid ? `${id}-phone-error` : undefined} /></label>
+      {(['name', 'phone'] as const).map(key => <label key={key} htmlFor={`${id}-${key}`}>{t[key]}<input id={`${id}-${key}`} name={key} type={key === 'phone' ? 'tel' : 'text'} autoComplete={key === 'phone' ? 'tel' : 'name'} maxLength={key === 'phone' ? 32 : 120} required disabled={state === 'saving'} value={form[key]} onChange={event => update(key, event.target.value)} onBlur={() => setTouched(current => ({ ...current, [key]: true }))} aria-invalid={touched[key] && Boolean(errors[key]) || undefined} aria-describedby={touched[key] && errors[key] ? `${id}-${key}-error` : undefined} />{touched[key] && errors[key] && <span id={`${id}-${key}-error`} className="septCouponError" role="alert">{t[errors[key]]}</span>}</label>)}
     </div>
-    {phoneInvalid && <p id={`${id}-phone-error`} className="septCouponError" role="alert">{t.phoneError}</p>}
-    <label htmlFor={`${id}-email`}>{t.email}<input id={`${id}-email`} name="email" type="email" autoComplete="email" maxLength={254} required disabled={state === 'saving'} value={form.email} onChange={event => update('email', event.target.value)} /></label>
+    <label htmlFor={`${id}-email`}>{t.email}<input id={`${id}-email`} name="email" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} maxLength={254} required disabled={state === 'saving'} value={form.email} onChange={event => update('email', event.target.value)} onBlur={() => setTouched(current => ({ ...current, email: true }))} aria-invalid={touched.email && Boolean(errors.email) || undefined} aria-describedby={touched.email && errors.email ? `${id}-email-error` : undefined} />{touched.email && errors.email && <span id={`${id}-email-error`} className="septCouponError" role="alert">{t[errors.email]}</span>}</label>
     <div className="septCouponHoney" aria-hidden="true"><label htmlFor={`${id}-website`}>Website<input id={`${id}-website`} name="website" value={form.website} onChange={event => update('website', event.target.value)} autoComplete="off" tabIndex={-1} /></label></div>
     {state === 'error' && <p className="septCouponError" role="alert">{t.error} <a href="tel:7734137489">773-413-7489</a></p>}
     <button className="septCouponSubmit" type="submit" disabled={state === 'saving'} aria-busy={state === 'saving'}>{state === 'saving' ? t.sending : t.submit}</button>

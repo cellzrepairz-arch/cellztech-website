@@ -38,7 +38,7 @@
 .septCouponDetails summary { cursor: pointer; font-weight: 650; min-height: 24px; }
 .septCouponDetails p { font-size: 11px; margin: 8px 0 0; }
 .septCouponHoney { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.septCouponDialog .septCouponError { color: #a41d28; background: #fff2f2; border: 1px solid #ecc8ca; border-radius: 8px; padding: 10px; font-size: 12px; }
+.septCouponDialog .septCouponError { display: block; color: #a41d28; background: #fff2f2; border: 1px solid #ecc8ca; border-radius: 8px; padding: 10px; font-size: 12px; }
 .septCouponSuccess > svg { color: #18855d; margin-top: 18px; }
 .septCouponCode { display: flex; gap: 6px; border: 1px dashed #adc8e8; border-radius: 12px; background: #f1f7ff; padding: 10px; }
 .septCouponCode input { width: 100%; min-width: 0; font-family: monospace; font-weight: 700; font-size: 16px; background: transparent; border: 0; color: #163358; }

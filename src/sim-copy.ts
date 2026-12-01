@@ -9,7 +9,7 @@ export const simRequestCopy = {
       {
         "key": "pickup",
         "title": "Pick up in Chicago",
-        "text": "Reserve a SIM for pickup and activation help at CellzTech."
+        "text": "Request a SIM for pickup and activation help at CellzTech."
       },
       {
         "key": "esim",
@@ -32,18 +32,18 @@ export const simRequestCopy = {
     "options": [
       {
         "key": "shipping",
-        "title": "Wyślij fizyczną kartę SIM",
+        "title": "Zamów wysyłkę karty SIM",
         "text": "Poproś o wysyłkę fizycznej karty SIM Ultra Mobile na terenie USA."
       },
       {
         "key": "pickup",
         "title": "Odbiór w Chicago",
-        "text": "Zarezerwuj SIM do odbioru i pomocy przy aktywacji w CellzTech."
+        "text": "Poproś o odbiór karty SIM w CellzTech i pomoc przy aktywacji."
       },
       {
         "key": "esim",
         "title": "Zapytaj o eSIM",
-        "text": "Sprawdź, czy Twój zgodny telefon może użyć eSIM Ultra Mobile."
+        "text": "Sprawdź, czy Twój telefon obsługuje eSIM Ultra Mobile."
       }
     ],
     "name": "Imię i nazwisko",
@@ -61,18 +61,18 @@ export const simRequestCopy = {
     "options": [
       {
         "key": "shipping",
-        "title": "Enviar una SIM física",
+        "title": "Solicitar envío de SIM física",
         "text": "Solicita una tarjeta SIM física de Ultra Mobile enviada dentro de EE. UU."
       },
       {
         "key": "pickup",
         "title": "Recoger en Chicago",
-        "text": "Reserva una SIM para recogerla y recibir ayuda de activación en CellzTech."
+        "text": "Solicita una SIM para recogerla y recibir ayuda con la activación en CellzTech."
       },
       {
         "key": "esim",
         "title": "Preguntar por eSIM",
-        "text": "Revisa si tu teléfono compatible puede usar eSIM de Ultra Mobile."
+        "text": "Consulta si tu teléfono es compatible con eSIM de Ultra Mobile."
       }
     ],
     "name": "Nombre completo",
@@ -90,18 +90,18 @@ export const simRequestCopy = {
     "options": [
       {
         "key": "shipping",
-        "title": "Надіслати фізичну SIM",
+        "title": "Замовити доставку SIM-картки",
         "text": "Запит на доставку фізичної SIM-картки Ultra Mobile по США."
       },
       {
         "key": "pickup",
         "title": "Самовивіз у Чикаго",
-        "text": "Зарезервуйте SIM для самовивозу та допомоги з активацією в CellzTech."
+        "text": "Подайте запит на самовивіз SIM-картки та допомогу з активацією в CellzTech."
       },
       {
         "key": "esim",
         "title": "Запитати про eSIM",
-        "text": "Перевірте, чи сумісний телефон може використовувати eSIM Ultra Mobile."
+        "text": "Перевірте, чи ваш телефон підтримує eSIM Ultra Mobile."
       }
     ],
     "name": "Повне ім’я",
