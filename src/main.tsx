@@ -38,6 +38,7 @@ import './repair-coupon.css';
 import './november-polish.css';
 import './repair-offer.css';
 import './site-header.css';
+import './holiday-walkers.css';
 import { PromoAdmin } from './PromoAdmin';
 import { HolidayNotice } from './NovemberNotice';
 import { getInitialLanguage, localizedPath, rememberLanguage } from './site-language';
