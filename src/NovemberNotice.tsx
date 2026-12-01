@@ -1,6 +1,7 @@
 import { localizedPath } from './site-language';
 import React from 'react';
 import { ChristmasLights, WinterMark } from './SeasonDetails';
+import { HolidayWalkers } from './HolidayWalkers';
 import { HOLIDAY_END } from './ultra-offers';
 import type { SiteLanguage } from './site-copy';
 const text = {
@@ -12,7 +13,7 @@ const text = {
 export function HolidayNotice({lang}:{lang:SiteLanguage}) {
   if(Date.now() >= Date.parse(HOLIDAY_END)) return null;
   const t=text[lang];
-  return <div className="novNotice"><div className="oct-container"><strong><WinterMark />{t[0]}</strong><span>{t[1]}</span><a href={localizedPath('/ultra-mobile#holiday',lang)}>{t[2]}</a></div><ChristmasLights /></div>;
+  return <div className="novNotice"><div className="oct-container"><strong><WinterMark />{t[0]}</strong><span>{t[1]}</span><a href={localizedPath('/ultra-mobile#holiday',lang)}>{t[2]}</a></div><ChristmasLights /><HolidayWalkers /></div>;
 }
 // Legacy entrypoint retained for existing imports.
 export const NovemberNotice = HolidayNotice;
