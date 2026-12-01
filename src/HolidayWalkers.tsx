@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { localizedPath } from './site-language';
 import type { SiteLanguage } from './site-copy';
-import './holiday-walkers.css';
 
 const copy: Record<SiteLanguage, { phones: string; repairs: string; hide: string }> = {
   en: { phones: 'Santa: browse phones', repairs: 'Elf: see repair services', hide: 'Hide holiday characters' },
