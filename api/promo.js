@@ -37,6 +37,7 @@ async function rateLimit(req, email) {
 }
 
 export default async function handler(req, res) {
+  if (process.env.VERCEL_ENV==='preview') return res.status(503).json({ok:false,error:'preview_only'});
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.setHeader('X-Content-Type-Options', 'nosniff');

@@ -1,3 +1,6 @@
+import { readCampaign } from './campaign-ref';
+import { useCampaign } from './useCampaign';
+import { shop } from './shop-copy';
 import { localizedPath } from './site-language';
 import React, { useMemo, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Phone, ShieldCheck } from 'lucide-react';
@@ -16,7 +19,10 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
   const t = siteCopy[lang]; const c = simRequestCopy[lang]; const x = extra[lang];
   const initial = useMemo(() => new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search), []);
   const oldRequest = initial.get('request') || '';
-  const [kind, setKind] = useState(initial.get('offer') || initial.get('octOffer') || (oldRequest === 'family' || oldRequest === 'august-family-plan' ? 'family' : 'help'));
+  const {activation, renewal} = useCampaign();
+  const [requested, setKind] = useState(initial.get('offer') || initial.get('octOffer') || (oldRequest === 'family' || oldRequest === 'august-family-plan' ? 'family' : 'help'));
+  const expiredLink = (!activation && ['holiday','25gb','family'].includes(requested)) || (!renewal && requested==='renewal');
+  const kind = expiredLink || !['holiday','25gb','family','renewal','roaming','switch'].includes(requested) ? 'help' : requested;
   const [planId, setPlanId] = useState(initial.get('planId') || '8gb');
   const [months, setMonths] = useState(initial.get('months') || '1');
   const [familyLines, setFamilyLines] = useState(String(Math.min(4, Math.max(1, Math.trunc(Number(initial.get('lines')) || 4)))));
@@ -24,33 +30,34 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
   const selection = getOfferSelection(params, lang);
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const sending = useRef(false);
-  const [form, setForm] = useState({ requestType: 'pickup', simQuantity: '1', needsActivationHelp: true, name: '', phone: '', email: '', shippingAddress: '', shippingCity: '', shippingState: '', shippingZip: '', notes: '' });
+  const [form, setForm] = useState({ requestType: 'pickup', simQuantity: String(Math.min(5, Math.max(1, Math.trunc(Number(initial.get('lines')) || 1)))), needsActivationHelp: true, name: '', phone: '', email: '', shippingAddress: '', shippingCity: '', shippingState: '', shippingZip: '', notes: '' });
   const update = (key: keyof typeof form, value: string | boolean) => setForm(f => ({ ...f, [key]: value }));
   const quantity = kind === 'family' ? Number(familyLines) : Math.max(1, Math.min(5, Number(form.simQuantity) || 1));
   const oneTotal = kind === 'holiday' ? (holidayPlans.find(p => p.id === planId) || holidayPlans[0]).total : kind === '25gb' ? (monthly25Plans.find(p => p.duration === Number(months)) || monthly25Plans[0]).total : kind === 'family' ? familyTotals[Number(familyLines) - 1] : 0;
   const total = kind === 'family' ? familyTotals[Number(familyLines) - 1] : oneTotal * quantity;
   const expired = ['holiday','25gb','family'].includes(kind) ? Date.now() >= Date.parse(HOLIDAY_END) : kind === 'renewal' ? Date.now() >= Date.parse(RENEWAL_END) : false;
-  const offerOptions = [{ id: 'help', title: x.help }, { id: 'holiday', title: t.brief.holiday }, { id: '25gb', title: t.brief.monthly }, { id: 'family', title: t.brief.family }, { id: 'renewal', title: t.renewal.title }, { id: 'roaming', title: t.roam.title }, { id: 'switch', title: t.transfer.title }];
+  const offerOptions = [{ id: 'help', title: x.help }, { id: 'holiday', title: t.brief.holiday }, { id: '25gb', title: t.brief.monthly }, { id: 'family', title: t.brief.family }, { id: 'renewal', title: t.renewal.title }, { id: 'roaming', title: t.roam.title }, { id: 'switch', title: t.transfer.title }].filter(o => o.id==='renewal'?renewal:!['holiday','25gb','family'].includes(o.id) || activation);
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (sending.current || status === 'success' || expired) return;
+    if (import.meta.env.CT_PREVIEW || sending.current || status === 'success' || expired) return;
     sending.current = true; setStatus('sending');
     const plan = selection?.plan || x.help;
-    const notes = [selection?.notes, form.notes, `Website source: december-2026; offer=${kind}; language=${lang}.`].filter(Boolean).join('\n');
+    const notes = [selection?.notes, form.notes, `Website source: ${readCampaign() || 'cellztech'}; offer=${kind}; language=${lang}.`].filter(Boolean).join('\n');
     try {
       const response = await fetch('/api/sim-request', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, simQuantity: String(quantity), planInterest: plan, selectedDuration: selection?.duration || '', selectedDurationKey: selection?.durationKey || '1', selectedPrice: selection?.price || '', selectedBilled: total ? `${money(total)} ${t.ui.tax}` : '', language: lang, request: selection?.request || 'ultra-general', notes })
+        body: JSON.stringify({ ...form, campaign:readCampaign(), simQuantity: String(quantity), planInterest: plan, selectedDuration: selection?.duration || '', selectedDurationKey: selection?.durationKey || '1', selectedPrice: selection?.price || '', selectedBilled: total ? `${money(total)} ${t.ui.tax}` : '', language: lang, request: selection?.request || 'ultra-general', notes })
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error('Request not confirmed');
       setStatus('success');
-      void fetch('/api/track-visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: '/event/december_ultra_request_saved', page: 'december_ultra_request_saved', language: lang }) }).catch(() => undefined);
+      void fetch('/api/track-visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: '/event/ultra_request_saved', page: 'ultra_request_saved', language: lang }) }).catch(() => undefined);
     } catch { setStatus('error'); } finally { sending.current = false; }
   };
   if (status === 'success') return <main className="oct-page" id="main-content"><section className="oct-section"><div className="oct-container oct-inquiry-success" role="status"><CheckCircle2 size={40}/><h1>{x.sent}</h1><p>{x.next}</p><a className="oct-button" href={localizedPath('/ultra-mobile',lang)}>{t.ui.compare}<ArrowRight size={18}/></a><a className="oct-call-inline" href="tel:7734137489"><Phone size={16}/>773-413-7489</a></div></section></main>;
   return <main className="oct-page" id="main-content"><section className="oct-section oct-inquiry"><div className="oct-container">
     <span className="oct-eyebrow">ULTRA MOBILE · CELLZTECH</span><h1>{x.title}</h1><p className="oct-lede">{x.intro}</p>
+    {expiredLink && <p className="oct-notice" role="status">{shop[lang].closedOffer}</p>}
     {oldRequest.includes('august') && oldRequest !== 'august-family-plan' && <p className="oct-notice">{x.legacy}</p>}
     <form className="oct-inquiry-grid" onSubmit={submit}>
       <section className="oct-inquiry-options" aria-labelledby="oct-request-title"><h2 id="oct-request-title">{x.current}</h2>
@@ -73,7 +80,7 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
         <label>{x.comment}<textarea rows={3} maxLength={2000} value={form.notes} onChange={e => update('notes',e.target.value)}/></label>
         <p className="oct-fine-print">{x.privacy}</p>
         {expired && <p className="oct-form-error" role="alert">{x.expiry}</p>}{status === 'error' && <p className="oct-form-error" role="alert">{x.retry}</p>}
-        <button className="oct-button" type="submit" disabled={status === 'sending' || expired}>{status === 'sending' ? x.sending : x.submit}<ArrowRight size={18}/></button><p className="oct-fine-print">{c.disclaimer}</p>
+        <button className="oct-button" type="submit" disabled={import.meta.env.CT_PREVIEW || status === 'sending' || expired}>{status === 'sending' ? x.sending : x.submit}<ArrowRight size={18}/></button><p className="oct-fine-print">{c.disclaimer}</p>
       </section>
     </form>
   </div></section></main>;

@@ -1,10 +1,11 @@
 import { siteCopy, type SiteLanguage } from './site-copy';
-import { holidayPlans, periodLabel } from './ultra-offers';
+import { shop } from './shop-copy';
 export const SITE_ORIGIN = 'https://cellztech.com';
-export const SEO_IMAGE = `${SITE_ORIGIN}/december/og-cellztech-december.png`;
+export const SEO_IMAGE = `${SITE_ORIGIN}/repair-bench.webp`;
 export const publicSeoPages: Record<string, { title: string; description: string }> = {
   '/': { title: siteCopy.en.seo.homeTitle, description: siteCopy.en.seo.homeDescription },
   '/ultra-mobile': { title: siteCopy.en.seo.ultraTitle, description: siteCopy.en.seo.ultraDescription },
+  '/repair-status': { title: 'Check Your Repair Status | CellzTech Chicago', description: shop.en.statusHelp },
   '/repairs': { title: 'iPhone, Samsung & Tablet Repair in Chicago | CellzTech', description: 'Screen, battery, charging port and back glass repairs in Chicago. Visit Cellz Repairz on N Harlem Ave or request a repair. We confirm price and timing first.' },
   '/book-repair': { title: 'Request a Phone Repair in Chicago | CellzTech', description: 'Tell CellzTech your device, repair issue and preferred drop-off time. Our Chicago team confirms parts, price and availability before your repair.' },
   '/ultra-sim': { title: 'Ultra Mobile SIM & Activation Help in Chicago | CellzTech', description: 'Ask about Ultra Mobile plans, SIM pickup, shipping or eSIM at CellzTech. Compare eligible offers and get local help transferring your number.' },
@@ -53,14 +54,13 @@ const translatedSeoPages: Record<Exclude<SiteLanguage, 'en'>, Record<string, Seo
     '/contact': { title: 'Контакти Cellz Repairz | N Harlem Ave, Чикаго', description: 'Завітайте до Cellz Repairz: 3412 N Harlem Ave, STE A, Chicago, IL 60634. Телефон: 773-413-7489. Понеділок–п’ятниця 11:00–19:00, субота 11:00–15:00.' }
   }
 };
-const socialImageAlt: Record<SiteLanguage, string> = {
-  en: 'CellzTech Chicago phone repair and December Ultra Mobile offers',
-  pl: 'CellzTech Chicago: naprawa telefonów i grudniowe oferty Ultra Mobile',
-  es: 'CellzTech Chicago: reparación de teléfonos y ofertas de Ultra Mobile en diciembre',
-  uk: 'CellzTech у Чикаго: ремонт телефонів і грудневі пропозиції Ultra Mobile'
+const socialImageAlt: Record<SiteLanguage,string> = {
+  en: 'A technician working on an open phone', pl: 'Naprawa otwartego telefonu',
+  es: 'Reparación del interior de un celular', uk: 'Ремонт розібраного телефона'
 };
 export function pageSeoFor(path: string, lang: SiteLanguage, fallback: SeoMetadata): SeoMetadata {
   const t = siteCopy[lang];
+  if (path === '/repair-status') return { title: shop[lang].status + ' | CellzTech Chicago', description: shop[lang].statusHelp };
   if (path === '/') return { title: t.seo.homeTitle, description: t.seo.homeDescription };
   if (path === '/ultra-mobile') return { title: t.seo.ultraTitle, description: t.seo.ultraDescription };
   return (lang === 'en' ? publicSeoPages[path] : translatedSeoPages[lang][path]) || fallback;
@@ -69,10 +69,12 @@ export function schemaFor(path: string, lang: SiteLanguage) {
   const t=siteCopy[lang]; const url=SITE_ORIGIN+path;
   const business = { '@type':'LocalBusiness', '@id':`${SITE_ORIGIN}/#business`, name:'Cellz Repairz', alternateName:'CellzTech', legalName:'Cellz Repairz LLC', url:`${SITE_ORIGIN}/`, telephone:'+1-773-413-7489', image:SEO_IMAGE, address:{ '@type':'PostalAddress',streetAddress:'3412 N Harlem Ave STE A',addressLocality:'Chicago',addressRegion:'IL',postalCode:'60634',addressCountry:'US'}, openingHoursSpecification:[{ '@type':'OpeningHoursSpecification', dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'], opens:'11:00',closes:'19:00' },{ '@type':'OpeningHoursSpecification',dayOfWeek:'Saturday',opens:'11:00',closes:'15:00'}] };
   const graph: unknown[]=[business,{ '@type':'WebPage','@id':`${url}#webpage`,url,inLanguage:lang,about:{'@id':`${SITE_ORIGIN}/#business`} }];
-  if(path==='/' || path==='/ultra-mobile') {
-    const faq=path==='/'?[t.faq[5],t.faq[0],t.faq[2]]:t.faq;
-    graph.push({'@type':'FAQPage','@id':`${url}#faq`,mainEntity:faq.map(x=>({'@type':'Question',name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}))});
-    if(path==='/ultra-mobile' && Date.now()<Date.parse('2027-01-01T00:00:00-06:00')) graph.push({'@type':'OfferCatalog',name:t.holiday.subtitle,'@id':`${url}#holiday`,itemListElement:holidayPlans.map(p=>({'@type':'Offer',name:`Ultra ${p.name} — ${periodLabel(12,lang)}`,description:`${t.ui.newCustomer}. ${t.holiday.eligibility} ${t.ui.tax}`,price:p.total,priceCurrency:'USD',validFrom:'2026-10-01',validThrough:'2026-12-31',url:`${url}#holiday`,seller:{'@id':`${SITE_ORIGIN}/#business`},itemOffered:{'@type':'Service',name:`Ultra Mobile ${p.name} — ${periodLabel(12,lang)}`}}))});
+  if (path === '/') {
+    const urls = ['/repairs','/phones','/ultra-mobile','/xfinity-prepaid','/buyback','/accessories'];
+    graph.push({'@type':'ItemList',name:shop[lang].services,itemListElement:shop[lang].links.map(([name],i)=>({'@type':'ListItem',position:i+1,name,url:SITE_ORIGIN+urls[i]}))});
+  }
+  if (path === '/ultra-mobile') {
+    graph.push({'@type':'FAQPage','@id':url+'#faq',mainEntity:[t.faq[2],t.faq[5]].map(x=>({'@type':'Question',name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}))});
   }
   return {'@context':'https://schema.org','@graph':graph};
 }

@@ -51,7 +51,7 @@ export function getOfferSelection(params: URLSearchParams, lang: SiteLanguage): 
   return null;
 }
 export function offerHref(kind: string, planId?: string, months?: number, lines?: number) {
-  const p = new URLSearchParams({ offer: kind, source: campaign.id });
+  const p = new URLSearchParams({ offer: kind, source: Date.now() < Date.parse(HOLIDAY_END) ? campaign.id : 'ultra' });
   if (planId) p.set('planId', planId);
   if (months) p.set('months', String(months));
   if (lines) p.set('lines', String(lines));

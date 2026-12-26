@@ -4,6 +4,10 @@ export type BookingField = 'device' | 'series' | 'model' | 'issue' | 'name' | 'p
 const genericDeviceLabels: Record<string, Record<LanguageKey, string>> = {
   'Device not listed': { en: 'Device not listed', pl: 'Urządzenia nie ma na liście', es: 'Dispositivo no listado', uk: 'Пристрою немає в списку' },
   'Other / not sure': { en: 'Other / not sure', pl: 'Inne / nie mam pewności', es: 'Otro / no estoy seguro', uk: 'Інше / не знаю' },
+  'Laptop': { en: 'Laptop', pl: 'Laptop', es: 'Computadora portátil', uk: 'Ноутбук' },
+  'Desktop computer': { en: 'Desktop computer', pl: 'Komputer stacjonarny', es: 'Computadora de escritorio', uk: 'Стаціонарний комп’ютер' },
+  'Game console': { en: 'Game console', pl: 'Konsola do gier', es: 'Consola de videojuegos', uk: 'Ігрова консоль' },
+  'Smartwatch': { en: 'Smartwatch', pl: 'Smartwatch', es: 'Reloj inteligente', uk: 'Смартгодинник' },
   'Not listed': { en: 'Not listed', pl: 'Brak na liście', es: 'No listado', uk: 'Немає в списку' },
   'Other phone / not sure': { en: 'Other phone / not sure', pl: 'Inny telefon / nie mam pewności', es: 'Otro teléfono / no estoy seguro', uk: 'Інший телефон / не знаю' },
   'Other tablet / not sure': { en: 'Other tablet / not sure', pl: 'Inny tablet / nie mam pewności', es: 'Otra tableta / no estoy seguro', uk: 'Інший планшет / не знаю' },
@@ -56,7 +60,7 @@ export function bookingSmsBody(booking: Record<BookingField, string>, lang: Lang
   ].filter(Boolean).join('\n');
 }
 
-export const repairIssues = ['Cracked screen', 'Battery replacement', 'Charging port issue', 'Back glass', 'Camera issue', 'Speaker or microphone', 'Device will not turn on', 'Water damage', 'Data recovery', 'Software issue', 'Other / not sure'];
+export const repairIssues = ['Cracked screen', 'Battery replacement', 'Charging port issue', 'Back glass', 'Camera issue', 'Speaker or microphone', 'Device will not turn on', 'Water damage', 'Data recovery', 'Diagnostics', 'Data transfer', 'Malware removal', 'Software issue', 'Other / not sure'];
 
 export const issueTranslations: Record<string, Record<LanguageKey, string>> = {
   'Cracked screen': { en: 'Cracked screen', pl: 'Pęknięty ekran', es: 'Pantalla rota', uk: 'Розбитий екран' },
@@ -68,6 +72,9 @@ export const issueTranslations: Record<string, Record<LanguageKey, string>> = {
   'Device will not turn on': { en: 'Device will not turn on', pl: 'Urządzenie się nie włącza', es: 'El dispositivo no enciende', uk: 'Пристрій не вмикається' },
   'Water damage': { en: 'Water damage', pl: 'Zalanie', es: 'Daño por agua', uk: 'Пошкодження водою' },
   'Data recovery': { en: 'Data recovery', pl: 'Odzyskiwanie danych', es: 'Recuperación de datos', uk: 'Відновлення даних' },
+  'Diagnostics': { en: 'Diagnostics', pl: 'Diagnostyka', es: 'Diagnóstico', uk: 'Діагностика' },
+  'Data transfer': { en: 'Data transfer', pl: 'Przenoszenie danych', es: 'Transferencia de datos', uk: 'Перенесення даних' },
+  'Malware removal': { en: 'Malware removal', pl: 'Usuwanie wirusów', es: 'Eliminación de virus', uk: 'Видалення вірусів' },
   'Software issue': { en: 'Software issue', pl: 'Problem z oprogramowaniem', es: 'Problema de software', uk: 'Проблема з програмним забезпеченням' },
   'Other / not sure': { en: 'Other / not sure', pl: 'Inne / nie wiem', es: 'Otro / no estoy seguro', uk: 'Інше / не впевнений' }
 };

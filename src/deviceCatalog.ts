@@ -71,7 +71,7 @@ export const deviceCatalog: DeviceBrand[] = [
     shortLabel: 'Other',
     description: 'Use this when the exact brand or model is not listed.',
     series: [
-      { name: 'Not listed', models: ['Other phone / not sure', 'Other tablet / not sure', 'Device not listed'] }
+      { name: 'Not listed', models: ['Other phone / not sure', 'Other tablet / not sure', 'Device not listed', 'Laptop', 'Desktop computer', 'Game console', 'Smartwatch'] }
     ]
   }
 ];

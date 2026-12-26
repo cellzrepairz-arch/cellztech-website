@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+const campaign = createRequire(import.meta.url)('../shared/campaign.json');
 function escapeHtml(value) {
   return String(value || '')
     .replace(/&/g, '&amp;')
@@ -187,6 +189,7 @@ async function saveToRepairRequestFallback(body, primaryError) {
 }
 
 export default async function handler(req, res) {
+  if (process.env.VERCEL_ENV==='preview') return res.status(503).json({ok:false,error:'preview_only'});
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, message: 'Method not allowed' });
@@ -194,6 +197,11 @@ export default async function handler(req, res) {
 
   try {
     const input = typeof req.body === 'object' ? req.body : JSON.parse(req.body || '{}');
+    const deadline = ['holiday-2026','25gb-2026','family'].includes(input.request)
+      ? campaign.ultraActivationEnd : input.request === 'ultra-renewal' ? campaign.ultraRenewalEnd : null;
+    if (deadline && Date.now() >= Date.parse(deadline)) {
+      return res.status(410).json({ ok:false,error:'expired_offer' });
+    }
     const requestType = clean(input.requestType || input.request_type || 'shipping');
     const body = {
       source: 'CellzTech website',

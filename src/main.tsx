@@ -40,11 +40,15 @@ import './repair-offer.css';
 import './site-header.css';
 import './holiday-walkers.css';
 import { PromoAdmin } from './PromoAdmin';
-import { HolidayNotice } from './NovemberNotice';
+import { StoreBar, RepairStatus, RepairFinder, StoreInquiry } from './Storefront';
+import { shop } from './shop-copy';
+import './storefront.css';
+import { readCampaign } from './campaign-ref';
+import { useCampaign } from './useCampaign';
 import { getInitialLanguage, localizedPath, rememberLanguage } from './site-language';
 import { shellCopy } from './shell-copy';
 
-type PageKey = 'home' | 'repairs' | 'ultra' | 'xfinity' | 'buyback' | 'phones' | 'accessories' | 'about' | 'contact' | 'book' | 'sim' | 'admin';
+type PageKey = 'home' | 'repairs' | 'ultra' | 'xfinity' | 'buyback' | 'phones' | 'accessories' | 'about' | 'contact' | 'book' | 'sim' | 'status' | 'admin';
 type LanguageKey = 'en' | 'es' | 'pl' | 'uk';
 
 const routes: Record<PageKey, string> = {
@@ -59,6 +63,7 @@ const routes: Record<PageKey, string> = {
   contact: '/contact',
   book: '/book-repair',
   sim: '/ultra-sim',
+  status: '/repair-status',
   admin: '/admin'
 };
 
@@ -75,10 +80,10 @@ const languages: { key: LanguageKey; label: string; name: string }[] = [
 ];
 
 const navLabels: Record<LanguageKey, Record<PageKey, string>> = {
-  en: { home: 'Home', repairs: 'Repairs', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Buyback', phones: 'Phones', accessories: 'Accessories', about: 'About', contact: 'Contact', book: 'Book Repair', sim: 'SIM Request', admin: 'Admin' },
-  pl: { home: 'Start', repairs: 'Naprawy', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Skup', phones: 'Telefony', accessories: 'Akcesoria', about: 'O nas', contact: 'Kontakt', book: 'Zgłoś naprawę', sim: 'Zamów SIM', admin: 'Admin' },
-  es: { home: 'Inicio', repairs: 'Reparaciones', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Recompra', phones: 'Teléfonos', accessories: 'Accesorios', about: 'Nosotros', contact: 'Contacto', book: 'Solicitar reparación', sim: 'Pedir SIM', admin: 'Admin' },
-  uk: { home: 'Головна', repairs: 'Ремонт', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Викуп', phones: 'Телефони', accessories: 'Аксесуари', about: 'Про нас', contact: 'Контакти', book: 'Заявка на ремонт', sim: 'Запит SIM', admin: 'Admin' }
+  en: { status: shop.en.status, home: 'Home', repairs: 'Repairs', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Buyback', phones: 'Phones', accessories: 'Accessories', about: 'About', contact: 'Contact', book: 'Book Repair', sim: 'SIM Request', admin: 'Admin' },
+  pl: { status: shop.pl.status, home: 'Start', repairs: 'Naprawy', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Skup', phones: 'Telefony', accessories: 'Akcesoria', about: 'O nas', contact: 'Kontakt', book: 'Zgłoś naprawę', sim: 'Zamów SIM', admin: 'Admin' },
+  es: { status: shop.es.status, home: 'Inicio', repairs: 'Reparaciones', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Recompra', phones: 'Teléfonos', accessories: 'Accesorios', about: 'Nosotros', contact: 'Contacto', book: 'Solicitar reparación', sim: 'Pedir SIM', admin: 'Admin' },
+  uk: { status: shop.uk.status, home: 'Головна', repairs: 'Ремонт', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Викуп', phones: 'Телефони', accessories: 'Аксесуари', about: 'Про нас', contact: 'Контакти', book: 'Заявка на ремонт', sim: 'Запит SIM', admin: 'Admin' }
 };
 
 const serviceCards = [
@@ -229,6 +234,7 @@ const pageData: Record<PageKey, { eyebrow: string; title: string; text: string; 
     bullets: ['Physical SIM shipping request', 'Store pickup at CellzTech', 'eSIM help for compatible phones'],
     cta: 'Start SIM request'
   },
+  status: { eyebrow: 'CellzTech', title: shop.en.status, text: shop.en.statusHelp, bullets: [] },
   admin: {
     eyebrow: 'Admin',
     title: 'CellzTech repair request dashboard.',
@@ -253,6 +259,7 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     contact: { eyebrow: 'Odwiedź nas lub zadzwoń', title: 'Wpadnij albo zadzwoń do CellzTech po lokalną pomoc technologiczną.', text: 'Znajdujemy się pod adresem 3412 N Harlem Ave STE A, Chicago, IL 60634. Zadzwoń w sprawie napraw, Ultra Mobile, skupu, telefonów i akcesoriów.', bullets: ['3412 N Harlem Ave STE A, Chicago, IL 60634', '773-413-7489', 'CellzTech jest prowadzone przez Cellz Repairz LLC'], cta: 'Zadzwoń do CellzTech' },
     book: { eyebrow: 'Zgłoszenie naprawy', title: 'Wyślij zgłoszenie naprawy do CellzTech.', text: 'Wybierz markę, model, usterkę oraz preferowane okno czasowe. Skontaktujemy się z Tobą, aby potwierdzić szczegóły, cenę i dostępność części.', bullets: ['Najpierw naprawy Apple', 'Samsung, Motorola i Google Pixel obsługiwane w kolejnym etapie', 'Płatność online nie jest pobierana'], cta: 'Rozpocznij zgłoszenie' },
     sim: { eyebrow: 'Prośba o kartę SIM Ultra Mobile', title: 'Zamów kartę SIM Ultra Mobile do odbioru lub wysyłki.', text: 'Rozpocznij prośbę o kartę SIM do odbioru w sklepie, wysyłki na terenie USA albo pomocy z eSIM. Potwierdzimy dostępność, aktywację, wysyłkę i płatność przed finalizacją.', bullets: ['Prośba o wysyłkę fizycznej karty SIM', 'Odbiór w CellzTech', 'Pomoc z eSIM dla zgodnych telefonów'], cta: 'Rozpocznij prośbę o SIM' },
+    status: { eyebrow: 'CellzTech', title: shop.pl.status, text: shop.pl.statusHelp, bullets: [] },
     admin: pageData.admin
   },
   es: {
@@ -267,6 +274,7 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     contact: { eyebrow: 'Visítanos o llama', title: 'Pasa por la tienda o llama a CellzTech para ayuda local.', text: 'Estamos en 3412 N Harlem Ave STE A, Chicago, IL 60634. Llámanos para reparaciones, Ultra Mobile, recompra, teléfonos y accesorios.', bullets: ['3412 N Harlem Ave STE A, Chicago, IL 60634', '773-413-7489', 'CellzTech es operado por Cellz Repairz LLC'], cta: 'Llamar a CellzTech' },
     book: { eyebrow: 'Solicitud de reparación', title: 'Envía una solicitud de reparación a CellzTech.', text: 'Elige la marca, el modelo, el problema y una ventana preferida para dejar el equipo. Te contactaremos para confirmar detalles, precio y disponibilidad de piezas.', bullets: ['Primero reparaciones Apple', 'Samsung, Motorola y Google Pixel se pueden ampliar después', 'No se cobra ningún pago en línea'], cta: 'Iniciar solicitud' },
     sim: { eyebrow: 'Solicitud de SIM Ultra Mobile', title: 'Solicita una tarjeta SIM Ultra Mobile para recoger o enviar.', text: 'Inicia una solicitud para recoger en tienda, envío dentro de EE. UU. o ayuda con eSIM. Confirmaremos disponibilidad, activación, envío y pago antes de finalizar.', bullets: ['Solicitud de envío de SIM física', 'Recoger en CellzTech', 'Ayuda con eSIM en teléfonos compatibles'], cta: 'Iniciar solicitud de SIM' },
+    status: { eyebrow: 'CellzTech', title: shop.es.status, text: shop.es.statusHelp, bullets: [] },
     admin: pageData.admin
   },
   uk: {
@@ -281,6 +289,7 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     contact: { eyebrow: 'Завітайте або зателефонуйте', title: 'Завітайте до CellzTech або зателефонуйте для місцевої технічної допомоги.', text: 'Ми знаходимося за адресою 3412 N Harlem Ave STE A, Chicago, IL 60634. Телефонуйте щодо ремонту, Ultra Mobile, викупу, телефонів і аксесуарів.', bullets: ['3412 N Harlem Ave STE A, Chicago, IL 60634', '773-413-7489', 'CellzTech керується Cellz Repairz LLC'], cta: 'Зателефонувати до CellzTech' },
     book: { eyebrow: 'Заявка на ремонт', title: 'Надішліть заявку на ремонт до CellzTech.', text: 'Виберіть бренд, модель, проблему та зручне вікно для здачі пристрою. Ми зв’яжемося з вами, щоб підтвердити деталі, ціну та наявність деталей.', bullets: ['Спочатку ремонт Apple', 'Samsung, Motorola та Google Pixel можна додати далі', 'Оплата онлайн не стягується'], cta: 'Почати заявку' },
     sim: { eyebrow: 'Запит SIM Ultra Mobile', title: 'Замовте SIM-картку Ultra Mobile для самовивозу або доставки.', text: 'Надішліть запит на SIM для самовивозу, доставки по США або допомоги з eSIM. Ми підтвердимо наявність, активацію, доставку та оплату до завершення.', bullets: ['Запит на доставку фізичної SIM-картки', 'Самовивіз у CellzTech', 'Допомога з eSIM для сумісних телефонів'], cta: 'Почати запит SIM' },
+    status: { eyebrow: 'CellzTech', title: shop.uk.status, text: shop.uk.statusHelp, bullets: [] },
     admin: pageData.admin
   }
 };
@@ -382,12 +391,7 @@ function Header({ page, setPage, lang, setLang }: { page: PageKey; setPage: (p: 
 
   return (
     <>
-      <div className="topbar">
-        <div className="wrap topbarInner">
-          <span><MapPin size={14} /> 3412 N Harlem Ave STE A, Chicago IL 60634</span>
-          <a href="tel:7734137489"><Phone size={14} /> 773-413-7489</a>
-        </div>
-      </div>
+      <StoreBar lang={lang} />
       <header className="header">
         <div className="wrap headerInner">
           <Logo lang={lang} />
@@ -410,7 +414,7 @@ function Header({ page, setPage, lang, setLang }: { page: PageKey; setPage: (p: 
         </div>
         {open && (
           <div id="mobile-site-nav" className="mobileNav wrap">
-            {nav.map((item) => <a key={item} href={localizedPath(routes[item], lang)}>{labels[item]}</a>)}
+            {[...nav, 'status' as const, 'book' as const].map((item) => <a key={item} href={localizedPath(routes[item], lang)}>{labels[item]}</a>)}
           </div>
         )}
       </header>
@@ -502,6 +506,7 @@ type AdminRepairRequest = {
   repairdesk_lead_order_id?: string | null;
   repairdesk_ticket_id?: string | null;
   integration_errors?: unknown;
+  followUp?: { reference: string; language: string; campaign: string; preference: string; warning: string; screen: string };
 };
 
 type AdminBreakdownItem = {
@@ -1035,6 +1040,36 @@ function AdminBreakdownBars({ items, emptyText = 'No data yet.', showShare = tru
   );
 }
 
+function LinkExistingLead({id,adminKey,onLinked}:{id:string;adminKey:string;onLinked:()=>void}) {
+  const [message,setMessage]=useState('');
+  const [saving,setSaving]=useState(false);
+  const submit=async(event:React.FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();
+    if (saving) return;
+    const order=String(new FormData(event.currentTarget).get('order') || '').trim();
+    setSaving(true);
+    try {
+      const response=await fetch('/api/admin/repair-requests',{
+        method:'POST',headers:{'Content-Type':'application/json','x-cellztech-admin-key':adminKey},
+        body:JSON.stringify({id,order})
+      });
+      const result=await response.json();
+      if (!response.ok || !result.ok) {setMessage(result.message || 'Please refresh and check again.');return;}
+      setMessage('Linked. Refreshing the dashboard…');
+      onLinked();
+    } catch {setMessage('Could not confirm the link. Refresh and check the request.');}
+    finally {setSaving(false);}
+  };
+  return <details className="ctLinkLead"><summary>Link an existing RepairDesk lead</summary>
+    <p>Check the device, issue and date in RepairDesk first. Linking only updates the website record.</p>
+    <form onSubmit={submit}>
+      <input name="order" aria-label="RepairDesk lead number" required maxLength={64} placeholder="Lead number, e.g. L-42" />
+      <button type="submit" disabled={saving}>{saving?'Checking…':'Verify and link'}</button>
+    </form>
+    {message && <p role="status">{message}</p>}
+  </details>;
+}
+
 function AdminDashboard() {
   const [adminKey, setAdminKey] = useState('');
   const [inputKey, setInputKey] = useState('');
@@ -1049,8 +1084,32 @@ function AdminDashboard() {
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
+  const [redirectAdmin, setRedirectAdmin] = useState('');
+  const [deskCheck, setDeskCheck] = useState('');
   const [trafficRange, setTrafficRange] = useState<7 | 14 | 30>(30);
 
+  const reconnectDesk = async () => {
+    setRedirectAdmin('');
+    try {
+      const result = await fetch('/api/repairdesk/oauth/start', {method:'POST',headers:{'x-cellztech-admin-key':adminKey}});
+      const data = await result.json();
+      if (result.status === 409 && data.adminUrl) {
+        setRedirectAdmin(data.adminUrl);
+        setDeskCheck('Open the registered dashboard address and reconnect there.');
+        return;
+      }
+      if (!result.ok || !data.authorize) throw new Error();
+      window.location.assign(data.authorize);
+    } catch { setDeskCheck('Check the RepairDesk client and registered callback in the website configuration.'); }
+  };
+  const checkDesk = async () => {
+    setDeskCheck('Checking…');
+    try {
+      const result = await fetch('/api/repairdesk/oauth/status', {method:'POST',headers:{'x-cellztech-admin-key':adminKey},cache:'no-store'});
+      const json = await result.json();
+      setDeskCheck(result.ok && json.verified === true ? 'Read verified. Check the next lead ID to confirm delivery.' : 'Read failed. Review RepairDesk authorization and configuration.');
+    } catch { setDeskCheck('Could not reach the connection check.'); }
+  };
   const loadRequests = React.useCallback(async (key: string, options: { silent?: boolean } = {}) => {
     if (!key.trim()) {
       setError('Enter the CellzTech admin access key to continue.');
@@ -1107,8 +1166,10 @@ function AdminDashboard() {
 
   const filteredRequests = useMemo(() => {
     const term = query.trim().toLowerCase();
-    if (!term) return requests;
-    return requests.filter((request) => [
+    const priority = (row: AdminRepairRequest) => row.repairdesk_lead_id || row.repairdesk_lead_order_id || row.repairdesk_ticket_id || ['completed','closed'].includes(row.status||'') ? 1 : 0;
+    const ordered = [...requests].sort((a,b)=>priority(a)-priority(b));
+    if (!term) return ordered;
+    return ordered.filter((request) => [
       request.customer_name,
       request.customer_phone,
       request.customer_email,
@@ -1116,6 +1177,7 @@ function AdminDashboard() {
       request.issue,
       request.repairdesk_lead_order_id,
       request.repairdesk_lead_id,
+      request.followUp?.reference, request.followUp?.campaign, request.source,
       request.status
     ].some((value) => String(value || '').toLowerCase().includes(term)));
   }, [requests, query]);
@@ -1136,6 +1198,8 @@ function AdminDashboard() {
   }, [simRequests, query]);
 
   const leadCount = requests.filter((request) => request.repairdesk_lead_id || request.repairdesk_lead_order_id || request.repairdesk_ticket_id).length;
+  const overdueCount = requests.filter(row=> !row.repairdesk_lead_id && !row.repairdesk_lead_order_id && !row.repairdesk_ticket_id &&
+    !['closed','completed'].includes(row.status || '') && Date.now()-Date.parse(row.submitted_at||'')>=900000).length;
   const failedCount = requests.filter((request) => request.integration_errors).length;
   const activeRequests = requests.filter((request) => request.status !== 'completed' && request.status !== 'closed').length;
   const conversion = visitorStats.conversion || makeEmptyAdminVisitStats().conversion!;
@@ -1176,7 +1240,7 @@ function AdminDashboard() {
               <p className="terminalCopy">Private CellzTech repair intelligence terminal. Authorized staff only.</p>
               <div className="spyConsoleGrid" aria-hidden="true">
                 <div className="terminalLines pixelPanel">
-                  <code>&gt; BOOTING CELLZTECH OS/1987...</code><code>&gt; REPAIRDESK LINK: ARMED</code><code>&gt; SUPABASE VAULT: SEALED</code><code>&gt; CUSTOMER DATA: HIDDEN</code><code>&gt; AGENT KEY REQUIRED<span className="terminalCursor">_</span></code>
+                  <code>&gt; BOOTING CELLZTECH OS/1987...</code><code>&gt; REPAIRDESK: SIGN IN TO CHECK</code><code>&gt; REQUESTS: STAFF ONLY</code><code>&gt; CUSTOMER DATA: HIDDEN</code><code>&gt; AGENT KEY REQUIRED<span className="terminalCursor">_</span></code>
                 </div>
                 <div className="radarPanel pixelPanel"><div className="radarScope"><span className="radarSweep" /><i className="radarDot one" /><i className="radarDot two" /><i className="radarDot three" /></div><small>SCAN MODE</small></div>
               </div>
@@ -1213,7 +1277,11 @@ function AdminDashboard() {
         <div className="wrap adminSyncStrip" aria-label="Admin data status">
           <span className={dataHealth.repairBackupConnected ? 'healthy' : 'warning'}><i /> Repair backup {dataHealth.repairBackupConnected ? 'connected' : 'needs attention'}</span>
           <span className={dataHealth.analyticsConnected ? 'healthy' : 'warning'}><i /> Analytics {dataHealth.analyticsConnected ? 'connected' : 'needs attention'}</span>
-          <span>Auto-refresh: every 60 seconds</span>
+          <button className="ctDeskCheck" type="button" onClick={checkDesk} disabled={deskCheck==='Checking…'}>Check RepairDesk</button>
+          <button type="button" className="ctDeskCheck" onClick={reconnectDesk}>Reconnect RepairDesk</button>
+          {deskCheck && <span role="status">{deskCheck}</span>}
+          {redirectAdmin && <a className="ctDeskCheck" href={redirectAdmin}>Open registered dashboard</a>}
+          <span>Auto-refresh every 60 seconds</span>
           <span>Last refreshed: {formatAdminTime(lastUpdated)}</span>
         </div>
       </section>
@@ -1289,7 +1357,7 @@ function AdminDashboard() {
                   <div className="adminConversionGrid">
                     <article><span>Repair booking rate</span><strong>{conversion.repairRequestRate}%</strong><small>{conversion.repairRequests30Days} requests from {conversion.bookPageViews30Days} booking-page views</small></article>
                     <article><span>Ultra SIM request rate</span><strong>{conversion.simRequestRate}%</strong><small>{conversion.simRequests30Days} requests from {conversion.ultraRequestPageViews30Days} SIM-page views</small></article>
-                    <article><span>RepairDesk connection</span><strong>{leadRate30}%</strong><small>{conversion.repairDeskLeads30Days} leads created</small></article>
+                    <article><span>RepairDesk connection</span><strong>{leadRate30}%</strong><small>{conversion.repairDeskLeads30Days} requests linked</small></article>
                   </div>
                   <div className="adminActionList"><h3>Tracked customer actions</h3><AdminBreakdownBars items={visitorStats.actions || []} showShare={false} emptyText="No tracked CTA clicks in the last 30 days." /></div>
                 </section>
@@ -1309,31 +1377,35 @@ function AdminDashboard() {
               </section>
             </section>
 
+            {overdueCount > 0 && <a className="ctAlert" href="#request-list" onClick={()=>{setAdminView('repairs');setQuery('');}}>{overdueCount} {overdueCount===1?'request':'requests'} without a lead after 15 minutes · Review requests <ArrowRight size={16}/></a>}
             <PromoAdmin adminKey={adminKey} />
 
-            <section className="adminWorkPanel">
+            <section className="adminWorkPanel" id="request-list">
               <div className="adminWorkHeader">
                 <div><span>Request management</span><h2>Customer submissions</h2></div>
-                <p>New database backups refresh automatically every minute. Search by customer, device, issue, or RepairDesk lead ID.</p>
+                <p>Requests without a lead appear first. Check RepairDesk for the CT reference before creating a lead manually.</p>
               </div>
               <div className="adminToolbar">
                 <div className="adminTabs" aria-label="Admin request type">
                   <button className={adminView === 'repairs' ? 'active' : ''} onClick={() => setAdminView('repairs')}>Repair requests ({requests.length})</button>
                   <button className={adminView === 'sim' ? 'active' : ''} onClick={() => setAdminView('sim')}>Ultra SIM requests ({simRequests.length})</button>
                 </div>
-                <div className="adminSearch"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, phone, email, model, issue, or lead ID" /></div>
+                <div className="adminSearch"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by CT reference, campaign, name, phone, email, model, issue, or lead ID" /></div>
               </div>
 
               {adminView === 'repairs' ? (
                 <div className="adminRequestGrid">
                   {filteredRequests.map((request) => {
                     const hasLead = Boolean(request.repairdesk_lead_order_id || request.repairdesk_lead_id || request.repairdesk_ticket_id);
-                    const needsReview = Boolean(request.integration_errors);
+                    const missing = !hasLead && !['completed','closed'].includes(request.status||'');
+                    const overdue = missing && Date.now()-Date.parse(request.submitted_at || '') >= 900000;
+                    const needsReview = Boolean(request.integration_errors) || missing;
+                    const details=request.followUp;
                     return (
                       <article className="adminRequestCard" key={request.id}>
                         <div className="adminRequestTop">
                           <div><span className="adminTimestamp">{formatAdminDate(request.submitted_at)}</span><h3>{request.customer_name || 'Unnamed customer'}</h3><p>{request.customer_phone || 'No phone'} • {request.customer_email || 'No email'}</p></div>
-                          <span className={needsReview ? 'adminStatus warning' : hasLead ? 'adminStatus success' : 'adminStatus'}>{needsReview ? 'Needs review' : hasLead ? 'Lead created' : 'Saved'}</span>
+                          <span className={needsReview ? 'adminStatus warning' : hasLead ? 'adminStatus success' : 'adminStatus'}>{overdue ? '15+ min · check lead' : needsReview ? 'Needs review' : hasLead ? (request.status==='repairdesk_lead_linked'?'Lead linked':'Lead created') : 'Saved'}</span>
                         </div>
                         <div className="adminDeviceLine"><strong>{request.model || 'Unknown model'}</strong><span>{request.issue || 'No issue listed'}</span></div>
                         <div className="adminMetaGrid">
@@ -1342,8 +1414,10 @@ function AdminDashboard() {
                           <div><span>Customer ID</span><strong>{request.repairdesk_customer_id || 'Not created'}</strong></div>
                           <div><span>Status</span><strong>{request.status || 'Saved'}</strong></div>
                         </div>
+                        {details && <p className="adminNotes">{[details.reference,details.language?.toUpperCase(),details.preference,details.campaign || request.source,details.screen].filter(Boolean).join(' · ')}</p>}
                         {request.notes && <p className="adminNotes">{request.notes}</p>}
-                        {needsReview && <p className="adminErrorText">Integration warning saved. Check Supabase for the full JSON response.</p>}
+                        {needsReview && <p className="adminErrorText">{details?.warning || (missing?'Search RepairDesk by reference and phone before adding a lead. Contact the customer.':'Check notification delivery.')}</p>}
+                        {overdue && <LinkExistingLead id={request.id} adminKey={adminKey} onLinked={()=>void loadRequests(adminKey,{silent:true})}/>}
                       </article>
                     );
                   })}
@@ -1384,6 +1458,7 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
     return <HomePage lang={lang} />;
   }
 
+  if (page === 'status') return <RepairStatus lang={lang} />;
   if (page === 'repairs') return <RepairsPage lang={lang} />;
   if (page === 'book') return <BookRepairPage lang={lang} />;
   if (page === 'admin') return <AdminDashboard />;
@@ -1405,7 +1480,7 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
               ) : (
                 <a className="primaryBtn" href="tel:7734137489">{data.cta || shellCopy[lang].call} <ArrowRight size={18} /></a>
               )}
-              <button className="secondaryBtn" onClick={() => goTo('contact')}>{homeText[lang].visit}</button>
+              {page === 'contact' ? <a className="secondaryBtn" href={localizedPath('/repair-status',lang)}>{shop[lang].status}</a> : <button className="secondaryBtn" onClick={() => goTo('contact')}>{homeText[lang].visit}</button>}
             </div>
           </div>
           <div className="detailCard">
@@ -1416,6 +1491,7 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
           </div>
         </div>
       </section>
+      {(page === 'phones' || page === 'buyback' || page === 'accessories') && <StoreInquiry lang={lang} page={page} />}
       {page === 'about' && <FeaturedReviews lang={lang} />}
       {page === 'contact' && <ContactDetails lang={lang} />}
     </main>
@@ -1638,6 +1714,7 @@ function repairRequestPath(prefill: RepairPrefill = {}) {
 
 function RepairsPage({ lang }: { lang: LanguageKey }) {
   const data = localizedPageData[lang].repairs;
+  const { activation } = useCampaign();
   const rt = localizedRepairContent[lang];
   const bridge = repairBookingBridgeCopy[lang];
   const serviceIcons = [Smartphone, TabletSmartphone, TabletSmartphone, BatteryCharging, Camera, Search];
@@ -1674,8 +1751,9 @@ function RepairsPage({ lang }: { lang: LanguageKey }) {
           </div>
         </div>
       </section>
+      <RepairFinder lang={lang} />
 
-      <RepairCoupon lang={lang} navigatePath={goToPath} />
+      {activation && <RepairCoupon lang={lang} navigatePath={goToPath} />}
 
       <section className="section light">
         <div className="wrap">
@@ -3013,7 +3091,7 @@ function ContactDetails({ lang }: { lang: LanguageKey }) {
       <div className="wrap contactGrid">
         <div className="contactBox">
           <h2>{copy.visit}</h2>
-          <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p>
+          <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p><p>{shop[lang].hours}</p>
           <a className="primaryBtn compact" href="https://maps.google.com/?q=3412+N+Harlem+Ave+STE+A+Chicago+IL+60634" target="_blank" rel="noreferrer">{copy.directions}</a>
         </div>
         <div className="contactBox">
@@ -3062,11 +3140,12 @@ function Footer({ lang }: { lang: LanguageKey }) {
         </div>
         <div>
           <h3>{footerText.services}</h3>
+          <a href={localizedPath('/repair-status',lang)}>{shop[lang].status}</a>
           {(['repairs', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories'] as PageKey[]).map((item) => <a key={item} className="footer-route" href={localizedPath(routes[item], lang)}>{navLabels[lang][item]}</a>)}
         </div>
         <div>
           <h3>{footerText.visit}</h3>
-          <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p>
+          <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p><p>{shop[lang].hours}</p>
           <a href="tel:7734137489">773-413-7489</a>
         </div>
         <div>
@@ -3076,7 +3155,7 @@ function Footer({ lang }: { lang: LanguageKey }) {
           <a href="https://www.serwiskomorkowy.com">serwiskomorkowy.com</a>
         </div>
       </div>
-      <div className="wrap footerBottom">© 2026 CellzTech. {footerText.copyright}</div>
+      <div className="wrap footerBottom">© {new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'America/Chicago'}).format(Date.now())} CellzTech. {footerText.copyright}</div>
     </footer>
   );
 }
@@ -3105,7 +3184,7 @@ function App() {
 
   React.useEffect(() => {
     // Private staff visits should not inflate customer traffic.
-    if (page === 'admin') return;
+    if (page === 'admin' || import.meta.env.CT_PREVIEW) return;
     const controller = new AbortController();
     const trackVisit = async () => {
       try {
@@ -3129,6 +3208,7 @@ function App() {
   }, [page, lang]);
 
   React.useEffect(() => {
+    if(page!=='admin') readCampaign();
     rememberLanguage(lang);
     const data = localizedPageData[lang][page];
     applySiteSeo(routes[page], lang, { title: `${data.eyebrow} | CellzTech Chicago`, description: data.text });
@@ -3136,11 +3216,10 @@ function App() {
 
   return (
     <>
+      {import.meta.env.CT_PREVIEW && ['book','sim','admin'].includes(page) && <div className="ctPreview">2027 preview · Forms are disabled. Please use sample details only.</div>}
       <Header page={page} setPage={setPage} lang={lang} setLang={setLang} />
-      {page !== 'admin' && <HolidayNotice lang={lang} />}
       <PageDetail page={page} lang={lang} />
       <Footer lang={lang} />
-      {!['home', 'repairs', 'book', 'sim', 'admin'].includes(page) && <RepairCoupon lang={lang} dialogOnly navigatePath={goToPath} />}
     </>
   );
 }

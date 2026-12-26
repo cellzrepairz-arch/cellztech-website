@@ -1,3 +1,5 @@
+import { linkExistingLead } from '../../lib/link-existing-lead.js';
+
 function parseJsonResponse(response) {
   return response.text().then((text) => {
     if (!text) return {};
@@ -13,8 +15,7 @@ function getProvidedKey(req) {
   const headerKey = req.headers['x-cellztech-admin-key'];
   const auth = req.headers.authorization || '';
   const bearer = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7) : '';
-  const queryKey = req.query?.key;
-  return String(headerKey || bearer || queryKey || '').trim();
+  return String(headerKey || bearer || '').trim();
 }
 
 function safeDate(value) {
@@ -143,11 +144,12 @@ function estimateSessions(rows, sinceDate) {
 }
 
 export default async function handler(req, res) {
+  if (process.env.VERCEL_ENV==='preview') return res.status(503).json({ok:false,error:'preview_only'});
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
   res.setHeader('Pragma', 'no-cache');
 
-  if (req.method !== 'GET') {
-    res.setHeader('Allow', 'GET');
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ ok: false, message: 'Method not allowed' });
   }
 
@@ -178,6 +180,10 @@ export default async function handler(req, res) {
     'Cache-Control': 'no-cache'
   };
   const baseUrl = supabaseUrl.replace(/\/+$/, '');
+
+  if (req.method === 'POST') {
+    return linkExistingLead(req, res, baseUrl+'/rest/v1/'+repairTable, headers);
+  }
 
   async function loadTable(table, orderColumn = 'submitted_at') {
     const url = `${baseUrl}/rest/v1/${table}?select=*&order=${orderColumn}.desc&limit=${limit}`;
@@ -376,7 +382,7 @@ export default async function handler(req, res) {
   ]);
 
   if (!repairResult.ok) {
-    return res.status(repairResult.status).json({ ok: false, message: 'Could not load repair requests.', details: repairResult.data });
+    return res.status(repairResult.status).json({ ok: false, message: 'Could not load repair requests.' });
   }
 
   const primarySimRequests = simResult.ok ? simResult.data : [];
@@ -426,7 +432,14 @@ export default async function handler(req, res) {
   return res.status(200).json({
     ok: true,
     generatedAt: new Date().toISOString(),
-    requests,
+    requests: requests.map(row => {
+      const {raw_payload:raw, repairdesk_customer_response, repairdesk_lead_response, repairdesk_ticket_response, integration_errors, ...safe} = row;
+      const warning = raw?.version==='repair-2027-01' && Array.isArray(integration_errors) ? integration_errors.join('. ').slice(0,240) : '';
+      return {...safe,integration_errors:Boolean(integration_errors),followUp:{
+        reference:raw?.reference,language:raw?.language,campaign:raw?.campaign,preference:raw?.contactPreference,warning,
+        screen:[raw?.checkProtector?'Check protector first':'', raw?.protector?raw.protector+' glass':''].filter(Boolean).join(' · ')
+      }};
+    }),
     simRequests,
     visitorStats,
     dataHealth: {
@@ -438,9 +451,8 @@ export default async function handler(req, res) {
       latestVisitAt: visitorStats.latestVisitAt || null
     },
     simWarning: simResult.ok ? null : {
-      message: 'Ultra SIM request table is not connected. New SIM requests will still appear using the fallback storage path.',
-      details: simResult.data
+      message: 'Ultra SIM request table is not connected. New SIM requests will still appear using the fallback storage path.'
     },
-    visitorWarning: visitorResult.ok ? null : visitorResult.data
+    visitorWarning: visitorResult.ok ? null : {message:"Traffic reporting is temporarily unavailable."}
   });
 }

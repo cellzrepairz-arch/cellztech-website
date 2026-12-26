@@ -18,6 +18,7 @@ async function parseJsonResponse(response) {
 }
 
 export default async function handler(req, res) {
+  if (process.env.VERCEL_ENV==='preview') return res.status(503).json({ok:false,error:'preview_only'});
   try {
     if (req.method !== 'POST') {
       res.setHeader('Allow', 'POST');
