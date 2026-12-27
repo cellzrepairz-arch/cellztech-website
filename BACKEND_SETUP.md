@@ -31,7 +31,20 @@ Ultra SIM requests use the dedicated SIM table, falling back to the existing rep
 
 ## Chicago pickup pilot at `/shop`
 
-Start in the Vercel preview or run `npm run dev`. Pricing is fictional there and checkout stays in the browser. Select a phone, open its matching case, add both, then submit the example pickup form. The receipt illustrates what the team would see. The preview API cannot access the store. The stand-alone owner walkthrough can show a dated snapshot of retail prices, separate from the deployable site.
+The public site stays accessible. The inventory and pickup API require a private customer session. The staff inbox still requires the admin key. There is no customer password, self-registration, online payment or card form.
+
+Start in the Vercel preview or use `npm run dev`. Choose **Try test sign-in** and use the displayed sample code. Both the catalog and checkout are simulated. The preview API refuses all requests, including requests for real verification codes. The production build omits the test code and sample catalog.
+
+### Customer access setup
+
+Use Node 22 or newer. Configure the following in the CellzTech project's server environment. Keep SMS credentials, session secrets, Supabase keys and RepairDesk tokens out of client variables.
+
+1. Apply `supabase/website_shop_access.sql` to the matching database and verify the service role and public grants. It stores temporary hashed tokens, hashed contact markers, customer IDs, verification references and shared rate limits. It never stores the SMS code. Expired records are rejected on read and removed on subsequent login requests.
+2. Set `CELLZTECH_SHOP_AUTH_SECRET` to a separately generated, high-entropy secret with at least 32 random bytes. Rotation invalidates all current sessions. Set `CELLZTECH_SHOP_MEMBER_CUTOFF` to a fixed Unix timestamp **in seconds** at the start of the pilot. Future values block access. This freezes eligibility so a new online repair lead cannot grant itself shop privileges. Decide how to admit later in-store customers before expanding the pilot. Advancing the cutoff includes records created via public forms.
+3. Confirm RepairDesk OAuth can read customers and inventory for the correct location. Test exact phone lookup with and without a leading 1, including a shared number. A single matching customer ID with an eligible creation timestamp is required. Verify the response fields `cid`, `created_on`, `phone` and `mobile` against an approved test record. No matching number or multiple matches means the customer must call the store. Establish identity independently before staff update a number.
+4. For a live pilot, use a dedicated [Twilio Verify](https://www.twilio.com/docs/verify/api/verification) service with six-digit SMS codes and a ten-minute lifetime. Set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_SHOP_VERIFY_SID`. Restrict allowed destinations and set provider spending limits before sending real messages. Sending texts may cost money. The Vercel function uses background delivery to avoid disclosing who has an account. Only check provider delivery status privately. Keep phone numbers and codes out of logs.
+5. Only the two CellzTech hostnames are accepted by default. For a separate HTTPS test deployment, set `CELLZTECH_SHOP_TEST_HOST` to the exact test hostname in that environment alone. Use separate test credentials. Verify Vercel supplies the trusted client address. An absent address blocks new verifications.
+6. Use approved test numbers to verify an eligible login, a shared number, a changed number, an expired code, sign-out and session expiry. Confirm unauthorized inventory reads and pickup submissions never return products. Sign-in and the 20-minute session use secure HTTP-only cookies. Staff callback details come from the verified phone. At pickup, confirm the transaction in person. Phone access does not establish card ownership.
 
 ### Enabling real requests
 
@@ -49,6 +62,6 @@ Start in the Vercel preview or run `npm run dev`. Pricing is fictional there and
 | `privacy-plus`, `privacy-max` | Privacy glass for those two models |
 | `usb-3`, `usb-6` | USB-C to USB-C cables, 3 ft and 6 ft |
 
-The API returns a public product key, price in cents and a per-request limit. It skips ambiguous and missing matches. Each function instance caches the filtered catalog for up to 45 seconds. Checkout checks availability and prices again. Simultaneous requests can still target the same last unit. A pickup request is **not a reservation or sale**. The site makes no POS writes, sends no automatic messages and collects no payment details.
+The authorized response includes matching product descriptions, prices in cents, quantity limits, session expiration and the last four digits of the verified number. The pricing rule currently uses the general item price. Leave serialized phones out of the allowed list until staff reconcile any differences with individual device prices. It skips ambiguous and missing matches. Each function instance caches the filtered catalog for up to 45 seconds. Checkout checks availability and prices again. Simultaneous requests can still target the same last unit. A pickup request is **not a reservation or sale**. Pickup requests do not write to the POS, send order notifications or collect payment details. The only automated shop text is a requested verification code.
 
 Monitor the pickup inbox in `/admin`. Refresh to review open requests, oldest first, up to 100 at a time. Call the customer, confirm the exact unit, final price and pickup time, then mark it confirmed. Ring up the sale and adjust stock in RepairDesk before marking collected. Cancel requests that cannot be fulfilled. Follow the shop's retention and deletion process for contact details.

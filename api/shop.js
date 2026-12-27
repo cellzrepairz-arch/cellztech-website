@@ -1,15 +1,15 @@
-import { approvedItems, stockReader } from '../lib/shop-inventory.js';
+import { shopAccess, usNumber } from '../lib/shop-access.js';
+import { approvedItems, stockReader, catalogFor } from '../lib/shop-inventory.js';
 import { repairIdentity } from '../lib/repair-store.js';
 
 const inventory=stockReader();
 const languages = ['en','pl','es','uk'];
 const validId = id=>typeof id==='string' && !!repairIdentity(id);
 
-function incoming(body, items) {
+function incoming(body, items, phone) {
   if (!body || !validId(body.id) || !languages.includes(body.lang)) return null;
-  if (typeof body.name!=='string' || typeof body.phone!=='string' || body.website) return null;
+  if (typeof body.name!=='string' || (body.phone!==undefined && usNumber(body.phone)!==phone) || body.website) return null;
   const name=body.name.trim();
-  const phone=body.phone.replace(/[ +().-]/g,'').replace(/^1(?=\d{10}$)/,'');
   if (name.length<1 || name.length>60 || /[<>\u0000-\u001F]/.test(name) || !/^\d{10}$/.test(phone)) return null;
   if (!Array.isArray(body.lines) || !body.lines.length || body.lines.length>items.length) return null;
   const skus=new Set();
@@ -39,7 +39,8 @@ async function staff(req, res) {
     if (!process.env.CELLZTECH_SHOP_ITEMS) return res.status(200).json({disabled:true,rows:[]});
     const r=await database('select=id,created_at,customer_name,customer_phone,language,lines,subtotal_cents,status&status=in.(pending,confirmed)&order=created_at.asc&limit=100');
     if (!r.ok) throw new Error('Unavailable');
-    return res.status(200).json({rows:await r.json()});
+    const rows=await r.json();
+    return res.status(200).json({rows,catalog:catalogFor(rows.flatMap(r=>r.lines))});
   }
   if (req.method!=='PATCH') return res.status(405).json({ok:false});
   const {id, status, previous}=req.body || {};
@@ -54,21 +55,28 @@ async function staff(req, res) {
 
 export default async function handler(req,res) {
   res.setHeader('Cache-Control','private, no-store');
+  res.setHeader('Vary','Cookie');
   if (process.env.VERCEL_ENV==='preview') return res.status(403).json({ok:false});
   try {
     if (req.query?.action==='staff') return await staff(req,res);
     if (req.method!=='POST' && req.method!=='GET') return res.status(405).json({ok:false});
+    if(req.query?.action==='sign-out') {await shopAccess(req,res);return}
     const items=approvedItems();
     if (!items.length || !process.env.CELLZTECH_ADMIN_KEY || !process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return res.status(503).json({ok:false});
-    if (req.method==='GET') return res.status(200).json({items:await inventory(items)});
+    const member=await shopAccess(req,res);
+    if(!member)return;
+    if (req.method==='GET') {
+      const stock=await inventory(items);
+      return res.status(200).json({items:stock,catalog:catalogFor(stock),expiresAt:member.until,last4:member.phone.slice(-4)});
+    }
     if (!/^application\/json\b/i.test(req.headers['content-type'] || '') || JSON.stringify(req.body||{}).length>4096) return res.status(400).json({ok:false});
-    const record=incoming(req.body,items);
+    const record=incoming(req.body,items,member.phone);
     if (!record) return res.status(400).json({ok:false});
     const stock=await inventory(items,true);
     const lines=[];
     for (const {sku,qty,cents} of req.body.lines) {
       const current=stock.find(item=>item.sku===sku);
-      if (!current || current.cents!==cents || current.limit<qty) return res.status(409).json({changed:true,items:stock});
+      if (!current || current.cents!==cents || current.limit<qty) return res.status(409).json({changed:true,items:stock,catalog:catalogFor(stock)});
       lines.push({sku,qty,cents:current.cents});
     }
     const subtotal_cents=lines.reduce((n,line)=>n+line.cents*line.qty,0);

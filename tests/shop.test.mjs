@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
-import { approvedItems, readStock, stockReader } from '../lib/shop-inventory.js';
+import { randomUUID, createHmac } from 'node:crypto';
+import { approvedItems, readStock, stockReader, catalogFor } from '../lib/shop-inventory.js';
 import handler from '../api/shop.js';
 
 const mapping=JSON.stringify({'phone-plus':'iPhone 15 Plus','case-plus':'iPhone 15 Plus red case','usb-3':'Sample USB-C cable'});
@@ -56,8 +56,8 @@ test('catalog cache coalesces concurrent calls, checks again for checkout, and e
 
 const payload={id:randomUUID(),lang:'en',name:'Example',phone:'312-555-0100',lines:[{sku:'phone-plus',qty:1,cents:49995}]};
 const send=async(method,body,action,key)=>{
-  const res={statusCode:null,setHeader(name,value){assert.match(value,/no-store/)},status(s){this.statusCode=s;return this},json(data){return {status:this.statusCode,data}}};
-  return handler({method,body,headers:{'content-type':'application/json','x-cellztech-admin-key':key},query:{action}},res);
+  const res={statusCode:null,setHeader(name,value){if(name==='Cache-Control')assert.match(value,/no-store/)},status(s){this.statusCode=s;return this},json(data){return {status:this.statusCode,data}}};
+  return handler({method,body,headers:{host:'cellztech.com',origin:'https://cellztech.com',cookie:'__Host-ct-store='+'a'.repeat(43),'content-type':'application/json','x-cellztech-admin-key':key},query:{action}},res);
 };
 test('preview and unconfigured storefront do not make any remote requests',async t=>{
   t.mock.method(globalThis,'fetch',async()=>{throw new Error('Unexpected request')});
@@ -77,10 +77,16 @@ function setup(t,db,stockReply=()=>ok({items:[example]})){
   // Simulate time passing between customer visits without waiting on the upstream throttle.
   t.mock.method(Date,'now',()=>{tick+=61000;return tick});
   Object.assign(process.env,{VERCEL_ENV:'test',REPAIRDESK_BASE_URL:'https://pos.example/api',SUPABASE_URL:'https://store.example',
-    SUPABASE_SERVICE_ROLE_KEY:'test-only',CELLZTECH_ADMIN_KEY:admin,CELLZTECH_SHOP_ITEMS:mapping});
+    SUPABASE_SERVICE_ROLE_KEY:'test-only',CELLZTECH_ADMIN_KEY:admin,CELLZTECH_SHOP_ITEMS:mapping,
+    CELLZTECH_SHOP_AUTH_SECRET:'test'.repeat(10),CELLZTECH_SHOP_MEMBER_CUTOFF:'1700000000',
+    TWILIO_ACCOUNT_SID:'AC'+'a'.repeat(32),TWILIO_AUTH_TOKEN:'fake',TWILIO_SHOP_VERIFY_SID:'VA'+'b'.repeat(32)});
   delete process.env.SUPABASE_REPAIRDESK_TOKENS_TABLE;
   t.mock.method(globalThis,'fetch',async(url,init)=>{
     if(url.startsWith('https://store.example/rest/v1/repairdesk_oauth_tokens?')) return ok([{access_token:'fake',expires_at:'2099-04-08T12:00:00Z'}]);
+    if(url.startsWith('https://store.example/rest/v1/website_shop_access?'))return ok([{
+      customer_id:'42',phone_tag:createHmac('sha256',process.env.CELLZTECH_SHOP_AUTH_SECRET).update('phone|3125550100').digest('hex'),
+      expires_at:'2099-04-08T12:00:00Z'}]);
+    if(url==='https://pos.example/api/customers/42')return ok({data:{cid:'42',phone:'3125550100'}});
     if(url.startsWith('https://pos.example/api/inventory?')){
       assert.equal(init.method,'GET');
       assert.equal(init.headers.Authorization,'Bearer fake');
@@ -90,7 +96,7 @@ function setup(t,db,stockReply=()=>ok({items:[example]})){
     return db(url,init);
   });
 }
-test('malformed requests, duplicate lines, invalid quantities and unknown SKUs are rejected before POS access',async t=>{
+test('malformed requests, duplicate lines, invalid quantities and unknown SKUs are rejected before inventory or pickup writes',async t=>{
   setup(t);
   for(const patch of [{lines:[]},{id:'bad'},{lang:'bad'},{name:''},{phone:'123'},{website:'bot'},{lines:[...payload.lines,...payload.lines]},
     ...[{sku:'other'},{qty:-1},{qty:2},{qty:1.2},{cents:0}].map(p=>({lines:[{...payload.lines[0],...p}]}))]) {
@@ -99,17 +105,17 @@ test('malformed requests, duplicate lines, invalid quantities and unknown SKUs a
   assert.equal((await send('PATCH',{},'staff')).status,401);
   assert.equal((await send('GET',{},'staff','wrong')).status,401);
   assert.equal((await send('PATCH',{id:payload.id,previous:'pending',status:'collected'},'staff',admin)).status,400);
-  assert.equal(fetch.mock.calls.length,0);
+  assert.ok(fetch.mock.calls.every(({arguments:[url,opts]})=>opts.method==='GET' && !url.includes('inventory') && !url.includes('pickup_requests')));
 });
 
 test('recheck rejects sold or repriced items and never writes to RepairDesk',async t=>{
   let saved=0;
   setup(t,()=>{saved++;return ok({})});
-  assert.deepEqual((await send('GET')).data,{items:stock});
+  assert.deepEqual((await send('GET')).data.items,stock);
   for(const line of [{sku:'phone-plus',cents:5,qty:1},{sku:'case-plus',cents:1299,qty:1}]){
     const r=await send('POST',{...payload,lines:[line]});
     assert.equal(r.status,409);
-    assert.deepEqual(r.data,{changed:true,items:stock});
+    assert.deepEqual(r.data,{changed:true,items:stock,catalog:catalogFor(stock)});
   }
   assert.equal(saved,0);
 });

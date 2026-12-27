@@ -1,11 +1,13 @@
 import React, {useEffect, useRef, useState} from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, MapPin, Minus, Phone, Plus, Search, ShoppingBag, Store, X } from 'lucide-react';
-import products from '../shared/store.json';
+import previewCatalog from '../shared/store.json';
+import { CustomerAccess, access, authRequest, type Entry } from './CustomerAccess';
 import {market} from './market-copy';
 import type {SiteLanguage} from './site-copy';
 import './shop.css';
 
-type Sku=keyof typeof products;
+type Sku=keyof typeof previewCatalog;
+type Catalog=typeof previewCatalog;
 type Price={sku:Sku; cents:number; limit:number};
 type Line=Pick<Price,'sku'|'cents'> & {qty:number};
 type Group='plus'|'max'|'case'|'cable'|'clear'|'privacy';
@@ -16,27 +18,21 @@ const pictures:Record<Group,string>={
   plus:'/shop-plus.webp',max:'/shop-pro-max.webp',case:'/shop-case.webp',cable:'/shop-cable.webp',
   clear:'/shop-clear.webp',privacy:'/shop-privacy.webp'
 };
-const groupOf=(sku:Sku)=>products[sku].group as Group;
 const phoneGroup=(g:Group)=>g==='plus'||g==='max';
-const title=(g:Group,c:Copy)=>g==='plus'?'iPhone 15 Plus':g==='max'?'iPhone 15 Pro Max':c[g];
 const detail=(g:Group,c:Copy)=>g==='case'?c.caseCopy:g==='cable'?c.cableCopy:g==='clear'?c.clearCopy:g==='privacy'?c.privacyCopy:c.phone;
-const label=(sku:Sku,c:Copy)=>title(groupOf(sku),c)+(phoneGroup(groupOf(sku))?'':' · '+products[sku].variant);
+function productLabel(products:Catalog,sku:Sku,c:Copy) {
+  const product=products[sku];
+  if(!product)return sku;
+  const g=product.group as Group;
+  return g==='plus'||g==='max'?product.variant:c[g]+' · '+product.variant;
+}
 const money=(n:number)=>'$'+(n/100).toFixed(2);
 const demo=import.meta.env.CT_PREVIEW || import.meta.env.DEV;
-// The offline owner walkthrough may supply a retail-only snapshot. It is never imported into a production catalog.
-const snapshot=demo && typeof window!=='undefined' ? (window as Window & {ctPrices?:Record<Sku,number>}).ctPrices : undefined;
-const sample:Record<Sku,number>={'phone-plus':54900,'phone-max':64900,'case-plus':1999,'case-max':1999,'usb-3':1299,'usb-6':1599,'clear-plus':1499,'privacy-plus':1999,'privacy-max':2199};
-function sampleItems():Price[] {
-  return (Object.keys(products) as Sku[]).map(sku=>({sku,cents:(snapshot||sample)[sku],limit:phoneGroup(groupOf(sku)) || sku==='privacy-plus'?1:3}));
-}
-const bagKey=demo?'ct-test-bag-v1':'ct-bag-v1';
-function readBag():Line[] {
-  try {
-    const value=JSON.parse(sessionStorage.getItem(bagKey)||'[]');
-    if(Array.isArray(value) && value.every(line=>Object.hasOwnProperty.call(products,line?.sku) &&
-      Number.isSafeInteger(line.qty) && line.qty>0 && Number.isSafeInteger(line.cents))) return value;
-  } catch { /* Browsing with storage disabled is supported. */ }
-  return [];
+type ShopData={items:Price[];catalog:Catalog;expiresAt:number;last4:string};
+function sampleShop():ShopData {
+  const sample:Record<Sku,number>={'phone-plus':54900,'phone-max':64900,'case-plus':1999,'case-max':1999,'usb-3':1299,'usb-6':1599,'clear-plus':1499,'privacy-plus':1999,'privacy-max':2199};
+  const items=(Object.keys(previewCatalog) as Sku[]).map(sku=>({sku,cents:sample[sku],limit:phoneGroup(previewCatalog[sku].group as Group) || sku==='privacy-plus'?1:3}));
+  return {items,catalog:previewCatalog,expiresAt:Date.now()+1200000,last4:'0116'};
 }
 function refreshBag(bag:Line[], items:Price[]) {
   return bag.flatMap(({sku,qty})=>{
@@ -48,14 +44,65 @@ function amount(lines:Line[]) {return lines.reduce((sum,item)=>sum+item.qty*item
 function Sum({lines,c}:{lines:Line[],c:Copy}) {
   return <div className="mkSum"><b>{c.subtotal}</b><b>{money(amount(lines))}</b></div>;
 }
-function Lines({lines,c}:{lines:Line[],c:Copy}) {
-  return <>{lines.map(l=><div key={l.sku} className="mkLine"><span>{l.qty} × {label(l.sku,c)}</span><strong>{money(l.cents*l.qty)}</strong></div>)}<Sum lines={lines} c={c}/></>;
+function Lines({lines,c,products}:{lines:Line[],c:Copy,products:Catalog}) {
+  return <>{lines.map(l=><div key={l.sku} className="mkLine"><span>{l.qty} × {productLabel(products,l.sku,c)}</span><strong>{money(l.cents*l.qty)}</strong></div>)}<Sum lines={lines} c={c}/></>;
 }
 
 export function ShopPage({lang}:{lang:SiteLanguage}) {
-  const c=market[lang];
-  const [items,setItems]=useState<Price[]|null>(demo?sampleItems:null);
-  const [bag,setBag]=useState<Line[]>(readBag);
+  const [state,setState]=useState<Entry|ShopData>(demo?'login':'loading');
+  const [version,refresh]=useState(0);
+  const current=useRef(0);
+  const close=(entry:Entry='expired')=>{current.current++;setState(entry)};
+  useEffect(()=>{
+    // Remove legacy bags. Private inventory and prices now live in memory only.
+    try{sessionStorage.removeItem('ct-bag-v1');sessionStorage.removeItem('ct-test-bag-v1')}catch{}
+    const onStorage=(e:StorageEvent)=>{if(e.key==='ct-store-out')close('login')};
+    const onReturn=(e:PageTransitionEvent)=>{if(e.persisted){close('loading');refresh(i=>i+1)}};
+    window.addEventListener('storage',onStorage);
+    window.addEventListener('pageshow',onReturn);
+    return ()=>{window.removeEventListener('storage',onStorage);window.removeEventListener('pageshow',onReturn)};
+  },[]);
+  useEffect(()=>{
+    if(import.meta.env.CT_PREVIEW || import.meta.env.DEV){setState(version?sampleShop():'login');return}
+    const id=++current.current;
+    const abort=new AbortController();
+    const timer=setTimeout(()=>abort.abort(),24000);
+    setState('loading');
+    fetch('/api/shop',{cache:'no-store',credentials:'same-origin',signal:abort.signal}).then(async r=>{
+      if(id!==current.current)return;
+      if(r.status===401){setState('login');return}
+      if(!r.ok)throw new Error();
+      const data=await r.json();
+      if(!Array.isArray(data.items)||!data.catalog||!Number.isSafeInteger(data.expiresAt)||!/^\d{4}$/.test(data.last4))throw new Error();
+      if(id===current.current)setState(data);
+    }).catch(()=>{if(id===current.current)setState('closed')}).finally(()=>clearTimeout(timer));
+    return ()=>{clearTimeout(timer);current.current++;abort.abort()};
+  },[version]);
+  useEffect(()=>{
+    if(typeof state==='string')return;
+    const check=()=>{if(Date.now()>=state.expiresAt)close()};
+    const timer=setTimeout(()=>close(),Math.max(0,state.expiresAt-Date.now()));
+    document.addEventListener('visibilitychange',check);
+    return ()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',check)};
+  },[state]);
+  async function logout(){
+    close('loading');
+    try{localStorage.setItem('ct-store-out',String(Date.now()))}catch{}
+    try{setState((import.meta.env.CT_PREVIEW || import.meta.env.DEV)||await authRequest('sign-out',{})?'login':'logoutError')}catch{setState('logoutError')}
+  }
+  const reload=()=>refresh(i=>i+1);
+  if(typeof state==='string')return <CustomerAccess lang={lang} state={state} refresh={reload} logout={logout}/>;
+  return <MemberShop lang={lang} data={state} logout={logout} expire={()=>close()} reload={reload}/>;
+}
+
+function MemberShop({lang,data,logout,expire,reload}:{lang:SiteLanguage;data:ShopData;logout:()=>void;expire:()=>void;reload:()=>void}){
+  const c=market[lang],a=access[lang];
+  const [items,setItems]=useState<Price[]>(data.items);
+  const [products,setProducts]=useState<Catalog>(data.catalog);
+  const groupOf=(sku:Sku)=>products[sku].group as Group;
+  const title=(g:Group,c:Copy)=>g==='plus'||g==='max'?Object.values(products).find(p=>p.group===g)?.variant||'':c[g];
+  const label=(sku:Sku,c:Copy)=>productLabel(products,sku,c);
+  const [bag,setBag]=useState<Line[]>([]);
   const [category,filter]=useState(()=>{
     const value=new URLSearchParams(window.location.search).get('category');
     return value==='phones'||value==='accessories'?value:'all';
@@ -65,35 +112,13 @@ export function ShopPage({lang}:{lang:SiteLanguage}) {
   const [group,show]=useState<Group>('plus');
   const [panel,open]=useState<Panel|null>(null);
   const [name,setName]=useState(demo?'Alex Example':'');
-  const [phone,setPhone]=useState(demo?'312-555-0116':'');
   const [receipt,finish]=useState<{reference:string;lines:Line[]}|null>(null);
   const [error,warn]=useState<'invalid'|'stale'|'failure'|null>(null);
   const [sending,setSending]=useState(false);
-  const [reload,retry]=useState(0);
   const submission=useRef({key:'',id:''});
   const dialog=useRef<HTMLDialogElement>(null);
   const heading=useRef<HTMLHeadingElement>(null);
 
-  useEffect(()=>{
-    if(demo) {
-      setBag(previous=>refreshBag(previous,sampleItems()));
-      return;
-    }
-    const controller=new AbortController();
-    setItems(null);
-    fetch('/api/shop',{signal:controller.signal,cache:'no-store'}).then(async r=>{
-      if(!r.ok) throw new Error();
-      const data=await r.json();
-      if(!Array.isArray(data.items)) throw new Error();
-      if(controller.signal.aborted) return;
-      setItems(data.items);
-      const previous=readBag(),next=refreshBag(previous,data.items);
-      setBag(next);
-      if(JSON.stringify(previous)!==JSON.stringify(next)) warn('stale');
-    }).catch(()=>{if(!controller.signal.aborted) setItems([])});
-    return ()=>controller.abort();
-  },[reload]);
-  useEffect(()=>{try {sessionStorage.setItem(bagKey,JSON.stringify(bag))}catch {}},[bag]);
   useEffect(()=>{
     const d=dialog.current!;
     if(panel){
@@ -119,25 +144,25 @@ export function ShopPage({lang}:{lang:SiteLanguage}) {
   function view(g:Group) {show(g);open('detail')}
   function dismiss(){
     if(sending) return;
-    if(panel==='success') { finish(null);if(!demo){setName('');setPhone('')} }
+    if(panel==='success') { finish(null);if(!demo)setName('') }
     warn(null);open(null);
   }
   async function submit(e:React.FormEvent<HTMLFormElement>){
     e.preventDefault();
     if(sending||!bag.length) return;
-    const digits=phone.replace(/[ +().-]/g,'').replace(/^1(?=\d{10}$)/,'');
-    if(!name.trim() || /[<>]/.test(name) || !/^\d{10}$/.test(digits)){warn('invalid');return}
+    if(!name.trim() || /[<>]/.test(name)){warn('invalid');return}
     setSending(true);warn(null);
     try {
       let reference='TEST-2027';
-      if(!demo){
-        const payload={lang,name:name.trim(),phone:digits,lines:bag,website:new FormData(e.currentTarget).get('website')};
+      if(!(import.meta.env.CT_PREVIEW || import.meta.env.DEV)){
+        const payload={lang,name:name.trim(),lines:bag,website:new FormData(e.currentTarget).get('website')};
         const key=JSON.stringify(payload);
         if(submission.current.key!==key) submission.current={key,id:crypto.randomUUID()};
         const r=await fetch('/api/shop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,id:submission.current.id}),signal:AbortSignal.timeout(18000)});
+        if(r.status===401||r.status===403){expire();return}
         const data=await r.json();
         if(r.status===409 && data.changed && Array.isArray(data.items)) {
-          setItems(data.items);setBag(refreshBag(bag,data.items));warn('stale');open('bag');return;
+          setItems(data.items);setProducts(data.catalog);setBag(refreshBag(bag,data.items));warn('stale');open('bag');return;
         }
         if(!r.ok||!data.ok||!data.reference) throw new Error();
         reference=data.reference;
@@ -160,16 +185,20 @@ export function ShopPage({lang}:{lang:SiteLanguage}) {
       {limit?<ShoppingBag size={16}/>:<Plus size={17}/>}{limit?c.added:c.add}</button>;
   }
   const place=<div className="mkPlace"><MapPin size={20}/><div><b>{c.location}</b><br/>3412 N Harlem Ave, STE A<br/>Chicago, IL 60634</div></div>;
-  const alert=error && <p role="alert" className="mkAlert">{c[error]}</p>;
+  const alert=error && <p role="alert" className="mkAlert">{error==='invalid'?a.required:c[error]}</p>;
   const caption=panel==='pickup'?c.checkout:panel==='detail'?title(group,c):panel==='success'?demo?c.done:c.result:c.bagTitle;
   return <main id="main-content" className="mk">
+    <div className="ctMember"><div className="ctWrap">
+      <span><CheckCircle2 size={17}/>{a.verified} ••{data.last4}</span>
+      <button type="button" className="mkLink" onClick={logout}>{a.out}</button>
+    </div></div>
     <div className="mkHead"><div className="ctWrap">
       <div className="mkPin"><Store size={17}/>{c.place}</div>
       <h1>{c.title}</h1><p>{c.intro}</p>
       {!!items?.length && <p className="mkFine">{c.photo}</p>}
     </div></div>
     <div className="ctWrap mkBody">
-      {demo&&<div className="mkDemo">{snapshot?c.snapshot:c.demo}</div>}
+      {demo&&<div className="mkDemo">{c.demo}</div>}
       <div className="mkTools">
         <div className="mkFilters">{(['all','phones','accessories'] as const).map(key=>
           <button type="button" key={key} aria-pressed={category===key} onClick={()=>filter(key)}>{c[key]}</button>)}</div>
@@ -179,7 +208,7 @@ export function ShopPage({lang}:{lang:SiteLanguage}) {
       {!panel && alert}
       {!items ? <p role="status">{c.loading}</p> : !items.length ? <div className="mkEmpty">
         <p>{c.offline}</p><a className="mkBtn" href="tel:7734137489"><Phone size={17}/>773-413-7489</a>
-        <button className="mkLink" onClick={()=>retry(reload+1)}>{c.retry}</button>
+        <button className="mkLink" onClick={reload}>{c.retry}</button>
       </div> : !matches.length ? <div className="mkEmpty"><p>{c.none}</p><button className="mkLink" onClick={()=>{find('');filter('all')}}>{c.reset}</button></div> :
       <><div className="mkGrid">{matches.map(g=><article className="mkCard" key={g}>
         <button type="button" className="mkImage" data-group={g} onClick={()=>view(g)} aria-label={c.details+' · '+title(g,c)}>
@@ -219,10 +248,10 @@ export function ShopPage({lang}:{lang:SiteLanguage}) {
           <button className="mkLink" onClick={dismiss}>{c.more}</button>
         </>}
         {panel==='pickup' && <form onSubmit={submit} autoComplete={demo?'off':'on'}>
-          {place}<Lines lines={bag} c={c}/><small>{c.taxes}</small>
+          {place}<Lines products={products} lines={bag} c={c}/><small>{c.taxes}</small>
           {demo&&<p className="mkDemo">{c.test}</p>}
           <label>{c.name}<input required maxLength={60} value={name} disabled={sending} onChange={e=>setName(e.target.value)} autoComplete={demo?'off':'given-name'}/></label>
-          <label>{c.tel}<input required type="tel" maxLength={24} value={phone} disabled={sending} onChange={e=>setPhone(e.target.value)} autoComplete={demo?'off':'tel'}/></label>
+          <p>{a.verified} ••{data.last4}</p>
           <input type="text" name="website" tabIndex={-1} hidden autoComplete="off"/>
           <p>{c.hold}</p>{alert}
           <button type="submit" className="mkBtn mkFull" disabled={sending}>{sending?c.sending:demo?c.simulate:c.submit}<ArrowRight size={18}/></button>
@@ -231,7 +260,7 @@ export function ShopPage({lang}:{lang:SiteLanguage}) {
         {panel==='success' && receipt && <>
           <CheckCircle2 size={44} color="#008664"/><p role="status">{demo?c.safe:c.received}</p>
           <div className="mkReceipt"><strong>{demo?c.staff:c.ref}</strong>
-            <p>{receipt.reference}{demo && <><br/>{name} · {phone}</>}</p><Lines lines={receipt.lines} c={c}/>
+            <p>{receipt.reference}{demo && <><br/>{name} · 312-555-0116</>}</p><Lines products={products} lines={receipt.lines} c={c}/>
           </div>{place}<button type="button" className="mkBtn mkFull" onClick={dismiss}>{c.more}</button>
         </>}
       </div>
@@ -245,6 +274,7 @@ type Pickup = {
 };
 export function PickupInbox({adminKey}:{adminKey:string}){
   const [rows,setRows]=useState<Pickup[]>([]);
+  const [products,setProducts]=useState<Catalog>({} as Catalog);
   const [busy,working]=useState(false);
   const [error,failed]=useState(false);
   const [disabled,disable]=useState(false);
@@ -260,7 +290,7 @@ export function PickupInbox({adminKey}:{adminKey:string}){
       const result=await fetch(url,{headers,cache:'no-store'});
       if(!result.ok) throw new Error();
       const data=await result.json();
-      disable(data.disabled===true);setRows(data.rows);
+      disable(data.disabled===true);setProducts(data.catalog||{});setRows(data.rows);
     } catch {failed(true)} finally {working(false)}
   }
   useEffect(()=>{if(adminKey && !demo) void request()},[adminKey]);
@@ -273,7 +303,7 @@ export function PickupInbox({adminKey}:{adminKey:string}){
       <strong>PU-{row.id.slice(0,8).toUpperCase()} · {row.status} · {row.language.toUpperCase()}</strong>
       <p>{new Date(row.created_at).toLocaleString('en-US',{timeZone:'America/Chicago'})} CT</p>
       <p>{row.customer_name} · <a href={'tel:'+row.customer_phone}>{row.customer_phone}</a></p>
-      <Lines lines={row.lines} c={market.en}/>
+      <Lines products={products} lines={row.lines} c={market.en}/>
       <button disabled={busy} onClick={()=>request(row,row.status==='pending'?'confirmed':'collected')}>{row.status==='pending'?'Mark confirmed':'Mark collected'}</button>
       <button disabled={busy} onClick={()=>{if(window.confirm('Cancel this pickup request?'))void request(row,'cancelled')}}>Cancel request</button>
     </article>)}

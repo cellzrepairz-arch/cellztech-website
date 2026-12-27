@@ -2,7 +2,7 @@
   "installCommand": "npm ci --registry=https://registry.npmjs.org/ --no-audit --no-fund --prefer-online",
   "buildCommand": "npm test && npm run build",
   "functions": {
-    "api/shop.js": { "includeFiles": "shared/store.json" },
+    "api/shop.js": { "maxDuration": 45, "includeFiles": "shared/store.json" },
     "api/sim-request.js": { "includeFiles": "shared/campaign.json" },
     "api/promo.js": {
       "includeFiles": "shared/*.json"
@@ -75,6 +75,14 @@
     }
   ],
   "headers": [
+    {
+      "source": "/shop",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    },
     {
       "source": "/admin",
       "headers": [
