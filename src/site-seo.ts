@@ -1,10 +1,12 @@
 import { siteCopy, type SiteLanguage } from './site-copy';
+import { market } from './market-copy';
 import { shop } from './shop-copy';
 export const SITE_ORIGIN = 'https://cellztech.com';
-export const SEO_IMAGE = `${SITE_ORIGIN}/repair-bench.webp`;
+export const SEO_IMAGE = `${SITE_ORIGIN}/iphone-stock.webp`;
 export const publicSeoPages: Record<string, { title: string; description: string }> = {
   '/': { title: siteCopy.en.seo.homeTitle, description: siteCopy.en.seo.homeDescription },
   '/ultra-mobile': { title: siteCopy.en.seo.ultraTitle, description: siteCopy.en.seo.ultraDescription },
+  '/shop': { title: 'Shop Phones & Accessories for Chicago Pickup | CellzTech', description: market.en.intro },
   '/repair-status': { title: 'Check Your Repair Status | CellzTech Chicago', description: shop.en.statusHelp },
   '/repairs': { title: 'iPhone, Samsung & Tablet Repair in Chicago | CellzTech', description: 'Screen, battery, charging port and back glass repairs in Chicago. Visit Cellz Repairz on N Harlem Ave or request a repair. We confirm price and timing first.' },
   '/book-repair': { title: 'Request a Phone Repair in Chicago | CellzTech', description: 'Tell CellzTech your device, repair issue and preferred drop-off time. Our Chicago team confirms parts, price and availability before your repair.' },
@@ -55,11 +57,12 @@ const translatedSeoPages: Record<Exclude<SiteLanguage, 'en'>, Record<string, Seo
   }
 };
 const socialImageAlt: Record<SiteLanguage,string> = {
-  en: 'A technician working on an open phone', pl: 'Naprawa otwartego telefonu',
-  es: 'Reparación del interior de un celular', uk: 'Ремонт розібраного телефона'
+  en: 'A blue iPhone on a dark surface', pl: 'Niebieski iPhone na ciemnym tle',
+  es: 'Un iPhone azul sobre una superficie oscura', uk: 'Синій iPhone на темному тлі'
 };
 export function pageSeoFor(path: string, lang: SiteLanguage, fallback: SeoMetadata): SeoMetadata {
   const t = siteCopy[lang];
+  if (path === '/shop') return lang==='en' ? publicSeoPages[path] : { title: market[lang].title + ' | CellzTech Chicago', description: market[lang].intro };
   if (path === '/repair-status') return { title: shop[lang].status + ' | CellzTech Chicago', description: shop[lang].statusHelp };
   if (path === '/') return { title: t.seo.homeTitle, description: t.seo.homeDescription };
   if (path === '/ultra-mobile') return { title: t.seo.ultraTitle, description: t.seo.ultraDescription };

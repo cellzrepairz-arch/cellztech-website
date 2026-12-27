@@ -34,7 +34,7 @@ export default defineConfig({
         const dir=route==='/'?output:resolve(output,route.slice(1));
         mkdirSync(dir,{recursive:true});writeFileSync(resolve(dir,'index.html'),html);
       }
-      console.log('CellzTech: 3 public pages pre-rendered; 12 unique route metadata files written.');
+      console.log('CellzTech: 3 public pages pre-rendered; 13 unique route metadata files written.');
     }
   }],
   server: { port:5173 }

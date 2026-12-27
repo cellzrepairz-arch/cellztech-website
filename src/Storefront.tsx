@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight, CircleDollarSign, ClipboardList, Clock3, Headphones, MapPin, MessageSquare, Navigation, Phone, RadioTower, ShoppingBag, Smartphone, Wifi, Wrench } from 'lucide-react';
 import { localizedPath } from './site-language';
+import { market } from './market-copy';
 import { shop } from './shop-copy';
 import { siteCopy, type SiteLanguage } from './site-copy';
 import { repairIssues, displayBookingDevice, issueTranslations } from './booking-copy';
@@ -9,7 +10,7 @@ import { RepairCoupon } from './RepairCoupon';
 import { useCampaign } from './useCampaign';
 
 type Props = { lang: SiteLanguage };
-const paths = ['/repairs', '/phones', '/ultra-mobile', '/xfinity-prepaid', '/buyback', '/accessories'];
+const paths = ['/repairs', '/shop?category=phones', '/ultra-mobile', '/xfinity-prepaid', '/buyback', '/shop?category=accessories'];
 const icons = [Wrench, ShoppingBag, RadioTower, Wifi, CircleDollarSign, Headphones];
 const directions = 'https://www.google.com/maps/dir/?api=1&destination=Cellz+Repairz+3412+N+Harlem+Ave+STE+A+Chicago+IL+60634';
 const sms = (text: string) => 'sms:7734137489?body=' + encodeURIComponent(text);
@@ -69,7 +70,7 @@ export function HomePage({lang}: Props) {
   const { activation } = useCampaign();
   return <main className="ctShop" id="main-content">
     <section className="ctHero">
-      <img className="ctBench" alt="" width="1536" height="1024" src="/repair-bench.webp" />
+      <img className="ctStockPhoto" alt="" width="1536" height="1024" src="/iphone-stock.webp" />
       <div className="ctWrap"><div className="ctLead">
         <div className="ctOverline"><i/>{c.eyebrow}</div>
         <h1>{c.first} <span>{c.second}</span></h1>
@@ -78,6 +79,7 @@ export function HomePage({lang}: Props) {
           <a className="ctAction" href={localizedPath('/book-repair?source=home-hero',lang)}>{c.start}<ArrowRight size={19}/></a>
           <a className="ctAction ctOutline" href={localizedPath('/repair-status',lang)}><ClipboardList size={18}/>{c.status}</a>
         </div>
+        <a className="ctLink ctShopLink" href={localizedPath('/shop', lang)}><ShoppingBag size={18}/>{market[lang].browse} <ArrowRight size={17}/></a>
       </div></div>
     </section>
     <section className="ctServices ctWrap" aria-labelledby="ct-services">
@@ -133,7 +135,9 @@ export function StoreInquiry({lang, page}:Props & {page:'phones'|'accessories'|'
   const text = c.sms[page==='phones'?0:buying?2:1];
   return <section className="ctVisit"><div className="ctWrap">
     <div><h2>{buying?c.links[4][1]:c.stock}</h2><p>{buying?c.buybackHelp:c.stockBody}</p></div>
-    <div className="ctActions"><a className="ctAction" href={sms(text)}><MessageSquare size={17}/>{c.text}</a>
+    <div className="ctActions">
+      {!buying && <a className="ctAction" href={localizedPath('/shop?category='+page,lang)}><ShoppingBag size={17}/>{market[lang].nav}</a>}
+      <a className={buying?'ctAction':'ctLink'} href={sms(text)}><MessageSquare size={17}/>{c.text}</a>
     {page==='accessories' ? <a className="ctLink" href={directions}><Navigation size={17}/>{c.directions}</a> :
       <a className="ctLink" href={localizedPath('/book-repair?issue=Data+transfer&source=setup',lang)}><Smartphone size={18}/>{issueTranslations['Data transfer'][lang]}</a>}</div>
   </div></section>;

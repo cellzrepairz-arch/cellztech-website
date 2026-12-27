@@ -17,3 +17,15 @@ Ultra Mobile, T-Mobile and product marks belong to their respective owners. The 
 
 ## November 2026 additions
 The three official Ultra Mobile social graphics in `public/november/` were supplied by the site owner in the November Drive-download ZIP. They are retained as customer-facing artwork, not dealer explainers. Existing licensed phone imagery remains unchanged. The November Open Graph card is an original CellzTech layout using that existing phone image. No Apple logos or Apple endorsement claims were added.
+
+## 2027 storefront and pickup catalog
+
+The following stock photographs are used under the [Unsplash License](https://unsplash.com/license). These are illustrative photos, not images of the individual units, finishes, accessories or packages offered by the store.
+
+- Homepage and sharing image, blue iPhone 13 — [Ash-Lab](https://unsplash.com/photos/a-close-up-of-an-iphone-on-a-table-Mi5tb_R1zzw)
+- iPhone 15 family — [Jayanth Muppaneni](https://unsplash.com/photos/a-blue-iphone-sitting-on-top-of-a-wooden-table-Slc8y6wmtQI)
+- iPhone 15 Pro Max — [Thai Nguyen](https://unsplash.com/photos/a-close-up-of-a-person-holding-a-cell-phone-yNsDB75ee8M)
+- Cases — [Sophia Stark](https://unsplash.com/photos/three-cell-phones-sitting-next-to-each-other-on-a-table-NXlFNsfNlEk)
+- USB-C — [Maxence Pira](https://unsplash.com/photos/a-close-up-of-a-white-cable-on-a-white-surface-OJJhibC7cEM)
+- Screen detail — [Jaime Marrero](https://unsplash.com/photos/a-cell-phone-sitting-on-top-of-a-table-next-to-a-charger-k5c-DFHdOoQ)
+- Handheld phone — [@hkmsaharan](https://unsplash.com/photos/a-person-holding-a-cell-phone-in-their-hand-JBOhl93-6yY)

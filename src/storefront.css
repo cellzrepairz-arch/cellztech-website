@@ -15,7 +15,7 @@
 .header .desktopNav a{font-size:13.5px}
 .header .bookHeaderButton,.header .callButton{font-size:14px}
 .ctHero{position:relative;isolation:isolate;overflow:hidden;background:#051123;color:white}
-.ctHero .ctBench{position:absolute;z-index:-2;inset:0 0 0 auto;height:100%;width:67%;object-fit:cover;object-position:50% 49%;max-width:none}
+.ctHero .ctStockPhoto{position:absolute;z-index:-2;inset:0 0 0 auto;height:100%;width:67%;object-fit:cover;object-position:50% 49%;max-width:none}
 .ctHero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#051123 0%,#051123 33%,rgba(5,17,35,.92) 39%,rgba(5,17,35,.48) 50%,rgba(5,17,35,0) 66%)}
 .ctLead{padding:clamp(62px,5.2vw,94px) 0;width:49%}
 .ctOverline{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;gap:12px;color:#cfe6ff}
@@ -35,6 +35,7 @@ html:not(:lang(en)) .ctLead h1{font-size:clamp(45px,4.4vw,68px)}
 .ctLead .ctOutline{border-color:#72849b;background:#0d1d33a6}
 .ctLead .ctOutline:hover{background:#243a55;border-color:#c9deec}
 .ctLink{color:#075fb9}
+.ctLead .ctShopLink{color:#bde0ff;margin-top:10px;text-align:left;justify-content:flex-start}
 .ctServices,.ctProcess{padding-block:54px 62px}
 .ctServices h2,.ctProcess h2,.ctFinder h2,.ctVisit h2{font-size:clamp(30px,2.6vw,42px)}
 .ctTiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:28px}
@@ -76,12 +77,12 @@ html:not(:lang(en)) .ctLead h1{font-size:clamp(45px,4.4vw,68px)}
 .ctChoice input{width:18px!important;height:18px!important}
 .ctShop :is(a,select):focus-visible,.ctFinder :is(a,select):focus-visible,.ctVisit a:focus-visible{outline:3px solid #0286ef;outline-offset:4px}
 @media(max-width:1180px){.ctTiles{grid-template-columns:repeat(3,1fr)}.ctLead{width:53%}.ctHero:after{background:linear-gradient(90deg,#051123 0%,#051123 33%,#051123d9 47%,transparent 76%)}.ctPicker{grid-template-columns:1fr 1fr}.ctPicker .ctAction{grid-column:1/-1;justify-self:start}.ctLead p{max-width:94%}}
-@media(max-width:900px){.ctWrap,.header .headerInner{width:calc(100% - 48px)}.ctLead{width:64%}.ctHero .ctBench{width:70%;right:-10%}.ctHero:after{background:linear-gradient(90deg,#051123 40%,#051123c2 60%,transparent 90%)}.ctBar .ctWrap>span{display:none}.ctBar a:last-child{margin-left:auto}.ctFinder .ctWrap,.ctVisit .ctWrap{display:grid;gap:20px}.ctFinder .ctWrap>div:first-child,.ctVisit .ctWrap>div:first-child,.ctPicker{width:100%;max-width:none}.ctPicker{grid-template-columns:1fr 1fr auto}.ctPicker .ctAction{grid-column:auto}.ctUltra .ctWrap{grid-template-columns:1fr;gap:24px}.ctLead .ctAction{padding:12px 15px;font-size:14px}}
+@media(max-width:900px){.ctWrap,.header .headerInner{width:calc(100% - 48px)}.ctLead{width:64%}.ctHero .ctStockPhoto{width:70%;right:-10%}.ctHero:after{background:linear-gradient(90deg,#051123 40%,#051123c2 60%,transparent 90%)}.ctBar .ctWrap>span{display:none}.ctBar a:last-child{margin-left:auto}.ctFinder .ctWrap,.ctVisit .ctWrap{display:grid;gap:20px}.ctFinder .ctWrap>div:first-child,.ctVisit .ctWrap>div:first-child,.ctPicker{width:100%;max-width:none}.ctPicker{grid-template-columns:1fr 1fr auto}.ctPicker .ctAction{grid-column:auto}.ctUltra .ctWrap{grid-template-columns:1fr;gap:24px}.ctLead .ctAction{padding:12px 15px;font-size:14px}}
 @media(max-width:680px){
 .ctWrap,.header .headerInner{width:calc(100% - 36px)}
 .ctBar .ctWrap{gap:4px;min-height:33px;font-size:12px}.ctBar a:first-child span{display:none}
 .header .headerInner{min-height:65px;gap:5px}.header .logoText{font-size:24px}.header .logoWordmark small{display:none}
-.ctHero{display:flex;flex-direction:column}.ctHero .ctBench{position:relative;width:100%;height:clamp(204px,55vw,310px);right:0;object-position:50% 44%}
+.ctHero{display:flex;flex-direction:column}.ctHero .ctStockPhoto{position:relative;width:100%;height:clamp(204px,55vw,310px);right:0;object-position:50% 44%}
 .ctHero:after{background:linear-gradient(0deg,#051123 0%,transparent 41%);height:clamp(205px,55vw + 1px,311px);inset:0 0 auto}
 .ctLead{width:100%;padding:0 0 36px;margin-top:-20px}.ctOverline{font-size:10px}
 .ctHero h1,html:not(:lang(en)) .ctLead h1{font-size:clamp(38px,10vw,60px);margin:14px 0;line-height:1.04}

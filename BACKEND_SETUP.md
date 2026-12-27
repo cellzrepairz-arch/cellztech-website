@@ -28,3 +28,27 @@ The website saves the request first, then attempts to create one RepairDesk lead
 Requests without a lead sort first. After 15 minutes, the dashboard highlights them while it is open. Check the reference and customer in RepairDesk before creating anything manually. If a lead already exists, compare the device, issue and date, then choose **Link an existing RepairDesk lead**. Enter the exact order number. The website checks the contact against RepairDesk before updating the website record. The operation does not create a new lead or send another receipt. Unmatched cases stay open for review.
 
 Ultra SIM requests use the dedicated SIM table, falling back to the existing repair table under `ultra_sim_request_saved` if necessary. These remain separate from repair intake.
+
+## Chicago pickup pilot at `/shop`
+
+Start in the Vercel preview or run `npm run dev`. Pricing is fictional there and checkout stays in the browser. Select a phone, open its matching case, add both, then submit the example pickup form. The receipt illustrates what the team would see. The preview API cannot access the store. The stand-alone owner walkthrough can show a dated snapshot of retail prices, separate from the deployable site.
+
+### Enabling real requests
+
+1. In the matching CellzTech database, apply `supabase/website_pickup_requests.sql`. Confirm the service role can read and write the new table and public roles cannot. Retain the existing server-only Supabase and dashboard settings above.
+2. Connect the correct store using the existing RepairDesk OAuth flow. Check inventory read access separately from the repair lead check. The shop searches the [inventory endpoint](https://api-docs.repairdesk.co/) for the iPhone 15 and USB-C product families. Verify positive on-hand counts, currency, retail price units and tax treatment against the till. Check condition, storage, battery and carrier details before offering any individual phone.
+3. Select only approved items. Set the private server variable `CELLZTECH_SHOP_ITEMS` to a JSON object mapping the keys below to **exact, unique RepairDesk item names**. For example, if you have a matching test product, use `{"case-plus":"iPhone 15 Plus sample case"}`. Omit everything else. Leave this variable unset until ready. Never set a public Vite variable for this mapping or a POS key.
+4. In a separate test environment with its own data and credentials, build with `npm run build` and run the site with server functions enabled. Test price changes, sold-out items, line totals and a single test request. Visit `/admin` and check the reference, status and phone number. A Vercel Preview deployment always uses the isolated demo regardless of settings.
+5. Once verified and approved, deploy with the selected production mapping. Confirm prices against the store before sharing the link. If inventory reads fail, customers see a phone link. Unset the mapping and redeploy to pause online requests. Resolve pending requests first or review outstanding rows directly in the private database.
+
+| Public keys | Intended listings |
+| --- | --- |
+| `phone-plus`, `phone-max` | iPhone 15 Plus and iPhone 15 Pro Max |
+| `case-plus`, `case-max` | Cases for those two models |
+| `clear-plus` | Clear glass for iPhone 15 Plus |
+| `privacy-plus`, `privacy-max` | Privacy glass for those two models |
+| `usb-3`, `usb-6` | USB-C to USB-C cables, 3 ft and 6 ft |
+
+The API returns a public product key, price in cents and a per-request limit. It skips ambiguous and missing matches. Each function instance caches the filtered catalog for up to 45 seconds. Checkout checks availability and prices again. Simultaneous requests can still target the same last unit. A pickup request is **not a reservation or sale**. The site makes no POS writes, sends no automatic messages and collects no payment details.
+
+Monitor the pickup inbox in `/admin`. Refresh to review open requests, oldest first, up to 100 at a time. Call the customer, confirm the exact unit, final price and pickup time, then mark it confirmed. Ring up the sale and adjust stock in RepairDesk before marking collected. Cancel requests that cannot be fulfilled. Follow the shop's retention and deletion process for contact details.

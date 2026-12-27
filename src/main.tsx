@@ -39,6 +39,8 @@ import './november-polish.css';
 import './repair-offer.css';
 import './site-header.css';
 import './holiday-walkers.css';
+import { ShopPage, PickupInbox } from './Shop';
+import { market } from './market-copy';
 import { PromoAdmin } from './PromoAdmin';
 import { StoreBar, RepairStatus, RepairFinder, StoreInquiry } from './Storefront';
 import { shop } from './shop-copy';
@@ -48,7 +50,7 @@ import { useCampaign } from './useCampaign';
 import { getInitialLanguage, localizedPath, rememberLanguage } from './site-language';
 import { shellCopy } from './shell-copy';
 
-type PageKey = 'home' | 'repairs' | 'ultra' | 'xfinity' | 'buyback' | 'phones' | 'accessories' | 'about' | 'contact' | 'book' | 'sim' | 'status' | 'admin';
+type PageKey = 'home' | 'repairs' | 'ultra' | 'xfinity' | 'buyback' | 'phones' | 'accessories' | 'about' | 'contact' | 'book' | 'sim' | 'shop' | 'status' | 'admin';
 type LanguageKey = 'en' | 'es' | 'pl' | 'uk';
 
 const routes: Record<PageKey, string> = {
@@ -64,6 +66,7 @@ const routes: Record<PageKey, string> = {
   book: '/book-repair',
   sim: '/ultra-sim',
   status: '/repair-status',
+  shop: '/shop',
   admin: '/admin'
 };
 
@@ -80,10 +83,10 @@ const languages: { key: LanguageKey; label: string; name: string }[] = [
 ];
 
 const navLabels: Record<LanguageKey, Record<PageKey, string>> = {
-  en: { status: shop.en.status, home: 'Home', repairs: 'Repairs', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Buyback', phones: 'Phones', accessories: 'Accessories', about: 'About', contact: 'Contact', book: 'Book Repair', sim: 'SIM Request', admin: 'Admin' },
-  pl: { status: shop.pl.status, home: 'Start', repairs: 'Naprawy', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Skup', phones: 'Telefony', accessories: 'Akcesoria', about: 'O nas', contact: 'Kontakt', book: 'Zgłoś naprawę', sim: 'Zamów SIM', admin: 'Admin' },
-  es: { status: shop.es.status, home: 'Inicio', repairs: 'Reparaciones', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Recompra', phones: 'Teléfonos', accessories: 'Accesorios', about: 'Nosotros', contact: 'Contacto', book: 'Solicitar reparación', sim: 'Pedir SIM', admin: 'Admin' },
-  uk: { status: shop.uk.status, home: 'Головна', repairs: 'Ремонт', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Викуп', phones: 'Телефони', accessories: 'Аксесуари', about: 'Про нас', contact: 'Контакти', book: 'Заявка на ремонт', sim: 'Запит SIM', admin: 'Admin' }
+  en: { shop: market.en.nav, status: shop.en.status, home: 'Home', repairs: 'Repairs', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Buyback', phones: 'Phones', accessories: 'Accessories', about: 'About', contact: 'Contact', book: 'Book Repair', sim: 'SIM Request', admin: 'Admin' },
+  pl: { shop: market.pl.nav, status: shop.pl.status, home: 'Start', repairs: 'Naprawy', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Skup', phones: 'Telefony', accessories: 'Akcesoria', about: 'O nas', contact: 'Kontakt', book: 'Zgłoś naprawę', sim: 'Zamów SIM', admin: 'Admin' },
+  es: { shop: market.es.nav, status: shop.es.status, home: 'Inicio', repairs: 'Reparaciones', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Recompra', phones: 'Teléfonos', accessories: 'Accesorios', about: 'Nosotros', contact: 'Contacto', book: 'Solicitar reparación', sim: 'Pedir SIM', admin: 'Admin' },
+  uk: { shop: market.uk.nav, status: shop.uk.status, home: 'Головна', repairs: 'Ремонт', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Викуп', phones: 'Телефони', accessories: 'Аксесуари', about: 'Про нас', contact: 'Контакти', book: 'Заявка на ремонт', sim: 'Запит SIM', admin: 'Admin' }
 };
 
 const serviceCards = [
@@ -234,7 +237,8 @@ const pageData: Record<PageKey, { eyebrow: string; title: string; text: string; 
     bullets: ['Physical SIM shipping request', 'Store pickup at CellzTech', 'eSIM help for compatible phones'],
     cta: 'Start SIM request'
   },
-  status: { eyebrow: 'CellzTech', title: shop.en.status, text: shop.en.statusHelp, bullets: [] },
+  shop: { eyebrow: 'CellzTech', title: market.en.title, text: market.en.intro, bullets: [] },
+    status: { eyebrow: 'CellzTech', title: shop.en.status, text: shop.en.statusHelp, bullets: [] },
   admin: {
     eyebrow: 'Admin',
     title: 'CellzTech repair request dashboard.',
@@ -259,6 +263,7 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     contact: { eyebrow: 'Odwiedź nas lub zadzwoń', title: 'Wpadnij albo zadzwoń do CellzTech po lokalną pomoc technologiczną.', text: 'Znajdujemy się pod adresem 3412 N Harlem Ave STE A, Chicago, IL 60634. Zadzwoń w sprawie napraw, Ultra Mobile, skupu, telefonów i akcesoriów.', bullets: ['3412 N Harlem Ave STE A, Chicago, IL 60634', '773-413-7489', 'CellzTech jest prowadzone przez Cellz Repairz LLC'], cta: 'Zadzwoń do CellzTech' },
     book: { eyebrow: 'Zgłoszenie naprawy', title: 'Wyślij zgłoszenie naprawy do CellzTech.', text: 'Wybierz markę, model, usterkę oraz preferowane okno czasowe. Skontaktujemy się z Tobą, aby potwierdzić szczegóły, cenę i dostępność części.', bullets: ['Najpierw naprawy Apple', 'Samsung, Motorola i Google Pixel obsługiwane w kolejnym etapie', 'Płatność online nie jest pobierana'], cta: 'Rozpocznij zgłoszenie' },
     sim: { eyebrow: 'Prośba o kartę SIM Ultra Mobile', title: 'Zamów kartę SIM Ultra Mobile do odbioru lub wysyłki.', text: 'Rozpocznij prośbę o kartę SIM do odbioru w sklepie, wysyłki na terenie USA albo pomocy z eSIM. Potwierdzimy dostępność, aktywację, wysyłkę i płatność przed finalizacją.', bullets: ['Prośba o wysyłkę fizycznej karty SIM', 'Odbiór w CellzTech', 'Pomoc z eSIM dla zgodnych telefonów'], cta: 'Rozpocznij prośbę o SIM' },
+    shop: { eyebrow: 'CellzTech', title: market.pl.title, text: market.pl.intro, bullets: [] },
     status: { eyebrow: 'CellzTech', title: shop.pl.status, text: shop.pl.statusHelp, bullets: [] },
     admin: pageData.admin
   },
@@ -274,6 +279,7 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     contact: { eyebrow: 'Visítanos o llama', title: 'Pasa por la tienda o llama a CellzTech para ayuda local.', text: 'Estamos en 3412 N Harlem Ave STE A, Chicago, IL 60634. Llámanos para reparaciones, Ultra Mobile, recompra, teléfonos y accesorios.', bullets: ['3412 N Harlem Ave STE A, Chicago, IL 60634', '773-413-7489', 'CellzTech es operado por Cellz Repairz LLC'], cta: 'Llamar a CellzTech' },
     book: { eyebrow: 'Solicitud de reparación', title: 'Envía una solicitud de reparación a CellzTech.', text: 'Elige la marca, el modelo, el problema y una ventana preferida para dejar el equipo. Te contactaremos para confirmar detalles, precio y disponibilidad de piezas.', bullets: ['Primero reparaciones Apple', 'Samsung, Motorola y Google Pixel se pueden ampliar después', 'No se cobra ningún pago en línea'], cta: 'Iniciar solicitud' },
     sim: { eyebrow: 'Solicitud de SIM Ultra Mobile', title: 'Solicita una tarjeta SIM Ultra Mobile para recoger o enviar.', text: 'Inicia una solicitud para recoger en tienda, envío dentro de EE. UU. o ayuda con eSIM. Confirmaremos disponibilidad, activación, envío y pago antes de finalizar.', bullets: ['Solicitud de envío de SIM física', 'Recoger en CellzTech', 'Ayuda con eSIM en teléfonos compatibles'], cta: 'Iniciar solicitud de SIM' },
+    shop: { eyebrow: 'CellzTech', title: market.es.title, text: market.es.intro, bullets: [] },
     status: { eyebrow: 'CellzTech', title: shop.es.status, text: shop.es.statusHelp, bullets: [] },
     admin: pageData.admin
   },
@@ -289,6 +295,7 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     contact: { eyebrow: 'Завітайте або зателефонуйте', title: 'Завітайте до CellzTech або зателефонуйте для місцевої технічної допомоги.', text: 'Ми знаходимося за адресою 3412 N Harlem Ave STE A, Chicago, IL 60634. Телефонуйте щодо ремонту, Ultra Mobile, викупу, телефонів і аксесуарів.', bullets: ['3412 N Harlem Ave STE A, Chicago, IL 60634', '773-413-7489', 'CellzTech керується Cellz Repairz LLC'], cta: 'Зателефонувати до CellzTech' },
     book: { eyebrow: 'Заявка на ремонт', title: 'Надішліть заявку на ремонт до CellzTech.', text: 'Виберіть бренд, модель, проблему та зручне вікно для здачі пристрою. Ми зв’яжемося з вами, щоб підтвердити деталі, ціну та наявність деталей.', bullets: ['Спочатку ремонт Apple', 'Samsung, Motorola та Google Pixel можна додати далі', 'Оплата онлайн не стягується'], cta: 'Почати заявку' },
     sim: { eyebrow: 'Запит SIM Ultra Mobile', title: 'Замовте SIM-картку Ultra Mobile для самовивозу або доставки.', text: 'Надішліть запит на SIM для самовивозу, доставки по США або допомоги з eSIM. Ми підтвердимо наявність, активацію, доставку та оплату до завершення.', bullets: ['Запит на доставку фізичної SIM-картки', 'Самовивіз у CellzTech', 'Допомога з eSIM для сумісних телефонів'], cta: 'Почати запит SIM' },
+    shop: { eyebrow: 'CellzTech', title: market.uk.title, text: market.uk.intro, bullets: [] },
     status: { eyebrow: 'CellzTech', title: shop.uk.status, text: shop.uk.statusHelp, bullets: [] },
     admin: pageData.admin
   }
@@ -381,7 +388,7 @@ function Header({ page, setPage, lang, setLang }: { page: PageKey; setPage: (p: 
     es: { call: 'Llamar', language: 'Idioma', menu: 'Menú' },
     uk: { call: 'Зателефонувати', language: 'Мова', menu: 'Меню' }
   }[lang];
-  const nav: PageKey[] = ['home', 'repairs', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories', 'about', 'contact'];
+  const nav: PageKey[] = ['home', 'repairs', 'shop', 'ultra', 'xfinity', 'buyback', 'about', 'contact'];
 
   const navigate = (p: PageKey) => {
     setPage(p);
@@ -1378,6 +1385,7 @@ function AdminDashboard() {
             </section>
 
             {overdueCount > 0 && <a className="ctAlert" href="#request-list" onClick={()=>{setAdminView('repairs');setQuery('');}}>{overdueCount} {overdueCount===1?'request':'requests'} without a lead after 15 minutes · Review requests <ArrowRight size={16}/></a>}
+            <PickupInbox adminKey={adminKey} />
             <PromoAdmin adminKey={adminKey} />
 
             <section className="adminWorkPanel" id="request-list">
@@ -1458,6 +1466,7 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
     return <HomePage lang={lang} />;
   }
 
+  if (page === 'shop') return <ShopPage lang={lang} />;
   if (page === 'status') return <RepairStatus lang={lang} />;
   if (page === 'repairs') return <RepairsPage lang={lang} />;
   if (page === 'book') return <BookRepairPage lang={lang} />;
@@ -3141,7 +3150,7 @@ function Footer({ lang }: { lang: LanguageKey }) {
         <div>
           <h3>{footerText.services}</h3>
           <a href={localizedPath('/repair-status',lang)}>{shop[lang].status}</a>
-          {(['repairs', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories'] as PageKey[]).map((item) => <a key={item} className="footer-route" href={localizedPath(routes[item], lang)}>{navLabels[lang][item]}</a>)}
+          {(['repairs', 'shop', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories'] as PageKey[]).map((item) => <a key={item} className="footer-route" href={localizedPath(routes[item], lang)}>{navLabels[lang][item]}</a>)}
         </div>
         <div>
           <h3>{footerText.visit}</h3>

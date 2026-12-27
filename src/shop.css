@@ -1,0 +1,129 @@
+/* The shop is intentionally isolated from the legacy repair templates. */
+.mk,.mkDialog,.mkInbox{font:400 16px/1.5 Inter,Arial,sans-serif;color:#101f36;background:white;--accent:#036acf;--line:#dce4ee;--muted:#51627a}
+.mk button,.mkInbox button{font:inherit;color:inherit;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.mk button:disabled,.mkInbox button:disabled{opacity:.5;cursor:default}
+.mk h1,.mk h2,.mk p,.mkInbox p{margin:0}
+.mk h1,.mk h2,.mkInbox h2{color:#0c1e39;font-family:Inter,Arial,sans-serif;line-height:1.13;letter-spacing:-.042em;font-weight:750;overflow-wrap:anywhere}
+.mk button:focus-visible,.mk select:focus-visible,.mk input:focus-visible{outline:3px solid #0482e2;outline-offset:2px}
+.mkHead{padding:43px 0 40px;background:linear-gradient(115deg,#f4f8ff,#ebf5ff)}
+.mkPin{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.045em;text-transform:uppercase;color:#075db3}
+.mk h1{font-size:clamp(38px,4.35vw,66px);letter-spacing:-.055em;margin:12px 0}
+.mkHead p{max-width:715px;font-size:18px;line-height:1.5;color:#3f526c}
+.mkBody{padding:0 0 70px}
+.mk .mkDemo{color:#664208;background:#fff7df;padding:9px 15px;border-radius:9px;font-size:13px;line-height:1.45;font-weight:550;margin:20px 0 0}
+.mkTools,.mkFilters,.mkSearch,.mkPrice,.mkTitle,.mkLine,.mkSum,.mkQty,.mkPlace{display:flex;align-items:center;gap:12px}
+.mkTools{margin:25px 0 26px;flex-wrap:wrap}
+.mkFilters{gap:6px;flex-wrap:wrap}
+.mkFilters button,.mk .mkBtn,.mkInbox button{border-radius:50px;padding:11px 21px;line-height:1.3;min-height:44px;font-weight:650;font-size:14px;transition:background .15s}
+.mkFilters button{background:#f0f4f9;color:#35485e}
+.mkFilters button:hover{background:#e0ebf6}
+.mkFilters button[aria-pressed=true]{color:white;background:#0a1b33}
+.mkSearch{border:1px solid #ccd8e6;border-radius:50px;margin-left:auto;padding:0 16px;color:var(--muted);height:45px;width:min(277px,100%);gap:8px}
+.mkSearch input,.mkOpt select,.mkDialog input{font:inherit;letter-spacing:normal;margin:0;color:#0c1d36;outline:none;border:0;background:none;min-width:0;padding:0;max-width:100%;width:100%;font-size:14px;box-shadow:none}
+.mkSearch:focus-within{border-color:#0982d9;box-shadow:0 0 0 2px #1673eb28}
+.mk .mkSearch input{outline:none}
+.mk .mkBtn,.mkInbox button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:white;text-decoration:none}
+.mk .mkBtn:hover:not(:disabled),.mkInbox button:hover:not(:disabled){background:#004f9f}
+.mk .mkBag{padding:10px 16px}
+.mkBag span{border-radius:100%;background:white;color:#0759ab;display:grid;place-items:center;min-width:22px;height:22px;font-weight:750;font-size:13px}
+.mkGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.mkCard{overflow:hidden;border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;box-shadow:0 4px 14px #0a315308}
+.mk .mkImage{width:100%;background:#eef1f6;display:block;position:relative;aspect-ratio:1.65;overflow:hidden}
+.mkImage img,.mkLarge{display:block;object-fit:cover;width:100%;height:100%}
+.mkImage img{transition:transform .3s}
+.mkImage span{display:grid;place-items:center;position:absolute;right:14px;top:14px;border-radius:50%;width:36px;height:36px;background:#fffffff0;color:#112139}
+.mk .mkImage:focus-visible{outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){.mkImage:hover img{transform:scale(1.035)}}
+.mkInfo{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:22px}
+.mkCard h2{font-size:clamp(21px,1.8vw,26px);margin-bottom:7px}
+.mkCard h2 button{letter-spacing:inherit;text-align:left}
+.mkCard h2 button:hover{color:var(--accent)}
+.mkOpt,.mkBrand{min-height:35px;display:inline-flex;align-items:center;position:relative;font-size:14px;color:var(--muted);gap:8px;max-width:100%}
+.mkOpt select{appearance:none;cursor:pointer;width:auto;border:1px solid var(--line);padding:6px 30px 6px 10px;border-radius:9px;line-height:1.4}
+.mkOpt svg{position:absolute;right:8px;pointer-events:none}
+.mkPrice{width:100%;justify-content:space-between;margin-top:auto;padding-top:18px;flex-wrap:wrap}
+.mkPrice b{font-size:21px;letter-spacing:-.032em}
+.mkPrice .mkBtn{padding:11px 16px;gap:5px}
+.mk .mkFine,.mkDialog small{font-size:14px;color:var(--muted);line-height:1.5}
+.mkHead .mkFine{margin-top:10px;font-size:13px}
+.mkLine strong,.mkRow b:last-of-type,.mkSum b:last-child{font-variant-numeric:tabular-nums}
+.mkLine strong,.mkRow>div:last-child b,.mkSum b:last-child{white-space:nowrap}
+.mkImage[data-group=max] img,.mkLarge[data-group=max]{object-position:50% 12%}
+.mkImage[data-group=plus] img{object-position:50% 35%}
+.mkEmpty{padding:40px 15px;background:#f5f8fc;border-radius:18px;text-align:center}
+.mkEmpty p{margin:0 0 15px}
+.mk .mkLink{display:flex;min-height:42px;margin:12px auto 0;color:#0765bb;font-size:15px;font-weight:600}
+.mk .mkLink:hover,.mk .mkRemove:hover{text-decoration:underline}
+.mkDialog{border:none;border-radius:23px;position:fixed;inset:0;padding:0;margin:auto;max-height:92dvh;width:min(505px,calc(100% - 26px));max-width:100%;overscroll-behavior:contain;box-shadow:0 20px 90px #00153440}
+.mkDialog::backdrop{background:#071b35a8;backdrop-filter:blur(4px)}
+body:has(.mkDialog[open]){overflow:hidden}
+.mkContent{padding:28px}
+.mkTitle,.mkLine,.mkSum{justify-content:space-between}
+.mkTitle{margin:0 0 20px}
+.mkTitle h2{font-size:29px;outline:none}
+.mkTitle button{height:38px;width:38px;flex:none;border-radius:50%;background:#eff3f8}
+.mkLarge{border-radius:14px;height:clamp(160px,27vh,275px);margin-bottom:8px}
+.mkDialog p,.mkInbox p{font-size:15px;color:#384d67;line-height:1.55;margin:12px 0}
+.mkDialog .mkPair,.mkPlace,.mkReceipt{display:flex;width:100%;gap:14px;background:#f0f6fd;border-radius:13px;padding:16px;font-size:15px;text-align:left;margin:16px 0;line-height:1.5}
+.mkDialog .mkPair{margin:22px 0 0;font-weight:650;padding:12px}
+.mkPair img,.mkRow img{width:64px;height:64px;object-fit:cover;border-radius:11px}
+.mkPair svg{margin-left:auto}
+.mkReceipt{display:block;overflow-wrap:anywhere}
+.mkPlace{align-items:flex-start;line-height:1.55}
+.mkPlace svg{color:var(--accent);margin-top:2px}
+.mkRow{display:grid;grid-template-columns:auto 1fr auto;gap:13px;padding:17px 0;border-top:1px solid var(--line);font-size:15px}
+.mkRow>div:last-child{text-align:right}
+.mkQty{margin-top:9px;width:fit-content;gap:7px;font-variant-numeric:tabular-nums}
+.mkQty button{min-height:35px;min-width:35px;border:1px solid var(--line);border-radius:12px}
+.mk .mkRemove{display:block;margin:9px 0 0 auto;min-height:35px;color:#835043;font-size:13px}
+.mkSum{border-top:1px solid var(--line);padding-top:14px;margin:12px 0 4px;font-size:20px;letter-spacing:-.03em}
+.mkLine{font-size:14px;margin:10px 0}
+.mkDialog .mkFull{margin-top:20px;min-height:49px;width:100%;font-size:16px}
+.mkDialog form label{display:block;font-size:14px;font-weight:650;margin-top:15px}
+.mkDialog form input{display:block;padding:11px 12px;border:1px solid #c4d1e2;border-radius:11px;background:white;margin-top:5px;font-size:16px;font-weight:400}
+.mkDialog form input[hidden]{display:none}
+.mk .mkAlert{padding:13px;border-radius:9px;color:#9c2808;background:#fff3ec;margin-bottom:16px}
+.mkInbox{padding:22px;border-radius:16px;margin:22px 0;border:1px solid var(--line)}
+.mkInbox h2{font-size:24px;display:inline-block;margin-right:16px}
+.mkInbox article{padding:16px 0;border-top:1px solid var(--line);max-width:600px}
+.mkInbox button{margin:5px 6px 0 0}
+.mkInbox article button:last-child{background:#354960}
+@media(max-width:1080px){
+  .mkGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mkSearch{width:208px}
+  .mkTools{gap:14px 8px}
+  .mk .mkFilters button{padding:10px 15px}
+}
+@media(max-width:860px){
+  .mkFilters{order:2;width:100%}
+  .mkSearch{margin:0;flex:1;min-width:0}
+  .mkSearch input{font-size:16px}
+  .mkInfo{padding:17px}
+  .mkGrid{gap:16px}
+}
+@media(max-width:660px){
+  .mkHead{padding:27px 0}
+  .mkHead p{font-size:15px}
+  .mk h1{font-size:clamp(31px,8vw,41px)}
+  .mkPin{font-size:11px}
+  .mkGrid{grid-template-columns:minmax(0,1fr);gap:21px}
+  .mkPrice{padding-top:11px}
+  .mk .mkDemo{font-size:12.5px;padding:9px 11px;margin-top:14px}
+  .mkTools{margin:17px 0 20px}
+  .mk .mkFilters button{font-size:13px;padding:9px 12px;min-height:39px}
+  .mk .mkBag{font-size:14px;gap:6px;padding:10px 14px}
+  .mkSearch{padding:0 11px}
+  .mkCard h2{font-size:23px}
+  .mkContent{padding:20px}
+  .mkDialog{margin:auto auto 0;border-radius:22px 22px 0 0;width:100%}
+  .mkTitle h2{font-size:25px}
+  .mkRow{font-size:14px;gap:9px}
+  .mkRow img{width:48px;height:48px}
+  .mk .mkImage{aspect-ratio:1.66}
+  .mkOpt select{font-size:16px}
+}
+@media(max-width:368px){
+  .mkRow img{display:none}.mkRow{grid-template-columns:1fr auto}
+  .mkPrice .mkBtn{padding-inline:10px}
+  .mk .mkFilters button{font-size:12px;padding-inline:8px}
+}

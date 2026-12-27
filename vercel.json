@@ -2,12 +2,14 @@
   "installCommand": "npm ci --registry=https://registry.npmjs.org/ --no-audit --no-fund --prefer-online",
   "buildCommand": "npm test && npm run build",
   "functions": {
+    "api/shop.js": { "includeFiles": "shared/store.json" },
     "api/sim-request.js": { "includeFiles": "shared/campaign.json" },
     "api/promo.js": {
       "includeFiles": "shared/*.json"
     }
   },
   "rewrites": [
+    { "source": "/shop", "destination": "/shop/index.html" },
     { "source": "/repair-status", "destination": "/repair-status/index.html" },
     {
       "source": "/repairs",
