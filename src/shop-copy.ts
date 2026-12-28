@@ -1,0 +1,128 @@
+import type { SiteLanguage } from './site-copy';
+
+const en = {
+  eyebrow: 'Cellz Repairz · Chicago, IL', first: 'Phone repair', second: 'in Chicago.',
+  intro: 'A cracked screen, a battery that won’t last, or a phone that won’t turn on? Tell us what happened. We’ll confirm the price and timing before we start.',
+  start: 'Start a repair', status: 'Repair status', services: 'What can we help you with?',
+  links: [
+    ['Device repairs', 'Phones, tablets, computers and consoles'],
+    ['Shop phones', 'Unlocked phones and setup help'],
+    ['Ultra Mobile', 'Prepaid plans and number transfers'],
+    ['Xfinity Prepaid', 'Home internet, XB6-A and refills'],
+    ['Sell a phone', 'Get a buyback estimate'],
+    ['Accessories', 'Cases, chargers and screen protection']
+  ],
+  finder: 'What needs fixing?', guide: 'Choose a device and a problem. You can request a call or an email on the next screen.',
+  device: 'Device', issue: 'What’s wrong?', next: 'Continue', all: 'Explore all repairs',
+  unsure: 'Not sure? Choose diagnostics and describe what you’ve noticed.',
+  why: 'How it works', steps: [
+    ['Tell us what happened', 'Select a model and a preferred drop-off window. Include any symptoms you’ve noticed.'],
+    ['Get a quote', 'We check parts, timing and price with you. Some devices need an in-store inspection first.'],
+    ['Bring it in', 'After we confirm your visit, bring your device to 3412 N Harlem Ave, Suite A.']
+  ],
+  visit: 'Visit CellzTech', talk: 'Speak with the shop', text: 'Text the shop', directions: 'Get directions',
+  statusHelp: 'Already dropped off a device? Have your repair ticket number ready when you call or text. For an online request, use the CT reference from your confirmation.',
+  statusText: 'Hi CellzTech, could I get an update on my repair? My reference is ',
+  tracker: 'Open RepairDesk tracker', trackHelp: 'Use the ticket ID and last name on your repair receipt.',
+  safety: 'Please keep passwords and device passcodes out of messages.',
+  ultra: 'Keep your number. Switch to Ultra Mobile.', ultraBody: 'Bring your unlocked phone to our Chicago shop. We’ll check compatibility, compare prepaid plans and help you transfer your number.',
+  ultraHelp: 'Ask about plans', sim: 'SIM or eSIM', simBody: 'Ask about in-store pickup, shipping or eSIM setup for a compatible phone.',
+  stock: 'Ask about availability', stockBody: 'Tell us the model and what you’re looking for. We’ll check current options and pricing before you visit.',
+  buybackHelp: 'Text us your iPhone model, storage capacity and condition. We’ll confirm the final offer after inspecting it in the shop.',
+  sms: ['I’m looking for an unlocked phone. Could you check availability and price for ', 'Could you check accessories and prices for ', 'I’d like a buyback estimate for '],
+  reference: 'Request reference', reply: 'How should we follow up?', call: 'Call me', email: 'Email me',
+  protector: 'Could it be the screen protector?', check: 'Check the protector first', glass: 'Ask about a new screen protector', skip: 'No preference', clear: 'Clear glass', privacy: 'Privacy glass',
+  closedOffer: 'That promotion has ended. Ask us about current plans and pricing below.',
+  lead: 'Chicago repair shop', placement: 'Drop-off times are confirmed by the shop.',
+  hours: 'Mon–Fri 11–7 · Sat 11–3', compare: 'Compare plans', price: 'We confirm today’s price, fees and renewal terms before activation.'
+};
+export const shop: Record<SiteLanguage, typeof en> = {
+  en,
+  pl: {
+    eyebrow: 'Cellz Repairz · Chicago, IL', first: 'Naprawa telefonów', second: 'w Chicago.',
+    intro: 'Pęknięty ekran, słaba bateria, a może telefon się nie włącza? Opisz problem. Przed naprawą potwierdzimy cenę i termin.',
+    start: 'Zgłoś naprawę', status: 'Status naprawy', services: 'W czym możemy pomóc?',
+    links: [['Naprawy', 'Telefony, tablety, komputery i konsole'], ['Kup telefon', 'Odblokowane telefony i konfiguracja'], ['Ultra Mobile', 'Plany prepaid i przenoszenie numeru'], ['Xfinity Prepaid', 'Internet domowy, XB6-A i doładowania'], ['Sprzedaj telefon', 'Zapytaj o wycenę'], ['Akcesoria', 'Etui, ładowarki i szkła ochronne']],
+    finder: 'Co wymaga naprawy?', guide: 'Wybierz urządzenie i problem. W kolejnym kroku możesz poprosić o telefon lub e-mail.',
+    device: 'Urządzenie', issue: 'Co się dzieje?', next: 'Dalej', all: 'Zobacz wszystkie naprawy',
+    unsure: 'Nie wiesz, co się stało? Wybierz diagnostykę i opisz objawy.',
+    why: 'Jak to działa', steps: [
+      ['Opisz problem', 'Wybierz model i dogodny termin dostarczenia sprzętu. Opisz objawy.'],
+      ['Poznaj wycenę', 'Potwierdzimy dostępność części, termin i cenę. Czasami potrzebne są oględziny w serwisie.'],
+      ['Przynieś urządzenie', 'Po potwierdzeniu wizyty przyjdź do nas na 3412 N Harlem Ave, lokal A.']
+    ],
+    visit: 'Odwiedź CellzTech', talk: 'Zadzwoń do nas', text: 'Wyślij SMS', directions: 'Wyznacz trasę',
+    statusHelp: 'Urządzenie jest już u nas? Przygotuj numer zlecenia i zadzwoń lub napisz SMS. W przypadku zgłoszenia online podaj numer CT z potwierdzenia.',
+    statusText: 'Dzień dobry, proszę o informację o statusie naprawy. Numer zgłoszenia to ',
+    tracker: 'Sprawdź w RepairDesk', trackHelp: 'Wpisz numer zlecenia i nazwisko z potwierdzenia naprawy.',
+    safety: 'Nie podawaj haseł ani kodu blokady w wiadomościach.',
+    ultra: 'Zachowaj numer. Przejdź do Ultra Mobile.', ultraBody: 'Przynieś odblokowany telefon do naszego sklepu w Chicago. Sprawdzimy zgodność, porównamy plany prepaid i pomożemy przenieść numer.',
+    ultraHelp: 'Zapytaj o plany', sim: 'SIM lub eSIM', simBody: 'Zapytaj o odbiór karty w sklepie, wysyłkę lub konfigurację eSIM w zgodnym telefonie.',
+    stock: 'Zapytaj o dostępność', stockBody: 'Podaj model i napisz, czego szukasz. Przed wizytą sprawdzimy dostępne opcje i ceny.',
+    buybackHelp: 'Wyślij nam SMS-em model iPhone’a, pojemność pamięci i opis stanu telefonu. Ostateczną wycenę potwierdzimy po oględzinach w sklepie.',
+    sms: ['Szukam odblokowanego telefonu. Proszę o cenę i dostępność modelu ', 'Proszę o dostępne akcesoria i ceny do modelu ', 'Chcę sprzedać telefon. Proszę o wycenę modelu '],
+    reference: 'Numer zgłoszenia', reply: 'Jak mamy się skontaktować?', call: 'Telefonicznie', email: 'E-mailem',
+    protector: 'Może pękło tylko szkło ochronne?', check: 'Najpierw sprawdźcie szkło ochronne', glass: 'Zapytaj o nowe szkło ochronne', skip: 'Bez preferencji', clear: 'Przezroczyste', privacy: 'Prywatyzujące',
+    closedOffer: 'Ta promocja się zakończyła. Poniżej możesz zapytać o aktualne plany i ceny.',
+    lead: 'Serwis w Chicago', placement: 'Potwierdzimy termin przyjęcia urządzenia.',
+    hours: 'Pon.–pt. 11–19 · Sob. 11–15', compare: 'Porównaj plany', price: 'Przed aktywacją potwierdzimy aktualną cenę, opłaty i warunki odnowienia.'
+  },
+  es: {
+    eyebrow: 'Cellz Repairz · Chicago, IL', first: 'Reparación de celulares', second: 'en Chicago.',
+    intro: '¿Se rompió la pantalla, dura poco la batería o no enciende el teléfono? Cuéntanos qué pasó. Confirmaremos el precio y el plazo antes de empezar.',
+    start: 'Solicitar reparación', status: 'Estado de reparación', services: '¿Cómo podemos ayudarte?',
+    links: [['Reparaciones', 'Celulares, tabletas, computadoras y consolas'], ['Comprar un celular', 'Teléfonos desbloqueados y configuración'], ['Ultra Mobile', 'Planes prepagados y portabilidad'], ['Xfinity Prepaid', 'Internet en casa, XB6-A y recargas'], ['Vender un celular', 'Solicita una tasación'], ['Accesorios', 'Fundas, cargadores y protectores']],
+    finder: '¿Qué necesitas reparar?', guide: 'Elige el dispositivo y el problema. Después podrás pedir que te llamemos o te escribamos por correo.',
+    device: 'Dispositivo', issue: '¿Qué problema tiene?', next: 'Continuar', all: 'Ver todas las reparaciones',
+    unsure: 'Si tienes dudas, elige diagnóstico y describe lo que ocurre.',
+    why: 'Cómo funciona', steps: [
+      ['Cuéntanos qué pasó', 'Elige el modelo y cuándo prefieres traerlo. Describe los síntomas.'],
+      ['Recibe un presupuesto', 'Confirmaremos las piezas, el plazo y el precio. Algunos equipos requieren una revisión en la tienda.'],
+      ['Trae tu dispositivo', 'Una vez confirmada la visita, tráelo a 3412 N Harlem Ave, local A.']
+    ],
+    visit: 'Visita CellzTech', talk: 'Llamar a la tienda', text: 'Enviar un mensaje', directions: 'Cómo llegar',
+    statusHelp: '¿Ya dejaste tu dispositivo? Ten a mano el número de reparación al llamar o escribirnos. Para una solicitud en línea, usa la referencia CT de la confirmación.',
+    statusText: 'Hola, quisiera saber el estado de mi reparación. Mi referencia es ',
+    tracker: 'Consultar en RepairDesk', trackHelp: 'Usa el número de reparación y el apellido que aparecen en el recibo.',
+    safety: 'No envíes contraseñas ni códigos de desbloqueo por mensaje.',
+    ultra: 'Cambia a Ultra Mobile y conserva tu número.', ultraBody: 'Trae tu celular desbloqueado a nuestra tienda en Chicago. Revisaremos la compatibilidad, compararemos planes prepagados y te ayudaremos a transferir tu número.',
+    ultraHelp: 'Consultar planes', sim: 'SIM o eSIM', simBody: 'Pregunta por la recogida en tienda, el envío o la configuración de una eSIM en un teléfono compatible.',
+    stock: 'Consultar disponibilidad', stockBody: 'Dinos el modelo y qué buscas. Revisaremos opciones y precios antes de tu visita.',
+    buybackHelp: 'Envíanos el modelo de tu iPhone, su capacidad y su estado. Confirmaremos la oferta final al revisarlo en la tienda.',
+    sms: ['Busco un celular desbloqueado. ¿Me pueden confirmar el precio y la disponibilidad del modelo ', 'Quisiera consultar precios de accesorios para ', 'Me gustaría vender mi celular. Quisiera una tasación para '],
+    reference: 'Referencia de solicitud', reply: '¿Cómo prefieres que te contactemos?', call: 'Por teléfono', email: 'Por correo',
+    protector: '¿Podría ser el protector de pantalla?', check: 'Revisar primero el protector', glass: 'Consultar por un protector nuevo', skip: 'Sin preferencia', clear: 'Transparente', privacy: 'De privacidad',
+    closedOffer: 'Esa promoción terminó. Consulta los planes y precios actuales a continuación.',
+    lead: 'Taller en Chicago', placement: 'La tienda confirmará el horario de entrega.',
+    hours: 'Lun–vie 11–19 · Sáb 11–15', compare: 'Comparar planes', price: 'Antes de activar, confirmamos el precio actual, los cargos y las condiciones de renovación.'
+  },
+  uk: {
+    eyebrow: 'Cellz Repairz · Чикаго, Іллінойс', first: 'Ремонт телефонів', second: 'у Чикаго.',
+    intro: 'Тріснув екран, швидко розряджається акумулятор чи телефон не вмикається? Розкажіть, що сталося. Ми узгодимо ціну й терміни до початку ремонту.',
+    start: 'Замовити ремонт', status: 'Стан ремонту', services: 'Чим можемо допомогти?',
+    links: [['Ремонт', 'Телефони, планшети, комп’ютери й консолі'], ['Купити телефон', 'Розблоковані телефони й налаштування'], ['Ultra Mobile', 'Передплачені тарифи й перенесення номера'], ['Xfinity Prepaid', 'Домашній інтернет, XB6-A і поповнення'], ['Продати телефон', 'Дізнайтеся вартість'], ['Аксесуари', 'Чохли, зарядні пристрої та захисне скло']],
+    finder: 'Що потрібно відремонтувати?', guide: 'Виберіть пристрій і проблему. Далі можна попросити зателефонувати або написати на електронну пошту.',
+    device: 'Пристрій', issue: 'Що сталося?', next: 'Далі', all: 'Усі види ремонту',
+    unsure: 'Не знаєте, що сталося? Виберіть діагностику й опишіть ознаки проблеми.',
+    why: 'Як це працює', steps: [
+      ['Опишіть проблему', 'Виберіть модель і зручний час, щоб принести пристрій. Опишіть несправність.'],
+      ['Отримайте оцінку', 'Узгодимо наявність деталей, терміни й ціну. Іноді потрібен огляд у майстерні.'],
+      ['Принесіть пристрій', 'Після підтвердження візиту чекаємо на вас за адресою 3412 N Harlem Ave, офіс A.']
+    ],
+    visit: 'Завітайте до CellzTech', talk: 'Зателефонувати', text: 'Написати SMS', directions: 'Як дістатися',
+    statusHelp: 'Вже залишили пристрій у нас? Підготуйте номер замовлення та зателефонуйте або напишіть. Для онлайн-заявки вкажіть номер CT із підтвердження.',
+    statusText: 'Вітаю! Підкажіть, будь ласка, стан ремонту. Мій номер заявки ',
+    tracker: 'Перевірити в RepairDesk', trackHelp: 'Введіть номер замовлення та прізвище з квитанції.',
+    safety: 'Не надсилайте паролі та коди розблокування в повідомленнях.',
+    ultra: 'Переходьте до Ultra Mobile зі своїм номером.', ultraBody: 'Принесіть розблокований телефон до нашого магазину в Чикаго. Ми перевіримо сумісність, порівняємо передплачені тарифи й допоможемо перенести номер.',
+    ultraHelp: 'Запитати про тарифи', sim: 'SIM або eSIM', simBody: 'Запитайте про самовивіз, доставку чи налаштування eSIM для сумісного телефона.',
+    stock: 'Уточнити наявність', stockBody: 'Вкажіть модель і що ви шукаєте. Ми перевіримо варіанти й ціни до вашого візиту.',
+    buybackHelp: 'Напишіть нам модель iPhone, обсяг пам’яті та стан телефона. Остаточну ціну підтвердимо після огляду в магазині.',
+    sms: ['Шукаю розблокований телефон. Підкажіть ціну й наявність моделі ', 'Підкажіть ціни й наявність аксесуарів для ', 'Хочу продати телефон. Прошу оцінити модель '],
+    reference: 'Номер заявки', reply: 'Як із вами зв’язатися?', call: 'Зателефонувати', email: 'Електронною поштою',
+    protector: 'Можливо, тріснуло лише захисне скло?', check: 'Спочатку перевірити захисне скло', glass: 'Запитати про нове захисне скло', skip: 'Без уподобань', clear: 'Прозоре', privacy: 'Для конфіденційності',
+    closedOffer: 'Цю акцію завершено. Нижче можна запитати про чинні тарифи й ціни.',
+    lead: 'Майстерня в Чикаго', placement: 'Майстерня підтвердить час прийому пристрою.',
+    hours: 'Пн–пт 11–19 · Сб 11–15', compare: 'Порівняти тарифи', price: 'Перед активацією підтвердимо актуальну ціну, збори й умови продовження.'
+  }
+};

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cellztech.com/</loc></url>
+  <url><loc>https://cellztech.com/shop</loc></url>
   <url><loc>https://cellztech.com/repairs</loc></url>
   <url><loc>https://cellztech.com/ultra-mobile</loc></url>
   <url><loc>https://cellztech.com/xfinity-prepaid</loc></url>
@@ -11,4 +12,5 @@
   <url><loc>https://cellztech.com/contact</loc></url>
   <url><loc>https://cellztech.com/book-repair</loc></url>
   <url><loc>https://cellztech.com/ultra-sim</loc></url>
+  <url><loc>https://cellztech.com/repair-status</loc></url>
 </urlset>

@@ -10,7 +10,7 @@ const body=()=>({device:'Apple',series:'iPhone',model:'iPhone 16',issue:'Battery
 let calls=[];
 function response(data={},status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});}
 async function invoke(data=body(),method='POST'){const res={statusCode:200,headers:{},body:null,setHeader(k,v){this.headers[k]=v;},status(n){this.statusCode=n;return this;},json(x){this.body=x;return this;}};await handler({method,body:data,headers:{}},res);return res;}
-beforeEach(()=>{calls=[];console.error=()=>{};for(const k of Object.keys(process.env))if(/^(SUPABASE|RESEND|REPAIRDESK|CELLZTECH|REPAIR_|GOOGLE_APPS)/.test(k))delete process.env[k];globalThis.fetch=async(url,init={})=>{calls.push({url,init});throw Error('Network forbidden in unit test');};});
+beforeEach(()=>{delete process.env.VERCEL_ENV;calls=[];console.error=()=>{};for(const k of Object.keys(process.env))if(/^(SUPABASE|RESEND|REPAIRDESK|CELLZTECH|REPAIR_|GOOGLE_APPS)/.test(k))delete process.env[k];globalThis.fetch=async(url,init={})=>{calls.push({url,init});throw Error('Network forbidden in unit test');};});
 after(()=>{globalThis.Date=RealDate;globalThis.fetch=originalFetch;console.error=originalError;for(const k of Object.keys(process.env))if(!(k in oldEnv))delete process.env[k];Object.assign(process.env,oldEnv);});
 test('calendar uses Chicago rather than UTC or visitor timezone',()=>assert.deepEqual(chicagoNow(RealDate.parse('2026-11-03T02:00Z')),{date:'2026-11-02',minutes:1200}));
 test('Chicago clock accounts for daylight saving transition',()=>{assert.equal(chicagoNow(RealDate.parse('2026-10-31T16:00Z')).minutes,660);assert.equal(chicagoNow(RealDate.parse('2026-11-02T16:00Z')).minutes,600);});

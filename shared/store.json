@@ -1,0 +1,11 @@
+{
+  "phone-plus": { "group": "plus", "variant": "iPhone 15 Plus" },
+  "phone-max": { "group": "max", "variant": "iPhone 15 Pro Max" },
+  "case-plus": { "group": "case", "variant": "iPhone 15 Plus" },
+  "case-max": { "group": "case", "variant": "iPhone 15 Pro Max" },
+  "usb-3": { "group": "cable", "variant": "3 ft · 0.9 m" },
+  "usb-6": { "group": "cable", "variant": "6 ft · 1.8 m" },
+  "clear-plus": { "group": "clear", "variant": "iPhone 15 Plus" },
+  "privacy-plus": { "group": "privacy", "variant": "iPhone 15 Plus" },
+  "privacy-max": { "group": "privacy", "variant": "iPhone 15 Pro Max" }
+}

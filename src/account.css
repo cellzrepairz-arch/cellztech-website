@@ -1,0 +1,61 @@
+.mk .acNav{display:flex;gap:clamp(16px,3.5vw,46px);align-items:stretch}
+.mk .acNav button{min-width:0;padding:16px 0 13px;border-bottom:3px solid transparent;font-size:15px;font-weight:650;color:#445979}
+.mk .acNav button[aria-pressed=true],.mk .acNav button:hover{color:#005fba;border-bottom-color:var(--accent)}
+.acDelivery{margin:20px 0;font-size:15px}
+.acDelivery>div{display:flex;gap:8px;margin:10px 0}
+.mk .acDelivery button{flex:1;padding:12px 6px;border:1px solid #bbcce0;border-radius:11px;font-size:14px;font-weight:650}
+.mk .acDelivery button[aria-pressed=true]{background:#edf6ff;border-color:var(--accent);color:#0158af;box-shadow:inset 0 0 0 1px var(--accent)}
+.mk .acDelivery svg,.mk .acChoice svg{flex-shrink:0}
+.mk .acFields{display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:0 10px;margin:14px 0 0;min-width:0;border:0;padding:0}
+.acFields legend{font-size:16px;font-weight:700;padding:0}
+.acFields label{min-width:0}
+.acFields label:nth-of-type(-n+2){grid-column:1/-1}
+.mkDialog form .acFields label{margin-top:8px}
+.mk .acBody{padding-bottom:70px}
+.acBody>.mkLink{margin:22px 0 0}
+.acSplit,.acGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);margin:26px 0}
+.acGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.acSplit .mkSearch{width:100%;margin:0 0 16px}
+.mk .acChoice{width:100%;padding:18px 14px;border:1px solid transparent;text-align:left;gap:12px;border-bottom-color:var(--line)}
+.mk .acChoice:hover,.mk .acChoice[aria-pressed=true]{border-radius:14px;background:#eff7ff;border-color:#b9dbff}
+.mk .acChoice span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.acChoice span:nth-child(2){text-align:right}
+.acChoice b,.acChoice small{display:block;line-height:1.4}
+.acChoice small{font-size:13px;color:var(--muted);margin-top:5px}
+.acChoice svg,.acMerchant b span{color:#006bcc}
+.acDetail{scroll-margin-top:120px}
+.acPaper{background:#fff;padding:clamp(18px,2.3vw,35px);border-radius:18px;border:1px solid var(--line);box-shadow:0 12px 36px #1439670c;overflow-wrap:anywhere}
+.acMerchant{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.acMerchant b{font-size:24px;letter-spacing:-1.15px;font-weight:850}
+.mk .acNote{font-size:14px;line-height:1.6;color:var(--muted)}
+.acNote a{color:#035ea9}
+.mk .acPaper h2,#ct-print h2{font-size:23px;margin:24px 0 5px}
+.mk .acMerchant h2{margin:0}
+.acSample{font-size:12px;letter-spacing:.04em;color:#815504}
+.acState{display:inline-flex;padding:5px 11px;background:#fff4d6;color:#78500d;border-radius:30px;font-weight:650;font-size:13px}
+.acState.paid,.acState.shipped{color:#00604d;background:#e0f8ef}
+.acItems{border-block:1px dashed #c5d3e2;padding:10px 0;margin:16px 0}
+.acPaper .mkBtn{margin-top:18px}
+.mk .acOrder p{font-size:15px;color:#394d65;margin:12px 0}
+.acOrder svg{vertical-align:middle}
+.mkInbox.acStaff label{display:block;margin:12px 0;font-size:15px;line-height:1.5}
+.mkInbox.acStaff input:not([type=checkbox]),.mkInbox.acStaff select{display:block;width:min(100%,360px);background:white;color:#112640;border-radius:8px;padding:9px;border:1px solid #adbfd4;font:inherit}
+.mkInbox.acStaff input[type=checkbox]{display:inline-block;width:18px;height:18px;vertical-align:middle}
+.mkInbox.acStaff [role=alert]{color:#9f2727}
+@media(max-width:760px){
+  .acSplit,.acGrid{grid-template-columns:minmax(0,1fr)}
+  .acSplit>div:first-child{max-height:46vh;overflow:auto}
+  .mk .acNav{justify-content:space-between;gap:4px}
+  .mk .acNav button{flex:1;flex-direction:column;font-size:13px;line-height:1.25;padding:12px 0 10px;overflow-wrap:anywhere}
+  .mk .acChoice{padding:15px 8px;font-size:15px;gap:6px}
+  .mk .acChoice small{font-size:12px}
+  .mk .acDelivery button{flex-direction:column}
+  .mk .acFields{grid-template-columns:1fr 1fr}
+  .acFields label:nth-of-type(3){grid-column:1/-1}
+}
+#ct-print{display:none}
+@media print{
+  body:has(#ct-print)>*:not(#ct-print){display:none!important}
+  #ct-print{display:block!important;width:100%;max-width:620px;margin:20pt auto;color:#111;background:white}
+  #ct-print .mkLine,#ct-print .mkSum{break-inside:avoid}
+}

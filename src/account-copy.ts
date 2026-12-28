@@ -1,0 +1,50 @@
+import type {SiteLanguage} from './site-copy';
+
+export function accountText(lang:SiteLanguage) {
+  const i={en:0,pl:1,es:2,uk:3}[lang];
+  const t=(...a:[string,string,string,string])=>a[i];
+  return {
+    shop:t('Shop','Sklep','Tienda','Магазин'), receipts:t('My receipts','Moje paragony','Mis recibos','Мої чеки'), orders:t('My orders','Moje zamówienia','Mis pedidos','Мої замовлення'),
+    history:t('View your purchases and invoices. Open a receipt to print it or save a PDF.','Zobacz zakupy i faktury. Otwórz paragon, aby go wydrukować lub zapisać jako PDF.','Consulta tus compras y facturas. Abre un recibo para imprimirlo o guardarlo en PDF.','Перегляньте покупки та рахунки. Відкрийте чек, щоб надрукувати або зберегти його у PDF.'),
+    delivery:t('Pick up in Chicago or have your order shipped to a US address.','Odbierz w Chicago lub zamów wysyłkę na adres w USA.','Recoge en Chicago o recibe tu pedido en una dirección de EE. UU.','Заберіть у Чикаго або замовте доставку на адресу в США.'),
+    orderHelp:t('Check the status of your shipping requests and find tracking numbers.','Sprawdź status zamówień z wysyłką.','Consulta el estado de tus pedidos y los números de seguimiento.','Стежте за станом замовлень із доставкою.'),
+    action:t('Continue','Dalej','Continuar','Далі'), step:t('How would you like your order?','Jak chcesz odebrać zamówienie?','¿Cómo quieres recibir tu pedido?','Як ви хочете отримати замовлення?'),
+    pickup:t('Store pickup','Odbiór w sklepie','Recogida en tienda','Самовивіз'),ship:t('Ship to me','Wysyłka','Enviar a domicilio','Доставка'),
+    sent:t('Order sent for review','Zamówienie w trakcie weryfikacji','Pedido enviado para revisión','Заявку надіслано на розгляд'),
+    quote:t('We’ll confirm stock, shipping and tax before sending a RepairDesk payment link. You pay only when you open the link and approve the total.','Potwierdzimy dostępność, koszt wysyłki i podatek, a następnie wyślemy link do płatności RepairDesk. Teraz nic nie płacisz.','Confirmaremos disponibilidad, envío e impuestos antes de enviarte un enlace de pago de RepairDesk. No se cobra ahora.','Підтвердимо наявність, доставку й податок і надішлемо посилання для оплати через RepairDesk. Зараз оплати немає.'),
+    send:t('Request shipping','Zamów wysyłkę','Solicitar envío','Замовити доставку'),testSend:t('Test shipping request','Przetestuj wysyłkę','Probar envío','Тестова заявка'),
+    name:t('Full name','Imię i nazwisko','Nombre completo','Ім’я та прізвище'),
+    address:t('Shipping address','Adres wysyłki','Dirección de envío','Адреса доставки'),
+    street:t('Street address','Numer domu i ulica','Número y calle','Номер будинку та вулиця'),
+    unit:t('Apt or unit (optional)','Nr lokalu (opcjonalnie)','Apto. (opcional)','Квартира (необов’язково)'),
+    city:t('City','Miasto','Ciudad','Місто'),state:t('State','Stan','Estado','Штат'),zip:t('ZIP code','Kod pocztowy','Código postal','Індекс'),
+    checkAddress:t('Check the delivery address and ZIP code.','Sprawdź adres i kod pocztowy.','Revisa la dirección y el código postal.','Перевірте адресу та індекс.'),
+    demo:t('Demo only. All receipts, orders and amounts are examples. No payment or shipment.','Podgląd. Paragony, zamówienia i kwoty są przykładowe. Bez płatności i wysyłki.','Prueba. Los recibos, pedidos e importes son ejemplos. Sin cobros ni envíos.','Демо. Чеки, замовлення та суми наведено для прикладу. Без оплати та відправлення.'),
+    testTitle:t('SAMPLE · NO TRANSACTION','PRZYKŁAD · BEZ TRANSAKCJI','EJEMPLO · SIN TRANSACCIÓN','ЗРАЗОК · БЕЗ ОПЛАТИ'),
+    receipt:t('Receipt','Paragon','Recibo','Чек'),invoice:t('Invoice','Faktura','Factura','Рахунок'),
+    item:t('Item','Pozycja','Artículo','Товар'),subtotal:t('Subtotal','Suma częściowa','Subtotal','Проміжна сума'),
+    total:t('Total','Razem','Total','Усього'),tax:t('Tax','Podatek','Impuesto','Податок'),discount:t('Discount','Rabat','Descuento','Знижка'),
+    shipping:t('Shipping','Wysyłka','Envío','Доставка'),paid:t('Paid','Zapłacono','Pagado','Сплачено'),due:t('Balance due','Do zapłaty','Saldo pendiente','До сплати'),
+    refunded:t('Refund activity','Zwrot','Reembolso','Повернення'),partial:t('Partially paid','Częściowo opłacono','Pago parcial','Часткова оплата'),
+    unpaid:t('Unpaid','Nieopłacona','Sin pagar','Не сплачено'),other:t('See invoice','Zobacz fakturę','Ver factura','Переглянути рахунок'),
+    review:t('In review','Weryfikacja','En revisión','На розгляді'),invoiced:t('Payment requested','Czeka na płatność','Pago solicitado','Очікує оплати'),
+    shipped:t('Shipped','Wysłano','Enviado','Відправлено'),cancelled:t('Cancelled','Anulowano','Cancelado','Скасовано'),
+    checkLink:t('Check your text messages or email for the RepairDesk payment link. Review the full total before paying.','Sprawdź SMS lub e-mail z linkiem do płatności RepairDesk. Sprawdź łączną kwotę przed zapłatą.','Busca el enlace de pago de RepairDesk por SMS o correo. Revisa el total antes de pagar.','Знайдіть посилання RepairDesk у SMS або електронній пошті. Перед оплатою перевірте суму.'),
+    packing:t('Payment confirmed. We’re preparing your shipment.','Płatność potwierdzona. Pakujemy zamówienie.','Pago confirmado. Estamos preparando tu envío.','Оплату підтверджено. Готуємо замовлення до відправлення.'),
+    track:t('Track package','Śledź przesyłkę','Rastrear paquete','Відстежити посилку'),
+    exampleFee:t('Example shipping and tax only','Przykładowy koszt wysyłki i podatku','Envío e impuesto de ejemplo','Приклад доставки й податку'),
+    advance:t('Simulate store review','Zasymuluj weryfikację','Simular revisión','Симуляція перевірки'),
+    pay:t('Simulate payment','Zasymuluj płatność','Simular pago','Симуляція оплати'),
+    dispatch:t('Simulate shipment','Zasymuluj wysyłkę','Simular despacho','Симуляція відправлення'),
+    search:t('Find a receipt or item','Szukaj paragonu lub produktu','Buscar recibo o producto','Знайти чек або товар'),
+    refresh:t('Refresh','Odśwież','Actualizar','Оновити'),more:t('Load more','Pokaż więcej','Cargar más','Завантажити ще'),
+    print:t('Print or save PDF','Drukuj lub zapisz PDF','Imprimir o guardar PDF','Друк або PDF'),
+    loading:t('Loading…','Wczytywanie…','Cargando…','Завантаження…'),
+    error:t('We couldn’t load these records. Please try again or call the store.','Nie udało się pobrać danych. Spróbuj ponownie lub zadzwoń.','No pudimos cargar los datos. Vuelve a intentarlo o llámanos.','Не вдалося завантажити дані. Спробуйте ще раз або зателефонуйте.'),
+    empty:t('No matching records here.','Nie znaleziono pasujących pozycji.','No hay resultados.','Записів не знайдено.'),
+    missing:t('Missing a receipt or used a different number? Call us.','Brakuje paragonu lub masz inny numer? Zadzwoń.','¿Falta un recibo o usaste otro número? Llámanos.','Не бачите чека чи використовували інший номер? Зателефонуйте нам.'),
+    sampleRepair:t('Screen repair','Naprawa ekranu','Reparación de pantalla','Ремонт екрана'),
+    samplePlan:t('Prepaid mobile service','Usługa telefonii na kartę','Servicio móvil prepagado','Передплачений мобільний зв’язок'),
+    sampleShop:t('Phone case','Etui na telefon','Funda de teléfono','Чохол для телефона')
+  };
+}

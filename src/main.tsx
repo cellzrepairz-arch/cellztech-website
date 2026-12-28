@@ -39,12 +39,18 @@ import './november-polish.css';
 import './repair-offer.css';
 import './site-header.css';
 import './holiday-walkers.css';
+import { ShopPage, PickupInbox } from './Shop';
+import { market } from './market-copy';
 import { PromoAdmin } from './PromoAdmin';
-import { HolidayNotice } from './NovemberNotice';
+import { StoreBar, RepairStatus, RepairFinder, StoreInquiry } from './Storefront';
+import { shop } from './shop-copy';
+import './storefront.css';
+import { readCampaign } from './campaign-ref';
+import { useCampaign } from './useCampaign';
 import { getInitialLanguage, localizedPath, rememberLanguage } from './site-language';
 import { shellCopy } from './shell-copy';
 
-type PageKey = 'home' | 'repairs' | 'ultra' | 'xfinity' | 'buyback' | 'phones' | 'accessories' | 'about' | 'contact' | 'book' | 'sim' | 'admin';
+type PageKey = 'home' | 'repairs' | 'ultra' | 'xfinity' | 'buyback' | 'phones' | 'accessories' | 'about' | 'contact' | 'book' | 'sim' | 'shop' | 'status' | 'admin';
 type LanguageKey = 'en' | 'es' | 'pl' | 'uk';
 
 const routes: Record<PageKey, string> = {
@@ -59,6 +65,8 @@ const routes: Record<PageKey, string> = {
   contact: '/contact',
   book: '/book-repair',
   sim: '/ultra-sim',
+  status: '/repair-status',
+  shop: '/shop',
   admin: '/admin'
 };
 
@@ -75,10 +83,10 @@ const languages: { key: LanguageKey; label: string; name: string }[] = [
 ];
 
 const navLabels: Record<LanguageKey, Record<PageKey, string>> = {
-  en: { home: 'Home', repairs: 'Repairs', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Buyback', phones: 'Phones', accessories: 'Accessories', about: 'About', contact: 'Contact', book: 'Book Repair', sim: 'SIM Request', admin: 'Admin' },
-  pl: { home: 'Start', repairs: 'Naprawy', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Skup', phones: 'Telefony', accessories: 'Akcesoria', about: 'O nas', contact: 'Kontakt', book: 'Zgłoś naprawę', sim: 'Zamów SIM', admin: 'Admin' },
-  es: { home: 'Inicio', repairs: 'Reparaciones', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Recompra', phones: 'Teléfonos', accessories: 'Accesorios', about: 'Nosotros', contact: 'Contacto', book: 'Solicitar reparación', sim: 'Pedir SIM', admin: 'Admin' },
-  uk: { home: 'Головна', repairs: 'Ремонт', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Викуп', phones: 'Телефони', accessories: 'Аксесуари', about: 'Про нас', contact: 'Контакти', book: 'Заявка на ремонт', sim: 'Запит SIM', admin: 'Admin' }
+  en: { shop: market.en.nav, status: shop.en.status, home: 'Home', repairs: 'Repairs', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Buyback', phones: 'Phones', accessories: 'Accessories', about: 'About', contact: 'Contact', book: 'Book Repair', sim: 'SIM Request', admin: 'Admin' },
+  pl: { shop: market.pl.nav, status: shop.pl.status, home: 'Start', repairs: 'Naprawy', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Skup', phones: 'Telefony', accessories: 'Akcesoria', about: 'O nas', contact: 'Kontakt', book: 'Zgłoś naprawę', sim: 'Zamów SIM', admin: 'Admin' },
+  es: { shop: market.es.nav, status: shop.es.status, home: 'Inicio', repairs: 'Reparaciones', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Recompra', phones: 'Teléfonos', accessories: 'Accesorios', about: 'Nosotros', contact: 'Contacto', book: 'Solicitar reparación', sim: 'Pedir SIM', admin: 'Admin' },
+  uk: { shop: market.uk.nav, status: shop.uk.status, home: 'Головна', repairs: 'Ремонт', ultra: 'Ultra Mobile', xfinity: 'Xfinity', buyback: 'Викуп', phones: 'Телефони', accessories: 'Аксесуари', about: 'Про нас', contact: 'Контакти', book: 'Заявка на ремонт', sim: 'Запит SIM', admin: 'Admin' }
 };
 
 const serviceCards = [
@@ -229,6 +237,8 @@ const pageData: Record<PageKey, { eyebrow: string; title: string; text: string; 
     bullets: ['Physical SIM shipping request', 'Store pickup at CellzTech', 'eSIM help for compatible phones'],
     cta: 'Start SIM request'
   },
+  shop: { eyebrow: 'CellzTech', title: market.en.title, text: market.en.intro, bullets: [] },
+    status: { eyebrow: 'CellzTech', title: shop.en.status, text: shop.en.statusHelp, bullets: [] },
   admin: {
     eyebrow: 'Admin',
     title: 'CellzTech repair request dashboard.',
@@ -253,6 +263,8 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     contact: { eyebrow: 'Odwiedź nas lub zadzwoń', title: 'Wpadnij albo zadzwoń do CellzTech po lokalną pomoc technologiczną.', text: 'Znajdujemy się pod adresem 3412 N Harlem Ave STE A, Chicago, IL 60634. Zadzwoń w sprawie napraw, Ultra Mobile, skupu, telefonów i akcesoriów.', bullets: ['3412 N Harlem Ave STE A, Chicago, IL 60634', '773-413-7489', 'CellzTech jest prowadzone przez Cellz Repairz LLC'], cta: 'Zadzwoń do CellzTech' },
     book: { eyebrow: 'Zgłoszenie naprawy', title: 'Wyślij zgłoszenie naprawy do CellzTech.', text: 'Wybierz markę, model, usterkę oraz preferowane okno czasowe. Skontaktujemy się z Tobą, aby potwierdzić szczegóły, cenę i dostępność części.', bullets: ['Najpierw naprawy Apple', 'Samsung, Motorola i Google Pixel obsługiwane w kolejnym etapie', 'Płatność online nie jest pobierana'], cta: 'Rozpocznij zgłoszenie' },
     sim: { eyebrow: 'Prośba o kartę SIM Ultra Mobile', title: 'Zamów kartę SIM Ultra Mobile do odbioru lub wysyłki.', text: 'Rozpocznij prośbę o kartę SIM do odbioru w sklepie, wysyłki na terenie USA albo pomocy z eSIM. Potwierdzimy dostępność, aktywację, wysyłkę i płatność przed finalizacją.', bullets: ['Prośba o wysyłkę fizycznej karty SIM', 'Odbiór w CellzTech', 'Pomoc z eSIM dla zgodnych telefonów'], cta: 'Rozpocznij prośbę o SIM' },
+    shop: { eyebrow: 'CellzTech', title: market.pl.title, text: market.pl.intro, bullets: [] },
+    status: { eyebrow: 'CellzTech', title: shop.pl.status, text: shop.pl.statusHelp, bullets: [] },
     admin: pageData.admin
   },
   es: {
@@ -267,6 +279,8 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     contact: { eyebrow: 'Visítanos o llama', title: 'Pasa por la tienda o llama a CellzTech para ayuda local.', text: 'Estamos en 3412 N Harlem Ave STE A, Chicago, IL 60634. Llámanos para reparaciones, Ultra Mobile, recompra, teléfonos y accesorios.', bullets: ['3412 N Harlem Ave STE A, Chicago, IL 60634', '773-413-7489', 'CellzTech es operado por Cellz Repairz LLC'], cta: 'Llamar a CellzTech' },
     book: { eyebrow: 'Solicitud de reparación', title: 'Envía una solicitud de reparación a CellzTech.', text: 'Elige la marca, el modelo, el problema y una ventana preferida para dejar el equipo. Te contactaremos para confirmar detalles, precio y disponibilidad de piezas.', bullets: ['Primero reparaciones Apple', 'Samsung, Motorola y Google Pixel se pueden ampliar después', 'No se cobra ningún pago en línea'], cta: 'Iniciar solicitud' },
     sim: { eyebrow: 'Solicitud de SIM Ultra Mobile', title: 'Solicita una tarjeta SIM Ultra Mobile para recoger o enviar.', text: 'Inicia una solicitud para recoger en tienda, envío dentro de EE. UU. o ayuda con eSIM. Confirmaremos disponibilidad, activación, envío y pago antes de finalizar.', bullets: ['Solicitud de envío de SIM física', 'Recoger en CellzTech', 'Ayuda con eSIM en teléfonos compatibles'], cta: 'Iniciar solicitud de SIM' },
+    shop: { eyebrow: 'CellzTech', title: market.es.title, text: market.es.intro, bullets: [] },
+    status: { eyebrow: 'CellzTech', title: shop.es.status, text: shop.es.statusHelp, bullets: [] },
     admin: pageData.admin
   },
   uk: {
@@ -281,6 +295,8 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     contact: { eyebrow: 'Завітайте або зателефонуйте', title: 'Завітайте до CellzTech або зателефонуйте для місцевої технічної допомоги.', text: 'Ми знаходимося за адресою 3412 N Harlem Ave STE A, Chicago, IL 60634. Телефонуйте щодо ремонту, Ultra Mobile, викупу, телефонів і аксесуарів.', bullets: ['3412 N Harlem Ave STE A, Chicago, IL 60634', '773-413-7489', 'CellzTech керується Cellz Repairz LLC'], cta: 'Зателефонувати до CellzTech' },
     book: { eyebrow: 'Заявка на ремонт', title: 'Надішліть заявку на ремонт до CellzTech.', text: 'Виберіть бренд, модель, проблему та зручне вікно для здачі пристрою. Ми зв’яжемося з вами, щоб підтвердити деталі, ціну та наявність деталей.', bullets: ['Спочатку ремонт Apple', 'Samsung, Motorola та Google Pixel можна додати далі', 'Оплата онлайн не стягується'], cta: 'Почати заявку' },
     sim: { eyebrow: 'Запит SIM Ultra Mobile', title: 'Замовте SIM-картку Ultra Mobile для самовивозу або доставки.', text: 'Надішліть запит на SIM для самовивозу, доставки по США або допомоги з eSIM. Ми підтвердимо наявність, активацію, доставку та оплату до завершення.', bullets: ['Запит на доставку фізичної SIM-картки', 'Самовивіз у CellzTech', 'Допомога з eSIM для сумісних телефонів'], cta: 'Почати запит SIM' },
+    shop: { eyebrow: 'CellzTech', title: market.uk.title, text: market.uk.intro, bullets: [] },
+    status: { eyebrow: 'CellzTech', title: shop.uk.status, text: shop.uk.statusHelp, bullets: [] },
     admin: pageData.admin
   }
 };
@@ -372,7 +388,7 @@ function Header({ page, setPage, lang, setLang }: { page: PageKey; setPage: (p: 
     es: { call: 'Llamar', language: 'Idioma', menu: 'Menú' },
     uk: { call: 'Зателефонувати', language: 'Мова', menu: 'Меню' }
   }[lang];
-  const nav: PageKey[] = ['home', 'repairs', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories', 'about', 'contact'];
+  const nav: PageKey[] = ['home', 'repairs', 'shop', 'ultra', 'xfinity', 'buyback', 'about', 'contact'];
 
   const navigate = (p: PageKey) => {
     setPage(p);
@@ -382,12 +398,7 @@ function Header({ page, setPage, lang, setLang }: { page: PageKey; setPage: (p: 
 
   return (
     <>
-      <div className="topbar">
-        <div className="wrap topbarInner">
-          <span><MapPin size={14} /> 3412 N Harlem Ave STE A, Chicago IL 60634</span>
-          <a href="tel:7734137489"><Phone size={14} /> 773-413-7489</a>
-        </div>
-      </div>
+      <StoreBar lang={lang} />
       <header className="header">
         <div className="wrap headerInner">
           <Logo lang={lang} />
@@ -410,7 +421,7 @@ function Header({ page, setPage, lang, setLang }: { page: PageKey; setPage: (p: 
         </div>
         {open && (
           <div id="mobile-site-nav" className="mobileNav wrap">
-            {nav.map((item) => <a key={item} href={localizedPath(routes[item], lang)}>{labels[item]}</a>)}
+            {[...nav, 'status' as const, 'book' as const].map((item) => <a key={item} href={localizedPath(routes[item], lang)}>{labels[item]}</a>)}
           </div>
         )}
       </header>
@@ -502,6 +513,7 @@ type AdminRepairRequest = {
   repairdesk_lead_order_id?: string | null;
   repairdesk_ticket_id?: string | null;
   integration_errors?: unknown;
+  followUp?: { reference: string; language: string; campaign: string; preference: string; warning: string; screen: string };
 };
 
 type AdminBreakdownItem = {
@@ -1035,6 +1047,36 @@ function AdminBreakdownBars({ items, emptyText = 'No data yet.', showShare = tru
   );
 }
 
+function LinkExistingLead({id,adminKey,onLinked}:{id:string;adminKey:string;onLinked:()=>void}) {
+  const [message,setMessage]=useState('');
+  const [saving,setSaving]=useState(false);
+  const submit=async(event:React.FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();
+    if (saving) return;
+    const order=String(new FormData(event.currentTarget).get('order') || '').trim();
+    setSaving(true);
+    try {
+      const response=await fetch('/api/admin/repair-requests',{
+        method:'POST',headers:{'Content-Type':'application/json','x-cellztech-admin-key':adminKey},
+        body:JSON.stringify({id,order})
+      });
+      const result=await response.json();
+      if (!response.ok || !result.ok) {setMessage(result.message || 'Please refresh and check again.');return;}
+      setMessage('Linked. Refreshing the dashboard…');
+      onLinked();
+    } catch {setMessage('Could not confirm the link. Refresh and check the request.');}
+    finally {setSaving(false);}
+  };
+  return <details className="ctLinkLead"><summary>Link an existing RepairDesk lead</summary>
+    <p>Check the device, issue and date in RepairDesk first. Linking only updates the website record.</p>
+    <form onSubmit={submit}>
+      <input name="order" aria-label="RepairDesk lead number" required maxLength={64} placeholder="Lead number, e.g. L-42" />
+      <button type="submit" disabled={saving}>{saving?'Checking…':'Verify and link'}</button>
+    </form>
+    {message && <p role="status">{message}</p>}
+  </details>;
+}
+
 function AdminDashboard() {
   const [adminKey, setAdminKey] = useState('');
   const [inputKey, setInputKey] = useState('');
@@ -1049,8 +1091,32 @@ function AdminDashboard() {
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
+  const [redirectAdmin, setRedirectAdmin] = useState('');
+  const [deskCheck, setDeskCheck] = useState('');
   const [trafficRange, setTrafficRange] = useState<7 | 14 | 30>(30);
 
+  const reconnectDesk = async () => {
+    setRedirectAdmin('');
+    try {
+      const result = await fetch('/api/repairdesk/oauth/start', {method:'POST',headers:{'x-cellztech-admin-key':adminKey}});
+      const data = await result.json();
+      if (result.status === 409 && data.adminUrl) {
+        setRedirectAdmin(data.adminUrl);
+        setDeskCheck('Open the registered dashboard address and reconnect there.');
+        return;
+      }
+      if (!result.ok || !data.authorize) throw new Error();
+      window.location.assign(data.authorize);
+    } catch { setDeskCheck('Check the RepairDesk client and registered callback in the website configuration.'); }
+  };
+  const checkDesk = async () => {
+    setDeskCheck('Checking…');
+    try {
+      const result = await fetch('/api/repairdesk/oauth/status', {method:'POST',headers:{'x-cellztech-admin-key':adminKey},cache:'no-store'});
+      const json = await result.json();
+      setDeskCheck(result.ok && json.verified === true ? 'Read verified. Check the next lead ID to confirm delivery.' : 'Read failed. Review RepairDesk authorization and configuration.');
+    } catch { setDeskCheck('Could not reach the connection check.'); }
+  };
   const loadRequests = React.useCallback(async (key: string, options: { silent?: boolean } = {}) => {
     if (!key.trim()) {
       setError('Enter the CellzTech admin access key to continue.');
@@ -1107,8 +1173,10 @@ function AdminDashboard() {
 
   const filteredRequests = useMemo(() => {
     const term = query.trim().toLowerCase();
-    if (!term) return requests;
-    return requests.filter((request) => [
+    const priority = (row: AdminRepairRequest) => row.repairdesk_lead_id || row.repairdesk_lead_order_id || row.repairdesk_ticket_id || ['completed','closed'].includes(row.status||'') ? 1 : 0;
+    const ordered = [...requests].sort((a,b)=>priority(a)-priority(b));
+    if (!term) return ordered;
+    return ordered.filter((request) => [
       request.customer_name,
       request.customer_phone,
       request.customer_email,
@@ -1116,6 +1184,7 @@ function AdminDashboard() {
       request.issue,
       request.repairdesk_lead_order_id,
       request.repairdesk_lead_id,
+      request.followUp?.reference, request.followUp?.campaign, request.source,
       request.status
     ].some((value) => String(value || '').toLowerCase().includes(term)));
   }, [requests, query]);
@@ -1136,6 +1205,8 @@ function AdminDashboard() {
   }, [simRequests, query]);
 
   const leadCount = requests.filter((request) => request.repairdesk_lead_id || request.repairdesk_lead_order_id || request.repairdesk_ticket_id).length;
+  const overdueCount = requests.filter(row=> !row.repairdesk_lead_id && !row.repairdesk_lead_order_id && !row.repairdesk_ticket_id &&
+    !['closed','completed'].includes(row.status || '') && Date.now()-Date.parse(row.submitted_at||'')>=900000).length;
   const failedCount = requests.filter((request) => request.integration_errors).length;
   const activeRequests = requests.filter((request) => request.status !== 'completed' && request.status !== 'closed').length;
   const conversion = visitorStats.conversion || makeEmptyAdminVisitStats().conversion!;
@@ -1176,7 +1247,7 @@ function AdminDashboard() {
               <p className="terminalCopy">Private CellzTech repair intelligence terminal. Authorized staff only.</p>
               <div className="spyConsoleGrid" aria-hidden="true">
                 <div className="terminalLines pixelPanel">
-                  <code>&gt; BOOTING CELLZTECH OS/1987...</code><code>&gt; REPAIRDESK LINK: ARMED</code><code>&gt; SUPABASE VAULT: SEALED</code><code>&gt; CUSTOMER DATA: HIDDEN</code><code>&gt; AGENT KEY REQUIRED<span className="terminalCursor">_</span></code>
+                  <code>&gt; BOOTING CELLZTECH OS/1987...</code><code>&gt; REPAIRDESK: SIGN IN TO CHECK</code><code>&gt; REQUESTS: STAFF ONLY</code><code>&gt; CUSTOMER DATA: HIDDEN</code><code>&gt; AGENT KEY REQUIRED<span className="terminalCursor">_</span></code>
                 </div>
                 <div className="radarPanel pixelPanel"><div className="radarScope"><span className="radarSweep" /><i className="radarDot one" /><i className="radarDot two" /><i className="radarDot three" /></div><small>SCAN MODE</small></div>
               </div>
@@ -1213,7 +1284,11 @@ function AdminDashboard() {
         <div className="wrap adminSyncStrip" aria-label="Admin data status">
           <span className={dataHealth.repairBackupConnected ? 'healthy' : 'warning'}><i /> Repair backup {dataHealth.repairBackupConnected ? 'connected' : 'needs attention'}</span>
           <span className={dataHealth.analyticsConnected ? 'healthy' : 'warning'}><i /> Analytics {dataHealth.analyticsConnected ? 'connected' : 'needs attention'}</span>
-          <span>Auto-refresh: every 60 seconds</span>
+          <button className="ctDeskCheck" type="button" onClick={checkDesk} disabled={deskCheck==='Checking…'}>Check RepairDesk</button>
+          <button type="button" className="ctDeskCheck" onClick={reconnectDesk}>Reconnect RepairDesk</button>
+          {deskCheck && <span role="status">{deskCheck}</span>}
+          {redirectAdmin && <a className="ctDeskCheck" href={redirectAdmin}>Open registered dashboard</a>}
+          <span>Auto-refresh every 60 seconds</span>
           <span>Last refreshed: {formatAdminTime(lastUpdated)}</span>
         </div>
       </section>
@@ -1289,7 +1364,7 @@ function AdminDashboard() {
                   <div className="adminConversionGrid">
                     <article><span>Repair booking rate</span><strong>{conversion.repairRequestRate}%</strong><small>{conversion.repairRequests30Days} requests from {conversion.bookPageViews30Days} booking-page views</small></article>
                     <article><span>Ultra SIM request rate</span><strong>{conversion.simRequestRate}%</strong><small>{conversion.simRequests30Days} requests from {conversion.ultraRequestPageViews30Days} SIM-page views</small></article>
-                    <article><span>RepairDesk connection</span><strong>{leadRate30}%</strong><small>{conversion.repairDeskLeads30Days} leads created</small></article>
+                    <article><span>RepairDesk connection</span><strong>{leadRate30}%</strong><small>{conversion.repairDeskLeads30Days} requests linked</small></article>
                   </div>
                   <div className="adminActionList"><h3>Tracked customer actions</h3><AdminBreakdownBars items={visitorStats.actions || []} showShare={false} emptyText="No tracked CTA clicks in the last 30 days." /></div>
                 </section>
@@ -1309,31 +1384,36 @@ function AdminDashboard() {
               </section>
             </section>
 
+            {overdueCount > 0 && <a className="ctAlert" href="#request-list" onClick={()=>{setAdminView('repairs');setQuery('');}}>{overdueCount} {overdueCount===1?'request':'requests'} without a lead after 15 minutes · Review requests <ArrowRight size={16}/></a>}
+            <PickupInbox adminKey={adminKey} />
             <PromoAdmin adminKey={adminKey} />
 
-            <section className="adminWorkPanel">
+            <section className="adminWorkPanel" id="request-list">
               <div className="adminWorkHeader">
                 <div><span>Request management</span><h2>Customer submissions</h2></div>
-                <p>New database backups refresh automatically every minute. Search by customer, device, issue, or RepairDesk lead ID.</p>
+                <p>Requests without a lead appear first. Check RepairDesk for the CT reference before creating a lead manually.</p>
               </div>
               <div className="adminToolbar">
                 <div className="adminTabs" aria-label="Admin request type">
                   <button className={adminView === 'repairs' ? 'active' : ''} onClick={() => setAdminView('repairs')}>Repair requests ({requests.length})</button>
                   <button className={adminView === 'sim' ? 'active' : ''} onClick={() => setAdminView('sim')}>Ultra SIM requests ({simRequests.length})</button>
                 </div>
-                <div className="adminSearch"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, phone, email, model, issue, or lead ID" /></div>
+                <div className="adminSearch"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by CT reference, campaign, name, phone, email, model, issue, or lead ID" /></div>
               </div>
 
               {adminView === 'repairs' ? (
                 <div className="adminRequestGrid">
                   {filteredRequests.map((request) => {
                     const hasLead = Boolean(request.repairdesk_lead_order_id || request.repairdesk_lead_id || request.repairdesk_ticket_id);
-                    const needsReview = Boolean(request.integration_errors);
+                    const missing = !hasLead && !['completed','closed'].includes(request.status||'');
+                    const overdue = missing && Date.now()-Date.parse(request.submitted_at || '') >= 900000;
+                    const needsReview = Boolean(request.integration_errors) || missing;
+                    const details=request.followUp;
                     return (
                       <article className="adminRequestCard" key={request.id}>
                         <div className="adminRequestTop">
                           <div><span className="adminTimestamp">{formatAdminDate(request.submitted_at)}</span><h3>{request.customer_name || 'Unnamed customer'}</h3><p>{request.customer_phone || 'No phone'} • {request.customer_email || 'No email'}</p></div>
-                          <span className={needsReview ? 'adminStatus warning' : hasLead ? 'adminStatus success' : 'adminStatus'}>{needsReview ? 'Needs review' : hasLead ? 'Lead created' : 'Saved'}</span>
+                          <span className={needsReview ? 'adminStatus warning' : hasLead ? 'adminStatus success' : 'adminStatus'}>{overdue ? '15+ min · check lead' : needsReview ? 'Needs review' : hasLead ? (request.status==='repairdesk_lead_linked'?'Lead linked':'Lead created') : 'Saved'}</span>
                         </div>
                         <div className="adminDeviceLine"><strong>{request.model || 'Unknown model'}</strong><span>{request.issue || 'No issue listed'}</span></div>
                         <div className="adminMetaGrid">
@@ -1342,8 +1422,10 @@ function AdminDashboard() {
                           <div><span>Customer ID</span><strong>{request.repairdesk_customer_id || 'Not created'}</strong></div>
                           <div><span>Status</span><strong>{request.status || 'Saved'}</strong></div>
                         </div>
+                        {details && <p className="adminNotes">{[details.reference,details.language?.toUpperCase(),details.preference,details.campaign || request.source,details.screen].filter(Boolean).join(' · ')}</p>}
                         {request.notes && <p className="adminNotes">{request.notes}</p>}
-                        {needsReview && <p className="adminErrorText">Integration warning saved. Check Supabase for the full JSON response.</p>}
+                        {needsReview && <p className="adminErrorText">{details?.warning || (missing?'Search RepairDesk by reference and phone before adding a lead. Contact the customer.':'Check notification delivery.')}</p>}
+                        {overdue && <LinkExistingLead id={request.id} adminKey={adminKey} onLinked={()=>void loadRequests(adminKey,{silent:true})}/>}
                       </article>
                     );
                   })}
@@ -1384,6 +1466,8 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
     return <HomePage lang={lang} />;
   }
 
+  if (page === 'shop') return <ShopPage lang={lang} />;
+  if (page === 'status') return <RepairStatus lang={lang} />;
   if (page === 'repairs') return <RepairsPage lang={lang} />;
   if (page === 'book') return <BookRepairPage lang={lang} />;
   if (page === 'admin') return <AdminDashboard />;
@@ -1405,7 +1489,7 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
               ) : (
                 <a className="primaryBtn" href="tel:7734137489">{data.cta || shellCopy[lang].call} <ArrowRight size={18} /></a>
               )}
-              <button className="secondaryBtn" onClick={() => goTo('contact')}>{homeText[lang].visit}</button>
+              {page === 'contact' ? <a className="secondaryBtn" href={localizedPath('/repair-status',lang)}>{shop[lang].status}</a> : <button className="secondaryBtn" onClick={() => goTo('contact')}>{homeText[lang].visit}</button>}
             </div>
           </div>
           <div className="detailCard">
@@ -1416,6 +1500,7 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
           </div>
         </div>
       </section>
+      {(page === 'phones' || page === 'buyback' || page === 'accessories') && <StoreInquiry lang={lang} page={page} />}
       {page === 'about' && <FeaturedReviews lang={lang} />}
       {page === 'contact' && <ContactDetails lang={lang} />}
     </main>
@@ -1638,6 +1723,7 @@ function repairRequestPath(prefill: RepairPrefill = {}) {
 
 function RepairsPage({ lang }: { lang: LanguageKey }) {
   const data = localizedPageData[lang].repairs;
+  const { activation } = useCampaign();
   const rt = localizedRepairContent[lang];
   const bridge = repairBookingBridgeCopy[lang];
   const serviceIcons = [Smartphone, TabletSmartphone, TabletSmartphone, BatteryCharging, Camera, Search];
@@ -1674,8 +1760,9 @@ function RepairsPage({ lang }: { lang: LanguageKey }) {
           </div>
         </div>
       </section>
+      <RepairFinder lang={lang} />
 
-      <RepairCoupon lang={lang} navigatePath={goToPath} />
+      {activation && <RepairCoupon lang={lang} navigatePath={goToPath} />}
 
       <section className="section light">
         <div className="wrap">
@@ -2135,16 +2222,18 @@ function localizeBilled(value: string, lang: LanguageKey) {
 }
 
 
+const xfinityGatewayPhoto = '/xfinity-prepaid-modem-kit.png?v=xb6-a';
+
 const xfinityPageContent = {
   en: {
     heroEyebrow: 'Prepaid home internet at CellzTech',
     heroTitleTop: 'Live online for less.',
     heroTitleHighlight: '200 Mbps for $45/mo.',
-    heroText: 'Fast prepaid home internet with unlimited data, no annual contract, no credit check, and a free gateway/modem available in-store with your first 30-day purchase.',
+    heroText: 'Unlimited home internet with no annual contract or credit check. Pick up the XB6-A gateway at CellzTech at no extra cost with your first 30-day purchase.',
     call: 'Call 773-413-7489',
     visit: 'Visit CellzTech',
-    heroImageAlt: 'Xfinity Prepaid Internet modem kit box',
-    heroImageCaption: 'Actual modem kit style',
+    heroImageAlt: 'Xfinity XB6-A Wi-Fi gateway in dark gray',
+    heroImageCaption: 'Modem and Wi-Fi router',
     chooseSpeed: 'Choose your speed',
     availableNow: 'Available in store now',
     availableIntro: 'CellzTech currently carries the 200 Mbps NOW Internet by Xfinity prepaid option.',
@@ -2155,17 +2244,17 @@ const xfinityPageContent = {
     featuredBadge: 'Available at CellzTech',
     askNow: 'Ask in store / call now',
     pricingLink: 'Pricing & other info',
-    planBullets: ['Unlimited internet included', 'Free gateway/modem with first 30-day purchase', 'Works with smart TVs, phones, tablets, laptops, and more', 'No annual contract and no credit check'],
+    planBullets: ['Unlimited internet included', 'XB6-A gateway included with your first 30-day purchase', 'Works with smart TVs, phones, tablets, laptops, and more', 'No annual contract and no credit check'],
     localHelp: 'Local prepaid internet help',
     storeTitle: 'Walk in, pick up the modem, and get simple help before you buy.',
     storeText: 'The $45 plan is a strong option for apartments, families, students, streaming, school work, smart TVs, phones, tablets, and everyday home use. Many customers like it because it is prepaid, simple, and fast enough for multiple devices at home.',
     deviceCloud: ['Smart TVs', 'iPhones', 'Samsung phones', 'Tablets', 'Laptops', 'Streaming', 'School work', 'Apartments'],
-    productCardTitle: 'In-store modem kit',
-    productCardText: 'This is the Xfinity Prepaid Internet modem kit style customers can expect in-store. The modem itself is black and the gateway is included with the first 30-day purchase.',
+    productCardTitle: 'Xfinity XB6-A gateway',
+    productCardText: 'The XB6-A combines a modem and a dual-band Wi-Fi 5 router. Two Ethernet ports let you connect devices like a computer or TV by cable.',
     step1Title: 'Pick up in store',
-    step1Text: 'Ask CellzTech about the available 200 Mbps prepaid internet kit and modem availability.',
+    step1Text: 'Call CellzTech to confirm XB6-A availability before you visit.',
     step2Title: 'Set up at home',
-    step2Text: 'Self-install the gateway and connect your devices to your Wi-Fi network.',
+    step2Text: 'Install the XB6-A at home, activate your service and connect your devices to Wi-Fi.',
     step3Title: 'Future shipping',
     step3Text: 'Later, customers will be able to request modem ordering and shipping directly from the site.',
     factsLabel: 'Broadband Facts',
@@ -2178,7 +2267,7 @@ const xfinityPageContent = {
       ['Typical upload', '24 Mbps'],
       ['Typical latency', '21 ms'],
       ['Data included', 'Unlimited'],
-      ['Gateway', 'Included with first 30-day purchase'],
+      ['XB6-A gateway', 'Included with first 30-day purchase'],
       ['Contract', 'No annual term contract']
     ],
     factsFinePrint: 'This summary is based on the plan details provided for the NOW by Xfinity 200 Mbps prepaid internet option. Price, availability, equipment, and terms are subject to change and should be confirmed before purchase.',
@@ -2193,18 +2282,18 @@ const xfinityPageContent = {
     ],
     ctaLabel: 'Available at CellzTech',
     ctaTitle: 'Need prepaid home internet?',
-    ctaText: 'Call or stop by the store to ask about the $45 NOW Internet 200 Mbps prepaid plan and free gateway/modem availability.',
+    ctaText: 'Call or visit CellzTech to ask about the $45 NOW Internet 200 Mbps plan and check XB6-A availability.',
     storeInfo: 'Store info'
   },
   pl: {
     heroEyebrow: 'Internet domowy prepaid w CellzTech',
     heroTitleTop: 'Bądź online taniej.',
     heroTitleHighlight: '200 Mbps za $45/mies.',
-    heroText: 'Szybki internet domowy prepaid z nielimitowanymi danymi, bez rocznej umowy, bez sprawdzania kredytu i z darmowym gateway/modemem dostępnym w sklepie przy pierwszym zakupie 30 dni.',
+    heroText: 'Internet domowy bez limitu danych, rocznej umowy i sprawdzania historii kredytowej. Przy zakupie pierwszych 30 dni usługi odbierzesz modem XB6-A w CellzTech bez dopłaty.',
     call: 'Zadzwoń 773-413-7489',
     visit: 'Odwiedź CellzTech',
-    heroImageAlt: 'Pudełko zestawu modemowego Xfinity Prepaid Internet',
-    heroImageCaption: 'Rzeczywisty wygląd zestawu',
+    heroImageAlt: 'Ciemnoszary modem Xfinity XB6-A z routerem Wi-Fi',
+    heroImageCaption: 'Modem i router Wi-Fi',
     chooseSpeed: 'Wybierz prędkość',
     availableNow: 'Dostępne teraz w sklepie',
     availableIntro: 'CellzTech oferuje obecnie prepaid NOW Internet by Xfinity 200 Mbps.',
@@ -2215,17 +2304,17 @@ const xfinityPageContent = {
     featuredBadge: 'Dostępne w CellzTech',
     askNow: 'Zapytaj w sklepie / zadzwoń teraz',
     pricingLink: 'Cennik i inne informacje',
-    planBullets: ['Internet bez limitu w cenie', 'Darmowy gateway/modem przy pierwszym zakupie 30 dni', 'Działa ze Smart TV, telefonami, tabletami, laptopami i innymi urządzeniami', 'Bez rocznej umowy i bez sprawdzania kredytu'],
+    planBullets: ['Internet bez limitu w cenie', 'Modem XB6-A w cenie pierwszych 30 dni usługi', 'Działa ze Smart TV, telefonami, tabletami, laptopami i innymi urządzeniami', 'Bez rocznej umowy i bez sprawdzania kredytu'],
     localHelp: 'Lokalna pomoc z internetem prepaid',
     storeTitle: 'Wejdź do sklepu, odbierz modem i uzyskaj prostą pomoc przed zakupem.',
     storeText: 'Plan za $45 to bardzo dobra opcja do mieszkań, rodzin, studentów, streamingu, nauki, Smart TV, telefonów, tabletów i codziennego użytku domowego. Klienci lubią go, bo jest prepaid, prosty i wystarczająco szybki dla wielu urządzeń w domu.',
     deviceCloud: ['Smart TV', 'iPhone’y', 'Telefony Samsung', 'Tablety', 'Laptopy', 'Streaming', 'Nauka', 'Mieszkania'],
-    productCardTitle: 'Zestaw modemowy w sklepie',
-    productCardText: 'To jest styl zestawu Xfinity Prepaid Internet, którego klienci mogą oczekiwać w sklepie. Sam modem jest czarny, a gateway jest wliczony przy pierwszym zakupie 30 dni.',
+    productCardTitle: 'Modem Xfinity XB6-A',
+    productCardText: 'XB6-A łączy modem i dwupasmowy router Wi-Fi 5 w jednym urządzeniu. Dwa porty Ethernet pozwalają podłączyć kablem np. komputer i telewizor.',
     step1Title: 'Odbierz w sklepie',
-    step1Text: 'Zapytaj w CellzTech o dostępny zestaw prepaid 200 Mbps i dostępność modemu.',
+    step1Text: 'Przed wizytą zadzwoń do CellzTech i sprawdź, czy mamy modem XB6-A.',
     step2Title: 'Skonfiguruj w domu',
-    step2Text: 'Samodzielnie zainstaluj gateway i połącz swoje urządzenia z siecią Wi‑Fi.',
+    step2Text: 'Zainstaluj modem XB6-A w domu, aktywuj usługę i połącz urządzenia z siecią Wi-Fi.',
     step3Title: 'Wysyłka w przyszłości',
     step3Text: 'W przyszłości klienci będą mogli zamawiać modem i wysyłkę bezpośrednio ze strony.',
     factsLabel: 'Fakty o usłudze',
@@ -2238,27 +2327,27 @@ const xfinityPageContent = {
       ['Typowe wysyłanie', '24 Mbps'],
       ['Typowe opóźnienie', '21 ms'],
       ['Dane w cenie', 'Bez limitu'],
-      ['Gateway', 'Wliczony przy pierwszym zakupie 30 dni'],
+      ['Modem XB6-A', 'W cenie pierwszych 30 dni usługi'],
       ['Umowa', 'Bez rocznej umowy']
     ],
     factsFinePrint: 'To podsumowanie opiera się na podanych szczegółach planu NOW by Xfinity 200 Mbps prepaid internet. Cena, dostępność, sprzęt i warunki mogą się zmienić i powinny zostać potwierdzone przed zakupem.',
     finePrintLabel: 'Cennik i inne informacje',
     finePrintTitle: 'Ważne szczegóły przed zakupem',
-    finePrintItems: ['Obowiązują ograniczenia, a usługa nie jest dostępna we wszystkich lokalizacjach.', 'Usługa ograniczona do NOW Internet z prędkościami do 200 Mbps pobierania / 20 Mbps wysyłania. Rzeczywiste prędkości są różne i nie są gwarantowane.', 'Wymaga samodzielnej instalacji i aktywacji odnowionego gatewaya.', 'Płatności są dokonywane online kartą kredytową, debetową lub prepaid. Wymagany autopay i paperless billing.', 'Podatki są wliczone, dane są bez limitu, a opłata za dodatkowe dane w podanych szczegółach planu wynosi $0.'],
+    finePrintItems: ['Obowiązują ograniczenia, a usługa nie jest dostępna we wszystkich lokalizacjach.', 'Usługa ograniczona do NOW Internet z prędkościami do 200 Mbps pobierania / 20 Mbps wysyłania. Rzeczywiste prędkości są różne i nie są gwarantowane.', 'Wymaga samodzielnej instalacji i aktywacji odnowionego modemu.', 'Płatności są dokonywane online kartą kredytową, debetową lub prepaid. Wymagany autopay i paperless billing.', 'Podatki są wliczone, dane są bez limitu, a opłata za dodatkowe dane w podanych szczegółach planu wynosi $0.'],
     ctaLabel: 'Dostępne w CellzTech',
     ctaTitle: 'Potrzebujesz domowego internetu prepaid?',
-    ctaText: 'Zadzwoń lub odwiedź sklep, aby zapytać o plan NOW Internet 200 Mbps za $45 i dostępność darmowego gateway/modemu.',
+    ctaText: 'Zadzwoń lub odwiedź CellzTech, aby zapytać o plan NOW Internet 200 Mbps za $45 i dostępność modemu XB6-A.',
     storeInfo: 'Informacje o sklepie'
   },
   es: {
     heroEyebrow: 'Internet residencial prepago en CellzTech',
     heroTitleTop: 'Conéctate por menos.',
     heroTitleHighlight: '200 Mbps por $45/mes.',
-    heroText: 'Internet residencial prepago rápido con datos ilimitados, sin contrato anual, sin revisión de crédito y con gateway/módem gratis disponible en tienda con tu primera compra de 30 días.',
+    heroText: 'Internet en casa con datos ilimitados, sin contrato anual ni revisión de crédito. Al pagar los primeros 30 días, recoge el módem XB6-A en CellzTech sin costo adicional.',
     call: 'Llama al 773-413-7489',
     visit: 'Visita CellzTech',
-    heroImageAlt: 'Caja del kit de módem Xfinity Prepaid Internet',
-    heroImageCaption: 'Estilo real del kit de módem',
+    heroImageAlt: 'Módem Xfinity XB6-A de color gris oscuro con router Wi-Fi',
+    heroImageCaption: 'Módem y router Wi-Fi',
     chooseSpeed: 'Elige tu velocidad',
     availableNow: 'Disponible ahora en tienda',
     availableIntro: 'CellzTech actualmente ofrece la opción prepaga NOW Internet by Xfinity de 200 Mbps.',
@@ -2269,17 +2358,17 @@ const xfinityPageContent = {
     featuredBadge: 'Disponible en CellzTech',
     askNow: 'Pregunta en tienda / llama ahora',
     pricingLink: 'Precio y otra información',
-    planBullets: ['Internet ilimitado incluido', 'Gateway/módem gratis con la primera compra de 30 días', 'Funciona con Smart TVs, teléfonos, tabletas, laptops y más', 'Sin contrato anual y sin revisión de crédito'],
+    planBullets: ['Internet ilimitado incluido', 'Módem XB6-A incluido al pagar los primeros 30 días', 'Funciona con Smart TVs, teléfonos, tabletas, laptops y más', 'Sin contrato anual y sin revisión de crédito'],
     localHelp: 'Ayuda local con internet prepago',
     storeTitle: 'Entra a la tienda, recoge el módem y recibe ayuda sencilla antes de comprar.',
     storeText: 'El plan de $45 es una buena opción para apartamentos, familias, estudiantes, streaming, tareas escolares, Smart TVs, teléfonos, tabletas y uso diario en casa. A muchos clientes les gusta porque es prepago, simple y lo suficientemente rápido para varios dispositivos en casa.',
     deviceCloud: ['Smart TVs', 'iPhones', 'Teléfonos Samsung', 'Tabletas', 'Laptops', 'Streaming', 'Tareas escolares', 'Apartamentos'],
-    productCardTitle: 'Kit de módem en tienda',
-    productCardText: 'Este es el estilo del kit Xfinity Prepaid Internet que los clientes pueden esperar en tienda. El módem es negro y el gateway está incluido con la primera compra de 30 días.',
+    productCardTitle: 'Módem Xfinity XB6-A',
+    productCardText: 'El XB6-A combina un módem y un router Wi-Fi 5 de doble banda. Sus dos puertos Ethernet permiten conectar por cable una computadora o un televisor.',
     step1Title: 'Recógelo en tienda',
-    step1Text: 'Pregunta en CellzTech por el kit de internet prepago de 200 Mbps y la disponibilidad del módem.',
+    step1Text: 'Llama a CellzTech antes de venir para confirmar que tenemos el XB6-A.',
     step2Title: 'Instálalo en casa',
-    step2Text: 'Instala el gateway por tu cuenta y conecta tus dispositivos a tu red Wi‑Fi.',
+    step2Text: 'Instala el XB6-A en casa, activa el servicio y conecta tus dispositivos a la red Wi-Fi.',
     step3Title: 'Envíos en el futuro',
     step3Text: 'Más adelante, los clientes podrán pedir el módem y el envío directamente desde el sitio.',
     factsLabel: 'Datos de banda ancha',
@@ -2292,27 +2381,27 @@ const xfinityPageContent = {
       ['Carga típica', '24 Mbps'],
       ['Latencia típica', '21 ms'],
       ['Datos incluidos', 'Ilimitados'],
-      ['Gateway', 'Incluido con la primera compra de 30 días'],
+      ['Módem XB6-A', 'Incluido al pagar los primeros 30 días'],
       ['Contrato', 'Sin contrato anual']
     ],
     factsFinePrint: 'Este resumen se basa en los detalles proporcionados para la opción prepaga NOW by Xfinity Internet de 200 Mbps. El precio, la disponibilidad, el equipo y las condiciones pueden cambiar y deben confirmarse antes de comprar.',
     finePrintLabel: 'Precio y otra información',
     finePrintTitle: 'Detalles importantes antes de comprar',
-    finePrintItems: ['Aplican restricciones y el servicio no está disponible en todas las áreas.', 'Limitado al servicio NOW Internet con velocidades de hasta 200 Mbps de descarga / 20 Mbps de carga. Las velocidades reales varían y no están garantizadas.', 'Requiere auto instalación y activación de un gateway reacondicionado.', 'Los pagos se hacen en línea con tarjeta de crédito, débito o prepago. Se requiere autopay y facturación sin papel.', 'Los impuestos están incluidos, los datos son ilimitados y el cargo por uso adicional de datos aparece como $0 en los detalles del plan proporcionados.'],
+    finePrintItems: ['Aplican restricciones y el servicio no está disponible en todas las áreas.', 'Limitado al servicio NOW Internet con velocidades de hasta 200 Mbps de descarga / 20 Mbps de carga. Las velocidades reales varían y no están garantizadas.', 'Requiere auto instalación y activación de un módem reacondicionado.', 'Los pagos se hacen en línea con tarjeta de crédito, débito o prepago. Se requiere autopay y facturación sin papel.', 'Los impuestos están incluidos, los datos son ilimitados y el cargo por uso adicional de datos aparece como $0 en los detalles del plan proporcionados.'],
     ctaLabel: 'Disponible en CellzTech',
     ctaTitle: '¿Necesitas internet residencial prepago?',
-    ctaText: 'Llama o visita la tienda para preguntar por el plan prepago NOW Internet 200 Mbps de $45 y la disponibilidad del gateway/módem gratis.',
+    ctaText: 'Llama o visita CellzTech para preguntar por el plan NOW Internet de 200 Mbps por $45 y la disponibilidad del XB6-A.',
     storeInfo: 'Información de la tienda'
   },
   uk: {
     heroEyebrow: 'Домашній prepaid-інтернет у CellzTech',
     heroTitleTop: 'Будьте онлайн дешевше.',
     heroTitleHighlight: '200 Mbps за $45/міс.',
-    heroText: 'Швидкий prepaid-інтернет для дому з безлімітними даними, без річного контракту, без перевірки кредиту та з безкоштовним gateway/модемом у магазині при першій 30-денній покупці.',
+    heroText: 'Домашній інтернет без обмежень трафіку, річного контракту та перевірки кредитної історії. Оплатіть перші 30 днів і отримайте модем XB6-A у CellzTech без доплати.',
     call: 'Подзвонити 773-413-7489',
     visit: 'Відвідати CellzTech',
-    heroImageAlt: 'Коробка комплекту модема Xfinity Prepaid Internet',
-    heroImageCaption: 'Реальний вигляд комплекту',
+    heroImageAlt: 'Темно-сірий модем Xfinity XB6-A з Wi-Fi-роутером',
+    heroImageCaption: 'Модем і Wi-Fi-роутер',
     chooseSpeed: 'Оберіть швидкість',
     availableNow: 'Зараз доступно в магазині',
     availableIntro: 'CellzTech зараз пропонує prepaid-опцію NOW Internet by Xfinity 200 Mbps.',
@@ -2323,17 +2412,17 @@ const xfinityPageContent = {
     featuredBadge: 'Доступно в CellzTech',
     askNow: 'Запитайте в магазині / подзвоніть зараз',
     pricingLink: 'Ціни та інша інформація',
-    planBullets: ['Безлімітний інтернет включено', 'Безкоштовний gateway/модем із першою 30-денною покупкою', 'Працює зі Smart TV, телефонами, планшетами, ноутбуками та іншими пристроями', 'Без річного контракту і без кредитної перевірки'],
+    planBullets: ['Безлімітний інтернет включено', 'Модем XB6-A входить у вартість перших 30 днів послуги', 'Працює зі Smart TV, телефонами, планшетами, ноутбуками та іншими пристроями', 'Без річного контракту і без кредитної перевірки'],
     localHelp: 'Локальна допомога з prepaid-інтернетом',
     storeTitle: 'Зайдіть у магазин, заберіть модем і отримайте просту допомогу перед покупкою.',
     storeText: 'План за $45 — це хороший варіант для квартир, сімей, студентів, стримінгу, навчання, Smart TV, телефонів, планшетів і щоденного домашнього використання. Багатьом клієнтам він подобається, бо це prepaid, просто і достатньо швидко для кількох пристроїв удома.',
     deviceCloud: ['Smart TV', 'iPhone', 'Телефони Samsung', 'Планшети', 'Ноутбуки', 'Стримінг', 'Навчання', 'Квартири'],
-    productCardTitle: 'Комплект модема в магазині',
-    productCardText: 'Це стиль комплекту Xfinity Prepaid Internet, який клієнти можуть очікувати в магазині. Сам модем чорний, а gateway включений при першій 30-денній покупці.',
+    productCardTitle: 'Модем Xfinity XB6-A',
+    productCardText: 'XB6-A поєднує модем і дводіапазонний роутер Wi-Fi 5. До двох портів Ethernet можна під’єднати кабелем, наприклад, комп’ютер і телевізор.',
     step1Title: 'Заберіть у магазині',
-    step1Text: 'Запитайте в CellzTech про доступний prepaid-комплект 200 Mbps і наявність модема.',
+    step1Text: 'Перед візитом зателефонуйте до CellzTech і уточніть, чи є в наявності XB6-A.',
     step2Title: 'Налаштуйте вдома',
-    step2Text: 'Самостійно встановіть gateway і підключіть свої пристрої до мережі Wi‑Fi.',
+    step2Text: 'Встановіть модем XB6-A вдома, активуйте послугу та під’єднайте пристрої до мережі Wi-Fi.',
     step3Title: 'Доставка в майбутньому',
     step3Text: 'Пізніше клієнти зможуть замовляти модем і доставку безпосередньо з сайту.',
     factsLabel: 'Факти про інтернет',
@@ -2346,16 +2435,16 @@ const xfinityPageContent = {
       ['Типове відвантаження', '24 Mbps'],
       ['Типова затримка', '21 мс'],
       ['Дані в плані', 'Безлімітні'],
-      ['Gateway', 'Включено з першою 30-денною покупкою'],
+      ['Модем XB6-A', 'Входить у вартість перших 30 днів послуги'],
       ['Контракт', 'Без річного контракту']
     ],
     factsFinePrint: 'Це резюме базується на наданих деталях prepaid-варіанту NOW by Xfinity Internet 200 Mbps. Ціна, доступність, обладнання та умови можуть змінюватися і мають бути підтверджені перед покупкою.',
     finePrintLabel: 'Ціни та інша інформація',
     finePrintTitle: 'Важливі деталі перед покупкою',
-    finePrintItems: ['Діють обмеження, і послуга доступна не в усіх районах.', 'Обмежено послугою NOW Internet зі швидкістю до 200 Mbps завантаження / 20 Mbps відвантаження. Фактичні швидкості відрізняються і не гарантуються.', 'Потрібна самостійна установка та активація відновленого gateway.', 'Оплати здійснюються онлайн кредитною, дебетовою або prepaid-карткою. Потрібні autopay і paperless billing.', 'Податки включені, дані безлімітні, а плата за додаткове використання даних у наданих деталях плану вказана як $0.'],
+    finePrintItems: ['Діють обмеження, і послуга доступна не в усіх районах.', 'Обмежено послугою NOW Internet зі швидкістю до 200 Mbps завантаження / 20 Mbps відвантаження. Фактичні швидкості відрізняються і не гарантуються.', 'Потрібна самостійна установка та активація відновленого модема.', 'Оплати здійснюються онлайн кредитною, дебетовою або prepaid-карткою. Потрібні autopay і paperless billing.', 'Податки включені, дані безлімітні, а плата за додаткове використання даних у наданих деталях плану вказана як $0.'],
     ctaLabel: 'Доступно в CellzTech',
     ctaTitle: 'Потрібен домашній prepaid-інтернет?',
-    ctaText: 'Подзвоніть або завітайте до магазину, щоб дізнатися про prepaid-план NOW Internet 200 Mbps за $45 і наявність безкоштовного gateway/модема.',
+    ctaText: 'Зателефонуйте або завітайте до CellzTech, щоб дізнатися про тариф NOW Internet 200 Mbps за $45 і наявність модема XB6-A.',
     storeInfo: 'Інформація про магазин'
   }
 } satisfies Record<LanguageKey, {
@@ -2408,7 +2497,7 @@ function XfinityPrepaidPage({ lang }: { lang: LanguageKey }) {
   const copy = xfinityPageContent[lang];
 
   return (
-    <main className="xfinityPage">
+    <main id="main-content" className="xfinityPage">
       <section className="xfinityNowHero">
         <div className="wrap">
           <div className="xfinityNowHeroPanel">
@@ -2424,10 +2513,10 @@ function XfinityPrepaidPage({ lang }: { lang: LanguageKey }) {
                 </div>
               </div>
               <div className="xfinityHeroVisual">
-                <div className="xfinityProductCard">
-                  <span className="xfinityProductTag">{copy.heroImageCaption}</span>
-                  <img src="/xfinity-prepaid-modem-kit.png" alt={copy.heroImageAlt} />
-                </div>
+                <figure className="xfinityProductCard">
+                  <img src={xfinityGatewayPhoto} width={186} height={250} alt={copy.heroImageAlt} />
+                  <figcaption><strong>XB6-A</strong>{copy.heroImageCaption}</figcaption>
+                </figure>
               </div>
             </div>
           </div>
@@ -2481,10 +2570,12 @@ function XfinityPrepaidPage({ lang }: { lang: LanguageKey }) {
           <div className="xfinityStepCards refinedSteps">
             <article className="xfinityModemFeatureCard">
               <div className="xfinityModemImageWrap">
-                <img src="/xfinity-prepaid-modem-kit.png" alt={copy.heroImageAlt} />
+                <img src={xfinityGatewayPhoto} width={186} height={250} loading="lazy" alt="" />
               </div>
-              <h3>{copy.productCardTitle}</h3>
-              <p>{copy.productCardText}</p>
+              <div>
+                <h3>{copy.productCardTitle}</h3>
+                <p>{copy.productCardText}</p>
+              </div>
             </article>
             <article><Store size={25} /><h3>{copy.step1Title}</h3><p>{copy.step1Text}</p></article>
             <article><Wifi size={25} /><h3>{copy.step2Title}</h3><p>{copy.step2Text}</p></article>
@@ -3013,7 +3104,7 @@ function ContactDetails({ lang }: { lang: LanguageKey }) {
       <div className="wrap contactGrid">
         <div className="contactBox">
           <h2>{copy.visit}</h2>
-          <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p>
+          <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p><p>{shop[lang].hours}</p>
           <a className="primaryBtn compact" href="https://maps.google.com/?q=3412+N+Harlem+Ave+STE+A+Chicago+IL+60634" target="_blank" rel="noreferrer">{copy.directions}</a>
         </div>
         <div className="contactBox">
@@ -3046,6 +3137,7 @@ function FeatureGrid({ items }: { items: { icon: React.ElementType; title: strin
 }
 
 function Footer({ lang }: { lang: LanguageKey }) {
+  const {year} = useCampaign();
   const footerText = {
     en: { desc: 'Phone repair, Ultra Mobile, buyback, phones, and accessories in Chicago.', services: 'Services', visit: 'Visit', websites: 'Websites', operated: 'CellzTech is operated by Cellz Repairz LLC.', copyright: 'Operated by Cellz Repairz LLC.' },
     pl: { desc: 'Naprawa telefonów, Ultra Mobile, skup, telefony i akcesoria w Chicago.', services: 'Usługi', visit: 'Odwiedź nas', websites: 'Strony', operated: 'CellzTech jest prowadzony przez Cellz Repairz LLC.', copyright: 'Prowadzony przez Cellz Repairz LLC.' },
@@ -3062,11 +3154,12 @@ function Footer({ lang }: { lang: LanguageKey }) {
         </div>
         <div>
           <h3>{footerText.services}</h3>
-          {(['repairs', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories'] as PageKey[]).map((item) => <a key={item} className="footer-route" href={localizedPath(routes[item], lang)}>{navLabels[lang][item]}</a>)}
+          <a href={localizedPath('/repair-status',lang)}>{shop[lang].status}</a>
+          {(['repairs', 'shop', 'ultra', 'xfinity', 'buyback', 'phones', 'accessories'] as PageKey[]).map((item) => <a key={item} className="footer-route" href={localizedPath(routes[item], lang)}>{navLabels[lang][item]}</a>)}
         </div>
         <div>
           <h3>{footerText.visit}</h3>
-          <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p>
+          <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p><p>{shop[lang].hours}</p>
           <a href="tel:7734137489">773-413-7489</a>
         </div>
         <div>
@@ -3076,7 +3169,7 @@ function Footer({ lang }: { lang: LanguageKey }) {
           <a href="https://www.serwiskomorkowy.com">serwiskomorkowy.com</a>
         </div>
       </div>
-      <div className="wrap footerBottom">© 2026 CellzTech. {footerText.copyright}</div>
+      <div className="wrap footerBottom">© {year} CellzTech. {footerText.copyright}</div>
     </footer>
   );
 }
@@ -3105,7 +3198,7 @@ function App() {
 
   React.useEffect(() => {
     // Private staff visits should not inflate customer traffic.
-    if (page === 'admin') return;
+    if (page === 'admin' || import.meta.env.CT_PREVIEW) return;
     const controller = new AbortController();
     const trackVisit = async () => {
       try {
@@ -3129,6 +3222,7 @@ function App() {
   }, [page, lang]);
 
   React.useEffect(() => {
+    if(page!=='admin') readCampaign();
     rememberLanguage(lang);
     const data = localizedPageData[lang][page];
     applySiteSeo(routes[page], lang, { title: `${data.eyebrow} | CellzTech Chicago`, description: data.text });
@@ -3136,11 +3230,10 @@ function App() {
 
   return (
     <>
+      {import.meta.env.CT_PREVIEW && ['book','sim','admin'].includes(page) && <div className="ctPreview">{{en:'2027 preview · Forms are disabled. Please use sample details only.',pl:'Podgląd 2027 · Wysyłka formularzy jest wyłączona. Używaj tylko przykładowych danych.',es:'Vista previa 2027 · Los envíos están desactivados. Usa solo datos de prueba.',uk:'Перегляд 2027 · Надсилання форм вимкнено. Вводьте лише тестові дані.'}[lang]}</div>}
       <Header page={page} setPage={setPage} lang={lang} setLang={setLang} />
-      {page !== 'admin' && <HolidayNotice lang={lang} />}
       <PageDetail page={page} lang={lang} />
       <Footer lang={lang} />
-      {!['home', 'repairs', 'book', 'sim', 'admin'].includes(page) && <RepairCoupon lang={lang} dialogOnly navigatePath={goToPath} />}
     </>
   );
 }

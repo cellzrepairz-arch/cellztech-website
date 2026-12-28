@@ -1,26 +1,22 @@
-import { getSavedRepairDeskTokens } from '../../repairdesk-oauth-utils.js';
+import { repairDeskFetch } from '../../repairdesk-oauth-utils.js';
 
-export default async function handler(req, res) {
-  if (req.method !== 'GET') {
-    res.setHeader('Allow', 'GET');
-    return res.status(405).json({ ok: false, message: 'Method not allowed' });
+// Only staff can initiate a provider read. A saved token alone cannot prove a working sync.
+export default async function handler(req,res) {
+  res.setHeader('Cache-Control','private, no-store');
+  if (req.method !== 'POST') {
+    res.setHeader('Allow','POST');
+    return res.status(405).json({ok:false});
   }
-
+  if (process.env.VERCEL_ENV==='preview' || !process.env.CELLZTECH_ADMIN_KEY ||
+    req.headers?.['x-cellztech-admin-key'] !== process.env.CELLZTECH_ADMIN_KEY) {
+    return res.status(403).json({ok:false});
+  }
   try {
-    const saved = await getSavedRepairDeskTokens();
-    if (!saved?.access_token) {
-      return res.status(200).json({ ok: true, connected: false, message: 'RepairDesk OAuth is not connected yet.' });
+    const response = await repairDeskFetch('/appointment/servicetypes',{signal:AbortSignal.timeout(5000)});
+    const result = await response.json();
+    if(response.ok && result.success !== false && Array.isArray(result.data)) {
+      return res.status(200).json({ok:true,verified:true});
     }
-
-    return res.status(200).json({
-      ok: true,
-      connected: true,
-      tokenType: saved.token_type || 'Bearer',
-      expiresAt: saved.expires_at || null,
-      updatedAt: saved.updated_at || null
-    });
-  } catch (err) {
-    console.error(err);
-    return res.status(500).json({ ok: false, connected: false, message: err instanceof Error ? err.message : 'Could not read RepairDesk OAuth status.' });
-  }
+  } catch { /* Keep provider data and configuration server-side. */ }
+  return res.status(503).json({ok:false,verified:false});
 }

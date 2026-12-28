@@ -1,0 +1,80 @@
+// Keep the catalog, checkout and receipts in the language chosen for the rest of the site.
+const en = {
+  nav:'Shop', browse:'Shop phones & accessories', title:'Phones & accessories', place:'Pickup in Chicago',
+  intro:'Choose your items. We’ll call to confirm availability and the final price before you visit. Pay in store.',
+  all:'All items', phones:'Phones', accessories:'Accessories', search:'Search products', reset:'Clear filters', none:'No matches. Try another model or clear the filters.',
+  demo:'Test shop · Sample prices. Nothing will be sent, held or charged.', snapshot:'Test shop · RepairDesk prices from Dec 26, 2026. Stock may have changed. No holds or charges.',
+  loading:'Checking availability…', offline:'Call us for current models, prices and pickup options.', retry:'Check again',
+  photo:'Stock photos for illustration. Colors and styles may vary.', details:'View details', add:'Add to bag', added:'In bag', limit:'Item limit reached',
+  phone:'We’ll confirm storage, battery health, color, condition and carrier compatibility by phone before you buy.',
+  fit:'Fits', length:'Length', case:'Phone case', cable:'USB-C to USB-C cable', clear:'Clear screen protector', privacy:'Privacy screen protector',
+  caseCopy:'Select your exact model. We’ll confirm the case style and color by phone.', cableCopy:'USB-C on both ends. Choose the length that works for you. Power adapter sold separately.',
+  clearCopy:'Clear tempered glass for the front screen. Please check your iPhone model before requesting pickup.',
+  privacyCopy:'Tempered glass that limits the view from the sides. Match the protector to your iPhone model.',
+  bag:'Bag', bagTitle:'Your bag', empty:'Your bag is empty.', more:'Keep shopping', close:'Close', remove:'Remove', fewer:'Decrease quantity', extra:'Increase quantity',
+  subtotal:'Subtotal', taxes:'Final total, including any applicable tax, confirmed by the store.', proceed:'Continue to pickup', back:'Back to bag',
+  checkout:'Store pickup', name:'First name', tel:'US phone number', invalid:'Enter your first name and a 10-digit US phone number.', test:'Use the sample details to try checkout. No information leaves this page.',
+  hold:'A request does not reserve stock. Wait for our call before making the trip.', submit:'Request pickup', simulate:'Test pickup request', sending:'Submitting…',
+  stale:'Stock or pricing changed. Review your updated bag before trying again.', failure:'We couldn’t confirm your request. Please call 773-413-7489 before trying again.',
+  result:'Pickup requested', done:'Test complete', safe:'No request was sent. No items were reserved and no payment was taken.',
+  received:'We’ll call you to check the details and arrange pickup. Please wait for our call.', staff:'What staff would see', ref:'Reference', location:'Pickup location', pair:'Fits this phone'
+};
+type Copy = typeof en;
+const pl:Copy = {
+  nav:'Sklep',browse:'Zobacz telefony i akcesoria',title:'Telefony i akcesoria',place:'Odbiór w Chicago',
+  intro:'Wybierz produkty. Zanim przyjedziesz, potwierdzimy telefonicznie dostępność i ostateczną cenę. Zapłacisz w sklepie.',
+  all:'Wszystko',phones:'Telefony',accessories:'Akcesoria',search:'Szukaj produktów',reset:'Wyczyść filtry',none:'Brak wyników. Spróbuj innego modelu lub wyczyść filtry.',
+  demo:'Sklep testowy · Przykładowe ceny. Bez wysyłania zgłoszeń, rezerwacji i opłat.',snapshot:'Sklep testowy · Ceny z RepairDesk z 26.12.2026. Dostępność może się zmienić. Bez rezerwacji i opłat.',
+  loading:'Sprawdzamy dostępność…',offline:'Zadzwoń i zapytaj o dostępne modele, ceny i odbiór.',retry:'Sprawdź ponownie',
+  photo:'Zdjęcia poglądowe. Kolory i wzory mogą się różnić.',details:'Zobacz szczegóły',add:'Do koszyka',added:'W koszyku',limit:'Osiągnięto limit',
+  phone:'Przed zakupem potwierdzimy telefonicznie pojemność, kondycję baterii, kolor, stan i zgodność z siecią.',
+  fit:'Model',length:'Długość',case:'Etui na telefon',cable:'Kabel USB-C na USB-C',clear:'Przezroczyste szkło ochronne',privacy:'Szkło prywatyzujące',
+  caseCopy:'Wybierz właściwy model. Wzór i kolor etui potwierdzimy telefonicznie.',cableCopy:'Złącza USB-C z obu stron. Wybierz długość. Zasilacz sprzedawany osobno.',
+  clearCopy:'Przezroczyste szkło hartowane na ekran. Przed zgłoszeniem sprawdź model telefonu.',privacyCopy:'Szkło hartowane ogranicza widoczność ekranu z boku. Dopasuj szkło do modelu telefonu.',
+  bag:'Koszyk',bagTitle:'Twój koszyk',empty:'Twój koszyk jest pusty.',more:'Wróć do zakupów',close:'Zamknij',remove:'Usuń',fewer:'Zmniejsz ilość',extra:'Zwiększ ilość',
+  subtotal:'Suma',taxes:'Sklep potwierdzi ostateczną kwotę wraz z ewentualnym podatkiem.',proceed:'Przejdź do odbioru',back:'Wróć do koszyka',
+  checkout:'Odbiór w sklepie',name:'Imię',tel:'Numer telefonu w USA',invalid:'Podaj imię i 10-cyfrowy numer telefonu w USA.',test:'Użyj danych przykładowych. Dane nie zostaną wysłane.',
+  hold:'Zgłoszenie nie oznacza rezerwacji. Poczekaj na nasz telefon przed przyjazdem.',submit:'Zgłoś chęć odbioru',simulate:'Przetestuj zgłoszenie',sending:'Wysyłanie…',
+  stale:'Zmieniła się cena lub dostępność. Sprawdź zaktualizowany koszyk.',failure:'Nie udało się potwierdzić zgłoszenia. Przed ponowną próbą zadzwoń pod 773-413-7489.',
+  result:'Zgłoszenie przyjęte',done:'Test zakończony',safe:'Nic nie wysłano. Nie zarezerwowano towaru ani nie pobrano opłaty.',
+  received:'Zadzwonimy, aby omówić szczegóły i ustalić odbiór. Poczekaj na nasz telefon.',staff:'Widok dla pracownika',ref:'Numer zgłoszenia',location:'Miejsce odbioru',pair:'Pasuje do tego telefonu'
+};
+const es:Copy = {
+  nav:'Tienda',browse:'Ver teléfonos y accesorios',title:'Teléfonos y accesorios',place:'Recogida en Chicago',
+  intro:'Elige tus productos. Te llamaremos para confirmar la disponibilidad y el precio final antes de tu visita. Paga en la tienda.',
+  all:'Todo',phones:'Teléfonos',accessories:'Accesorios',search:'Buscar productos',reset:'Quitar filtros',none:'Sin resultados. Prueba otro modelo o quita los filtros.',
+  demo:'Tienda de prueba · Precios de ejemplo. No se envían solicitudes ni se hacen reservas o cobros.',snapshot:'Prueba · Precios de RepairDesk del 26 dic 2026. El inventario puede variar. Sin reservas ni cobros.',
+  loading:'Consultando disponibilidad…',offline:'Llámanos para consultar modelos, precios y opciones de recogida.',retry:'Volver a consultar',
+  photo:'Fotos ilustrativas. Los colores y estilos pueden variar.',details:'Ver detalles',add:'Agregar a la bolsa',added:'En la bolsa',limit:'Límite alcanzado',
+  phone:'Antes de la compra, confirmaremos por teléfono la capacidad, el estado de la batería, el color, la condición y la compatibilidad con tu operador.',
+  fit:'Modelo',length:'Longitud',case:'Funda para teléfono',cable:'Cable USB-C a USB-C',clear:'Protector transparente',privacy:'Protector de privacidad',
+  caseCopy:'Elige el modelo exacto. Confirmaremos el estilo y color de la funda por teléfono.',cableCopy:'USB-C en ambos extremos. Elige la longitud. El adaptador se vende por separado.',
+  clearCopy:'Cristal templado transparente para la pantalla. Verifica tu modelo antes de solicitar la recogida.',privacyCopy:'Cristal templado que limita la vista lateral. Elige el modelo de tu iPhone.',
+  bag:'Bolsa',bagTitle:'Tu bolsa',empty:'Tu bolsa está vacía.',more:'Seguir comprando',close:'Cerrar',remove:'Quitar',fewer:'Reducir cantidad',extra:'Aumentar cantidad',
+  subtotal:'Subtotal',taxes:'La tienda confirmará el total final con los impuestos aplicables.',proceed:'Continuar a la recogida',back:'Volver a la bolsa',
+  checkout:'Recogida en tienda',name:'Nombre',tel:'Teléfono de EE. UU.',invalid:'Escribe tu nombre y un número de EE. UU. de 10 dígitos.',test:'Usa los datos de ejemplo para la prueba. No se envía ningún dato.',
+  hold:'La solicitud no reserva los artículos. Espera nuestra llamada antes de venir.',submit:'Solicitar recogida',simulate:'Probar la solicitud',sending:'Enviando…',
+  stale:'Cambió el precio o la disponibilidad. Revisa tu bolsa actualizada.',failure:'No pudimos confirmar tu solicitud. Llama al 773-413-7489 antes de volver a intentarlo.',
+  result:'Solicitud recibida',done:'Prueba completada',safe:'No se envió ninguna solicitud, no se reservaron artículos ni se hizo ningún cobro.',
+  received:'Te llamaremos para confirmar los detalles y coordinar la recogida. Espera nuestra llamada.',staff:'Lo que vería el personal',ref:'Referencia',location:'Lugar de recogida',pair:'Compatible con este teléfono'
+};
+const uk:Copy = {
+  nav:'Магазин',browse:'Переглянути телефони й аксесуари',title:'Телефони й аксесуари',place:'Самовивіз у Чикаго',
+  intro:'Виберіть товари. Перед візитом ми зателефонуємо й підтвердимо наявність і остаточну ціну. Оплата в магазині.',
+  all:'Усе',phones:'Телефони',accessories:'Аксесуари',search:'Пошук товарів',reset:'Скинути фільтри',none:'Нічого не знайдено. Виберіть іншу модель або скиньте фільтри.',
+  demo:'Тестовий магазин · Приклади цін. Заявки не надсилаються, товари не бронюються, кошти не списуються.',snapshot:'Тест · Ціни RepairDesk станом на 26.12.2026. Наявність може змінитися. Без бронювання й оплати.',
+  loading:'Перевіряємо наявність…',offline:'Зателефонуйте, щоб уточнити доступні моделі, ціни та умови самовивозу.',retry:'Перевірити ще раз',
+  photo:'Фото для прикладу. Кольори й дизайн можуть відрізнятися.',details:'Детальніше',add:'До кошика',added:'У кошику',limit:'Досягнуто ліміту',
+  phone:'Перед покупкою ми підтвердимо телефоном обсяг пам’яті, стан акумулятора, колір, стан телефона й сумісність із мережею.',
+  fit:'Модель',length:'Довжина',case:'Чохол для телефона',cable:'Кабель USB-C — USB-C',clear:'Прозоре захисне скло',privacy:'Скло з фільтром приватності',
+  caseCopy:'Виберіть точну модель. Дизайн і колір чохла підтвердимо телефоном.',cableCopy:'Роз’єми USB-C з обох боків. Виберіть довжину. Адаптер живлення продається окремо.',
+  clearCopy:'Прозоре загартоване скло для екрана. Перед оформленням перевірте модель iPhone.',privacyCopy:'Загартоване скло обмежує огляд збоку. Виберіть модель iPhone.',
+  bag:'Кошик',bagTitle:'Ваш кошик',empty:'Кошик порожній.',more:'Продовжити покупки',close:'Закрити',remove:'Видалити',fewer:'Зменшити кількість',extra:'Збільшити кількість',
+  subtotal:'Проміжна сума',taxes:'Магазин підтвердить остаточну суму з урахуванням можливих податків.',proceed:'До самовивозу',back:'До кошика',
+  checkout:'Самовивіз із магазину',name:'Ім’я',tel:'Номер телефону у США',invalid:'Введіть ім’я та 10-значний номер телефону у США.',test:'Скористайтеся тестовими даними. Дані не надсилаються.',
+  hold:'Заявка не бронює товар. Дочекайтеся нашого дзвінка перед візитом.',submit:'Подати заявку',simulate:'Перевірити заявку',sending:'Надсилання…',
+  stale:'Ціни або наявність змінилися. Перевірте оновлений кошик.',failure:'Не вдалося підтвердити заявку. Перед повторною спробою зателефонуйте за номером 773-413-7489.',
+  result:'Заявку отримано',done:'Перевірку завершено',safe:'Заявку не надіслано. Товари не заброньовано, гроші не списано.',
+  received:'Ми зателефонуємо для уточнення деталей і часу самовивозу. Дочекайтеся нашого дзвінка.',staff:'Що побачить працівник',ref:'Номер заявки',location:'Пункт видачі',pair:'Підходить до цього телефона'
+};
+export const market = {en, pl, es, uk};

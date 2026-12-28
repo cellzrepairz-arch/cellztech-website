@@ -27,14 +27,6 @@ export async function parseJsonResponse(response) {
   }
 }
 
-function compactPreview(value, limit = 900) {
-  try {
-    return JSON.stringify(value).slice(0, limit);
-  } catch {
-    return String(value).slice(0, limit);
-  }
-}
-
 function normalizeTokenResponse(payload) {
   if (!payload || typeof payload !== 'object') return payload;
   if (payload.access_token) return payload;
@@ -83,7 +75,7 @@ function supabaseHeaders(prefer) {
 export async function saveRepairDeskTokens(tokenResponse) {
   const tokens = normalizeTokenResponse(tokenResponse);
   if (!tokens?.access_token) {
-    throw new Error(`RepairDesk token response did not include an access token. Response preview: ${compactPreview(tokenResponse)}`);
+    throw new Error('No RepairDesk access token was returned');
   }
 
   const expiresIn = Number(tokens.expires_in || 3600);
@@ -94,19 +86,20 @@ export async function saveRepairDeskTokens(tokenResponse) {
     refresh_token: tokens.refresh_token || null,
     token_type: tokens.token_type || 'Bearer',
     expires_at: expiresAt,
-    raw_response: tokenResponse,
+    raw_response: null,
     updated_at: new Date().toISOString()
   };
 
   const response = await fetch(`${tokenTableUrl()}?on_conflict=id`, {
     method: 'POST',
+    signal: AbortSignal.timeout(4500),
     headers: supabaseHeaders('resolution=merge-duplicates,return=representation'),
     body: JSON.stringify(record)
   });
   const data = await parseJsonResponse(response);
 
   if (!response.ok) {
-    throw new Error(`Could not save RepairDesk OAuth tokens: ${compactPreview(data, 500)}`);
+    throw new Error('Could not save RepairDesk authorization');
   }
 
   return data;
@@ -115,12 +108,13 @@ export async function saveRepairDeskTokens(tokenResponse) {
 export async function getSavedRepairDeskTokens() {
   const response = await fetch(`${tokenTableUrl()}?id=eq.primary&select=*`, {
     method: 'GET',
+    signal: AbortSignal.timeout(4000),
     headers: supabaseHeaders()
   });
   const data = await parseJsonResponse(response);
 
   if (!response.ok) {
-    throw new Error(`Could not read RepairDesk OAuth tokens: ${compactPreview(data, 500)}`);
+    throw new Error('Could not read RepairDesk authorization');
   }
 
   return Array.isArray(data) ? data[0] : null;
@@ -131,6 +125,7 @@ async function postRepairDeskTokenRequest(body) {
 
   const jsonResponse = await fetch(url, {
     method: 'POST',
+    signal: AbortSignal.timeout(4500),
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(body)
   });
@@ -139,8 +134,10 @@ async function postRepairDeskTokenRequest(body) {
 
   if (jsonResponse.ok && normalizedJsonData?.access_token) return normalizedJsonData;
 
+  if (![400,415,422].includes(jsonResponse.status)) throw new Error('RepairDesk authorization failed');
   const formResponse = await fetch(url, {
     method: 'POST',
+    signal: AbortSignal.timeout(4500),
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
     body: new URLSearchParams(body).toString()
   });
@@ -149,11 +146,7 @@ async function postRepairDeskTokenRequest(body) {
 
   if (formResponse.ok && normalizedFormData?.access_token) return normalizedFormData;
 
-  if (!jsonResponse.ok && !formResponse.ok) {
-    throw new Error(`RepairDesk OAuth token exchange failed. JSON response: ${compactPreview(jsonData, 500)}. Form response: ${compactPreview(formData, 500)}`);
-  }
-
-  throw new Error(`RepairDesk token response did not include an access token. JSON response: ${compactPreview(jsonData, 500)}. Form response: ${compactPreview(formData, 500)}`);
+  throw new Error('RepairDesk authorization failed');
 }
 
 export async function exchangeRepairDeskCodeForTokens(code, redirectUri) {
@@ -192,10 +185,16 @@ export async function refreshRepairDeskTokens(refreshToken) {
   });
 }
 
+// Share concurrent refreshes within the same function instance. The app has one store.
+let activeRefresh;
 export async function getRepairDeskAccessToken() {
+  if (!activeRefresh) activeRefresh = readOrRefreshToken().finally(() => {activeRefresh=undefined;});
+  return activeRefresh;
+}
+async function readOrRefreshToken() {
   const saved = await getSavedRepairDeskTokens();
   if (!saved?.access_token) {
-    throw new Error('RepairDesk OAuth is not connected yet. Visit /api/repairdesk/oauth/start after deploying.');
+    throw new Error('RepairDesk OAuth is not connected yet. Reconnect from the staff dashboard.');
   }
 
   const expiresAt = saved.expires_at ? new Date(saved.expires_at).getTime() : 0;
@@ -218,6 +217,7 @@ export function buildRepairDeskApiUrl(path) {
 export async function repairDeskFetch(path, options = {}) {
   const accessToken = await getRepairDeskAccessToken();
   return fetch(buildRepairDeskApiUrl(path), {
+    signal: AbortSignal.timeout(4500),
     ...options,
     headers: {
       Authorization: `Bearer ${accessToken}`,

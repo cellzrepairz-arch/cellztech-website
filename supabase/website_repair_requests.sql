@@ -70,9 +70,9 @@ create index if not exists website_repair_requests_repairdesk_lead_order_id_idx
   on public.website_repair_requests (repairdesk_lead_order_id);
 
 -- CellzTech writes these tables through secure Vercel API routes, not directly from the public browser.
--- RLS is disabled here to prevent server-side service-key writes from being blocked by Supabase project defaults.
-alter table public.website_repair_requests disable row level security;
-alter table public.repairdesk_oauth_tokens disable row level security;
+-- Public clients have no access. Existing Vercel service-role requests remain server-side.
+alter table public.website_repair_requests enable row level security;
+alter table public.repairdesk_oauth_tokens enable row level security;
 
 -- Ultra Mobile SIM card request intake for Phase 3.
 create table if not exists public.ultra_sim_requests (
@@ -104,4 +104,6 @@ create index if not exists ultra_sim_requests_customer_email_idx
 create index if not exists ultra_sim_requests_request_type_idx
   on public.ultra_sim_requests (request_type);
 
-alter table public.ultra_sim_requests disable row level security;
+alter table public.ultra_sim_requests enable row level security;
+
+revoke all on table public.website_repair_requests, public.repairdesk_oauth_tokens, public.ultra_sim_requests from public, anon, authenticated;
