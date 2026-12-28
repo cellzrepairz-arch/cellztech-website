@@ -5,11 +5,13 @@ import { CustomerAccess, access, authRequest, type Entry } from './CustomerAcces
 import {market} from './market-copy';
 import type {SiteLanguage} from './site-copy';
 import './shop.css';
+import {accountText} from './account-copy';
+import {AccountNav,AccountPanel,Delivery,AddressFields,ShippingInbox,type Order,type View} from './ShopAccount';
 
 type Sku=keyof typeof previewCatalog;
-type Catalog=typeof previewCatalog;
+export type Catalog=typeof previewCatalog;
 type Price={sku:Sku; cents:number; limit:number};
-type Line=Pick<Price,'sku'|'cents'> & {qty:number};
+export type Line=Pick<Price,'sku'|'cents'> & {qty:number};
 type Group='plus'|'max'|'case'|'cable'|'clear'|'privacy';
 type Panel='detail'|'bag'|'pickup'|'success';
 type Copy=typeof market.en;
@@ -28,11 +30,11 @@ function productLabel(products:Catalog,sku:Sku,c:Copy) {
 }
 const money=(n:number)=>'$'+(n/100).toFixed(2);
 const demo=import.meta.env.CT_PREVIEW || import.meta.env.DEV;
-type ShopData={items:Price[];catalog:Catalog;expiresAt:number;last4:string};
+type ShopData={items:Price[];catalog:Catalog;expiresAt:number;last4:string;historyEnabled:boolean;shipping:boolean};
 function sampleShop():ShopData {
   const sample:Record<Sku,number>={'phone-plus':54900,'phone-max':64900,'case-plus':1999,'case-max':1999,'usb-3':1299,'usb-6':1599,'clear-plus':1499,'privacy-plus':1999,'privacy-max':2199};
   const items=(Object.keys(previewCatalog) as Sku[]).map(sku=>({sku,cents:sample[sku],limit:phoneGroup(previewCatalog[sku].group as Group) || sku==='privacy-plus'?1:3}));
-  return {items,catalog:previewCatalog,expiresAt:Date.now()+1200000,last4:'0116'};
+  return {items,catalog:previewCatalog,expiresAt:Date.now()+1200000,last4:'0116',historyEnabled:true,shipping:true};
 }
 function refreshBag(bag:Line[], items:Price[]) {
   return bag.flatMap(({sku,qty})=>{
@@ -96,7 +98,10 @@ export function ShopPage({lang}:{lang:SiteLanguage}) {
 }
 
 function MemberShop({lang,data,logout,expire,reload}:{lang:SiteLanguage;data:ShopData;logout:()=>void;expire:()=>void;reload:()=>void}){
-  const c=market[lang],a=access[lang];
+  const c=market[lang],a=access[lang],t=accountText(lang);
+  const [tab,go]=useState<View>('shop');
+  const [orders,setOrders]=useState<Order[]>([]);
+  const [ship,setShip]=useState(false);
   const [items,setItems]=useState<Price[]>(data.items);
   const [products,setProducts]=useState<Catalog>(data.catalog);
   const groupOf=(sku:Sku)=>products[sku].group as Group;
@@ -113,14 +118,15 @@ function MemberShop({lang,data,logout,expire,reload}:{lang:SiteLanguage;data:Sho
   const [panel,open]=useState<Panel|null>(null);
   const [name,setName]=useState(demo?'Alex Example':'');
   const [receipt,finish]=useState<{reference:string;lines:Line[]}|null>(null);
-  const [error,warn]=useState<'invalid'|'stale'|'failure'|null>(null);
+  const [error,warn]=useState<'invalid'|'address'|'stale'|'failure'|null>(null);
   const [sending,setSending]=useState(false);
   const submission=useRef({key:'',id:''});
   const dialog=useRef<HTMLDialogElement>(null);
   const heading=useRef<HTMLHeadingElement>(null);
 
   useEffect(()=>{
-    const d=dialog.current!;
+    const d=dialog.current;
+    if(!d)return;
     if(panel){
       if(!d.open) d.showModal();
       d.scrollTop=0;
@@ -144,7 +150,7 @@ function MemberShop({lang,data,logout,expire,reload}:{lang:SiteLanguage;data:Sho
   function view(g:Group) {show(g);open('detail')}
   function dismiss(){
     if(sending) return;
-    if(panel==='success') { finish(null);if(!demo)setName('') }
+    if(panel==='success') { finish(null);setShip(false);if(!demo)setName('') }
     warn(null);open(null);
   }
   async function submit(e:React.FormEvent<HTMLFormElement>){
@@ -153,19 +159,26 @@ function MemberShop({lang,data,logout,expire,reload}:{lang:SiteLanguage;data:Sho
     if(!name.trim() || /[<>]/.test(name)){warn('invalid');return}
     setSending(true);warn(null);
     try {
+      const form=new FormData(e.currentTarget);
+      const address=Object.fromEntries(['street','unit','city','state','zip'].map(k=>[k,String(form.get(k)||'').trim()]));
       let reference='TEST-2027';
       if(!(import.meta.env.CT_PREVIEW || import.meta.env.DEV)){
-        const payload={lang,name:name.trim(),lines:bag,website:new FormData(e.currentTarget).get('website')};
+        const payload={lang,name:name.trim(),lines:bag,website:form.get('website'),...(ship?{delivery:'ship',address}:{})};
         const key=JSON.stringify(payload);
         if(submission.current.key!==key) submission.current={key,id:crypto.randomUUID()};
         const r=await fetch('/api/shop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,id:submission.current.id}),signal:AbortSignal.timeout(18000)});
         if(r.status===401||r.status===403){expire();return}
+        if(r.status===400&&ship){warn('address');return}
         const data=await r.json();
         if(r.status===409 && data.changed && Array.isArray(data.items)) {
           setItems(data.items);setProducts(data.catalog);setBag(refreshBag(bag,data.items));warn('stale');open('bag');return;
         }
         if(!r.ok||!data.ok||!data.reference) throw new Error();
         reference=data.reference;
+      }else if(ship){
+        reference='DEMO-'+(1001+orders.length);
+        setOrders([{reference,date:Date.now(),status:'review',city:address.city,state:address.state,lines:bag,subtotal:amount(bag),
+          shipping:null,tax:null,total:null,invoice:null,carrier:null,tracking:null},...orders]);
       }
       finish({reference,lines:bag});setBag([]);submission.current={key:'',id:''};open('success');
     }catch{warn('failure')}finally{setSending(false)}
@@ -185,16 +198,20 @@ function MemberShop({lang,data,logout,expire,reload}:{lang:SiteLanguage;data:Sho
       {limit?<ShoppingBag size={16}/>:<Plus size={17}/>}{limit?c.added:c.add}</button>;
   }
   const place=<div className="mkPlace"><MapPin size={20}/><div><b>{c.location}</b><br/>3412 N Harlem Ave, STE A<br/>Chicago, IL 60634</div></div>;
-  const alert=error && <p role="alert" className="mkAlert">{error==='invalid'?a.required:c[error]}</p>;
-  const caption=panel==='pickup'?c.checkout:panel==='detail'?title(group,c):panel==='success'?demo?c.done:c.result:c.bagTitle;
+  const alert=error && <p role="alert" className="mkAlert">{error==='invalid'?a.required:error==='address'?t.checkAddress:c[error]}</p>;
+  const caption=panel==='pickup'?data.shipping?t.action:c.checkout:panel==='detail'?title(group,c):panel==='success'?ship?demo?t.testSend:t.sent:demo?c.done:c.result:c.bagTitle;
   return <main id="main-content" className="mk">
     <div className="ctMember"><div className="ctWrap">
       <span><CheckCircle2 size={17}/>{a.verified} ••{data.last4}</span>
       <button type="button" className="mkLink" onClick={logout}>{a.out}</button>
     </div></div>
+    <AccountNav view={tab} go={go} history={data.historyEnabled} shipping={data.shipping} t={t}/>
+    {tab!=='shop'?<AccountPanel key={tab} section={tab} lang={lang} expire={expire} shop={()=>go('shop')} orders={orders}
+      setOrders={setOrders} catalog={products} product={sku=>label(sku,c)}
+      renderLines={(lines,catalog)=><Lines lines={lines} c={c} products={catalog}/>}/>:<>
     <div className="mkHead"><div className="ctWrap">
-      <div className="mkPin"><Store size={17}/>{c.place}</div>
-      <h1>{c.title}</h1><p>{c.intro}</p>
+      <div className="mkPin"><Store size={17}/>{data.shipping?'CellzTech · Chicago':c.place}</div>
+      <h1>{c.title}</h1><p>{data.shipping?t.delivery:c.intro}</p>
       {!!items?.length && <p className="mkFine">{c.photo}</p>}
     </div></div>
     <div className="ctWrap mkBody">
@@ -244,27 +261,30 @@ function MemberShop({lang,data,logout,expire,reload}:{lang:SiteLanguage;data:Sho
             <div><b>{money(cents*qty)}</b><button className="mkRemove" onClick={()=>change(sku,0)}>{c.remove}</button></div>
           </div>)}
           {!!bag.length && <><Sum lines={bag} c={c}/><small>{c.taxes}</small>
-            <button className="mkBtn mkFull" disabled={!items?.length} onClick={()=>{warn(null);open('pickup')}}>{c.proceed}<ArrowRight size={18}/></button></>}
+            <button className="mkBtn mkFull" disabled={!items?.length} onClick={()=>{warn(null);open('pickup')}}>{data.shipping?t.action:c.proceed}<ArrowRight size={18}/></button></>}
           <button className="mkLink" onClick={dismiss}>{c.more}</button>
         </>}
         {panel==='pickup' && <form onSubmit={submit} autoComplete={demo?'off':'on'}>
-          {place}<Lines products={products} lines={bag} c={c}/><small>{c.taxes}</small>
-          {demo&&<p className="mkDemo">{c.test}</p>}
-          <label>{c.name}<input required maxLength={60} value={name} disabled={sending} onChange={e=>setName(e.target.value)} autoComplete={demo?'off':'given-name'}/></label>
+          {data.shipping&&<Delivery t={t} ship={ship} select={v=>{setShip(v);warn(null)}} busy={sending}/>}
+          {!ship&&place}<Lines products={products} lines={bag} c={c}/><small>{ship?t.quote:c.taxes}</small>
+          {demo&&<p className="mkDemo">{ship?t.demo:c.test}</p>}
+          <label>{ship?t.name:c.name}<input required maxLength={60} value={name} disabled={sending} onChange={e=>setName(e.target.value)} autoComplete={demo?'off':ship?'shipping name':'given-name'} readOnly={demo&&ship}/></label>
+          {ship&&<AddressFields t={t} busy={sending}/>}
           <p>{a.verified} ••{data.last4}</p>
           <input type="text" name="website" tabIndex={-1} hidden autoComplete="off"/>
-          <p>{c.hold}</p>{alert}
-          <button type="submit" className="mkBtn mkFull" disabled={sending}>{sending?c.sending:demo?c.simulate:c.submit}<ArrowRight size={18}/></button>
+          {!ship&&<p>{c.hold}</p>}{alert}
+          <button type="submit" className="mkBtn mkFull" disabled={sending}>{sending?c.sending:ship?demo?t.testSend:t.send:demo?c.simulate:c.submit}<ArrowRight size={18}/></button>
           <button type="button" className="mkLink" disabled={sending} onClick={()=>{warn(null);open('bag')}}><ArrowLeft size={15}/>{c.back}</button>
         </form>}
         {panel==='success' && receipt && <>
-          <CheckCircle2 size={44} color="#008664"/><p role="status">{demo?c.safe:c.received}</p>
-          <div className="mkReceipt"><strong>{demo?c.staff:c.ref}</strong>
+          <CheckCircle2 size={44} color="#008664"/><p role="status">{ship?demo?t.demo:t.quote:demo?c.safe:c.received}</p>
+          <div className="mkReceipt"><strong>{demo&&!ship?c.staff:c.ref}</strong>
             <p>{receipt.reference}{demo && <><br/>{name} · 312-555-0116</>}</p><Lines products={products} lines={receipt.lines} c={c}/>
-          </div>{place}<button type="button" className="mkBtn mkFull" onClick={dismiss}>{c.more}</button>
+          </div>{ship?<button type="button" className="mkBtn mkFull" onClick={()=>{dismiss();go('orders');window.scrollTo(0,0)}}>{t.orders}<ArrowRight size={18}/></button>:
+            <>{place}<button type="button" className="mkBtn mkFull" onClick={dismiss}>{c.more}</button></>}
         </>}
       </div>
-    </dialog>
+    </dialog></>}
   </main>;
 }
 
@@ -294,8 +314,9 @@ export function PickupInbox({adminKey}:{adminKey:string}){
     } catch {failed(true)} finally {working(false)}
   }
   useEffect(()=>{if(adminKey && !demo) void request()},[adminKey]);
-  if(demo||!adminKey||disabled) return null;
-  return <section className="mkInbox">
+  if(demo||!adminKey) return null;
+  return <><ShippingInbox adminKey={adminKey} renderLines={(lines,catalog)=><Lines lines={lines} products={catalog} c={market.en}/>}/>
+    {!disabled&&<section className="mkInbox">
     <h2>Pickup requests · {rows.length}</h2><button disabled={busy} onClick={()=>request()}>Refresh</button>
     <p>Check stock and call the customer before confirming. Record the sale in RepairDesk at pickup. These buttons only update this list.</p>
     {error&&<p role="alert">Could not verify the pickup inbox. Check setup and refresh.</p>}
@@ -307,5 +328,5 @@ export function PickupInbox({adminKey}:{adminKey:string}){
       <button disabled={busy} onClick={()=>request(row,row.status==='pending'?'confirmed':'collected')}>{row.status==='pending'?'Mark confirmed':'Mark collected'}</button>
       <button disabled={busy} onClick={()=>{if(window.confirm('Cancel this pickup request?'))void request(row,'cancelled')}}>Cancel request</button>
     </article>)}
-  </section>;
+  </section>}</>;
 }

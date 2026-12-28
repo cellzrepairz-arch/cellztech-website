@@ -1,3 +1,5 @@
+import {receiptsFor} from '../lib/shop-receipts.js';
+import {myShipments,shippingAddress,shippingStaff,saveShipment} from '../lib/shop-shipping.js';
 import { shopAccess, usNumber } from '../lib/shop-access.js';
 import { approvedItems, stockReader, catalogFor } from '../lib/shop-inventory.js';
 import { repairIdentity } from '../lib/repair-store.js';
@@ -35,6 +37,7 @@ async function database(query,method='GET',body) {
 async function staff(req, res) {
   const key=process.env.CELLZTECH_ADMIN_KEY;
   if (!key || req.headers['x-cellztech-admin-key']!==key) return res.status(401).json({ok:false});
+  if (req.query?.queue==='shipping') return shippingStaff(req,res);
   if (req.method==='GET') {
     if (!process.env.CELLZTECH_SHOP_ITEMS) return res.status(200).json({disabled:true,rows:[]});
     const r=await database('select=id,created_at,customer_name,customer_phone,language,lines,subtotal_cents,status&status=in.(pending,confirmed)&order=created_at.asc&limit=100');
@@ -62,13 +65,29 @@ export default async function handler(req,res) {
     if (req.method!=='POST' && req.method!=='GET') return res.status(405).json({ok:false});
     if(req.query?.action==='sign-out') {await shopAccess(req,res);return}
     const items=approvedItems();
-    if (!items.length || !process.env.CELLZTECH_ADMIN_KEY || !process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return res.status(503).json({ok:false});
+    const historyEnabled=process.env.CELLZTECH_RECEIPTS_ENABLED==='true';
+    const shipping=process.env.CELLZTECH_SHIPPING_ENABLED==='true';
+    if ((!items.length && !historyEnabled && !shipping) || !process.env.CELLZTECH_ADMIN_KEY || !process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return res.status(503).json({ok:false});
     const member=await shopAccess(req,res);
     if(!member)return;
     if (req.method==='GET') {
-      const stock=await inventory(items);
-      return res.status(200).json({items:stock,catalog:catalogFor(stock),expiresAt:member.until,last4:member.phone.slice(-4)});
+      const action=req.query?.action;
+      if(action==='receipts'||action==='orders'){
+        const page=req.query?.page??'1';
+        if(typeof page!=='string'||!/^\d{1,5}$/.test(page)||Number(page)<1)return res.status(400).json({ok:false});
+        if(action==='receipts'&&historyEnabled)return res.status(200).json(await receiptsFor(member,Number(page)));
+        if(action==='orders'&&shipping)return res.status(200).json(await myShipments(member,Number(page)));
+        return res.status(404).json({ok:false});
+      }
+      // An inventory outage should not hide a customer's receipts or delivery updates.
+      const stock=items.length?await inventory(items).catch(()=>[]):[];
+      return res.status(200).json({items:stock,catalog:catalogFor(stock),expiresAt:member.until,last4:member.phone.slice(-4),
+        historyEnabled,shipping});
     }
+    const delivery=req.body?.delivery??'pickup';
+    const address=delivery==='ship'?shippingAddress(req.body?.address):null;
+    if(delivery==='ship'&&!shipping)return res.status(403).json({ok:false});
+    if(!['pickup','ship'].includes(delivery)||(delivery==='ship'&&!address))return res.status(400).json({ok:false});
     if (!/^application\/json\b/i.test(req.headers['content-type'] || '') || JSON.stringify(req.body||{}).length>4096) return res.status(400).json({ok:false});
     const record=incoming(req.body,items,member.phone);
     if (!record) return res.status(400).json({ok:false});
@@ -81,6 +100,7 @@ export default async function handler(req,res) {
     }
     const subtotal_cents=lines.reduce((n,line)=>n+line.cents*line.qty,0);
     const order={...record,lines,subtotal_cents};
+    if(delivery==='ship')return await saveShipment({...order,customer_id:member.customerId,address},res);
     // This is an inquiry only. Do not create an invoice, charge a card or mutate stock.
     const result=await database('','POST',order);
     if (result.status===409) {

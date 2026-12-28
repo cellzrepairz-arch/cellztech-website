@@ -14,6 +14,8 @@ const reply=body=>Response.json(body);
 const post={id:'19959cd8-de34-4bb2-aedc-8773e432506a',lang:'pl',name:'Customer',lines:[{sku:'phone-plus',qty:1,cents:30000}]};
 function app(t){
   Object.assign(process.env,config);
+  delete process.env.CELLZTECH_RECEIPTS_ENABLED;
+  delete process.env.CELLZTECH_SHIPPING_ENABLED;
   delete process.env.SUPABASE_REPAIRDESK_TOKENS_TABLE;
   let tasks=[],rows=new Map();
   globalThis[Symbol.for('@vercel/request-context')]={get:()=>({waitUntil:promise=>tasks.push(promise)})};
@@ -35,6 +37,15 @@ function app(t){
       return reply(value?[value]:[]);
     }
     if(path.endsWith('/website_pickup_requests')){state.saved.push(body());return new Response(null,{status:201})}
+    if(path==='/invoices'){
+      const p=new URL(url).searchParams;
+      assert.ok([phone,'1'+phone].includes(p.get('customer_phone')));
+      return reply({data:{invoiceData:['32','33'].map(id=>({summary:{customer:{id},order_id:'T'+id,total:'300.00',created_date:1655555555}}))}});
+    }
+    if(path.endsWith('/website_shipping_orders')){
+      if(params.method==='POST'){state.saved.push(body());return new Response(null,{status:201})}
+      return reply(state.saved);
+    }
     if(path==='/customers')return reply({success:true,statusCode:200,data:state.matches});
     if(path==='/customers/32')return reply({data:state.current});
     if(path==='/inventory'){
@@ -54,11 +65,11 @@ function app(t){
     }
     throw new Error('Unexpected request');
   });
-  async function call(action,body,cookie='',headers={}){
+  async function call(action,body,cookie='',headers={},extra={}){
     const out={headers:{}};
     const res={setHeader(name,val){out.headers[name]=val},status(n){out.status=n;return this},json(data){out.data=data;return this}};
     await handler({method:body?'POST':'GET',body,headers:{host,origin,cookie,'content-type':'application/json','x-vercel-forwarded-for':'192.0.2.5',...headers},
-      socket:{remoteAddress:'192.0.2.5'},query:{action}},res);
+      socket:{remoteAddress:'192.0.2.5'},query:{action,...extra}},res);
     await Promise.all(tasks.splice(0));
     assert.match(out.headers['Cache-Control'],/no-store/);
     return out;
@@ -154,4 +165,30 @@ test('preview, missing credentials and future launch dates cannot trigger SMS or
   delete process.env.TWILIO_AUTH_TOKEN;
   assert.equal((await call(undefined,null)).status,503);
   assert.equal(state.network.length,0);
+});
+test('receipts and shipping require enabled flags, unique account and a matching session even after login',async t=>{
+  const {call,state,login}=app(t);
+  const shipment={...post,delivery:'ship',customer_id:'33',address:{street:'100 Example',city:'Chicago',state:'IL',zip:'60634'}};
+  for(const key of ['receipts','orders'])assert.equal((await call(key,null)).status,401);
+  assert.equal((await call(undefined,shipment)).status,401);
+  const session=await login();
+  assert.equal((await call('receipts',null,session)).status,404);
+  assert.equal((await call('orders',null,session)).status,404);
+  assert.equal((await call(undefined,shipment,session)).status,403);
+  Object.assign(process.env,{CELLZTECH_RECEIPTS_ENABLED:'true',CELLZTECH_SHIPPING_ENABLED:'true'});
+  const history=await call('receipts',null,session,{},{customer_id:'33',phone:'3125550144'});
+  assert.deepEqual(history.data.receipts.map(r=>r.number),['T32']);
+  assert.equal((await call('receipts',null,session,{},{page:'1&customer=33'})).status,400);
+  assert.equal((await call(undefined,{...shipment,address:null},session)).status,400);
+  assert.equal((await call(undefined,{...shipment,lines:[{...post.lines[0],cents:1}]},session)).status,409);
+  assert.equal((await call(undefined,shipment,session)).status,200);
+  assert.equal(state.saved[0].customer_id,'32');
+  assert.equal(state.saved[0].customer_phone,phone);
+  assert.equal((await call('orders',null,session)).data.orders.length,1);
+  assert.equal((await call('staff',null,session,{},{queue:'shipping'})).status,401);
+  state.matches=[customer,{...customer,cid:'33'}];
+  assert.equal((await call('receipts',null,session)).status,401);
+  assert.equal((await call('orders',null,session)).status,401);
+  assert.equal((await call(undefined,shipment,session)).status,401);
+  assert.equal(state.saved.length,1);
 });

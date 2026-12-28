@@ -2,10 +2,11 @@ import React,{useEffect,useState} from 'react';
 import {ArrowLeft,ArrowRight,LockKeyhole,MessageSquareText,Phone,ShieldCheck,Store} from 'lucide-react';
 import type {SiteLanguage} from './site-copy';
 import './customer-access.css';
+import {accountText} from './account-copy';
 
 const en={
   eyebrow:'Customer access',title:'Shop at CellzTech',intro:'Already a CellzTech customer? Verify the mobile number on your store account to see our phones, accessories and prices.',
-  pickup:'Pick up and pay in store',help:'New customer or changed your number? Call us.',
+  pickup:'Your CellzTech account',help:'New customer or changed your number? Call us.',
   login:'Sign in to shop',phone:'US mobile number',send:'Text me a code',sms:'By requesting a code, you agree to receive a one-time verification text. Message and data rates may apply.',
   pinTitle:'Check your texts',hint:'If this number matches an eligible account, you’ll receive a six-digit code. It expires in 10 minutes.',
   code:'Verification code',enter:'View inventory',again:'Change number or send again',wait:'Please wait…',
@@ -16,7 +17,7 @@ const en={
 };
 export const access:Record<SiteLanguage,typeof en>={en,pl:{
   eyebrow:'Dostęp dla klientów',title:'Zakupy w CellzTech',intro:'Jesteś już klientem CellzTech? Potwierdź numer telefonu zapisany w sklepie, aby zobaczyć dostępne telefony, akcesoria i ceny.',
-  pickup:'Odbiór i płatność w sklepie',help:'Pierwsze zakupy lub zmiana numeru? Zadzwoń do nas.',
+  pickup:'Twoje konto CellzTech',help:'Pierwsze zakupy lub zmiana numeru? Zadzwoń do nas.',
   login:'Zaloguj się do sklepu',phone:'Numer komórkowy w USA',send:'Wyślij kod SMS',sms:'Prosząc o kod, zgadzasz się na jednorazowy SMS weryfikacyjny. Operator może naliczyć opłaty za SMS i transmisję danych.',
   pinTitle:'Sprawdź SMS-y',hint:'Jeśli numer pasuje do uprawnionego konta, otrzymasz sześciocyfrowy kod. Kod jest ważny przez 10 minut.',
   code:'Kod weryfikacyjny',enter:'Zobacz produkty',again:'Zmień numer lub wyślij ponownie',wait:'Poczekaj…',
@@ -26,7 +27,7 @@ export const access:Record<SiteLanguage,typeof en>={en,pl:{
   signedOut:'Sesja wygasła. Zaloguj się ponownie, aby zobaczyć produkty.',failedOut:'Nie udało się potwierdzić wylogowania. Spróbuj ponownie, zanim odejdziesz od urządzenia.',required:'Wpisz imię.'
 },es:{
   eyebrow:'Acceso para clientes',title:'Compra en CellzTech',intro:'¿Ya eres cliente de CellzTech? Verifica el número de celular que registraste en la tienda para ver teléfonos, accesorios y precios.',
-  pickup:'Recoge y paga en la tienda',help:'¿Eres cliente nuevo o cambiaste de número? Llámanos.',
+  pickup:'Tu cuenta de CellzTech',help:'¿Eres cliente nuevo o cambiaste de número? Llámanos.',
   login:'Inicia sesión para comprar',phone:'Celular de EE. UU.',send:'Enviarme un código',sms:'Al solicitar el código, aceptas recibir un SMS de verificación. Pueden aplicarse cargos por mensajes y datos.',
   pinTitle:'Revisa tus mensajes',hint:'Si el número corresponde a una cuenta con acceso, recibirás un código de seis dígitos. Vence en 10 minutos.',
   code:'Código de verificación',enter:'Ver productos',again:'Cambiar número o reenviar',wait:'Espera…',
@@ -36,7 +37,7 @@ export const access:Record<SiteLanguage,typeof en>={en,pl:{
   signedOut:'Terminó tu sesión. Vuelve a iniciar sesión para ver el inventario.',failedOut:'No pudimos confirmar el cierre de sesión. Inténtalo de nuevo antes de dejar este dispositivo.',required:'Ingresa tu nombre.'
 },uk:{
   eyebrow:'Доступ для клієнтів',title:'Покупки в CellzTech',intro:'Ви вже клієнт CellzTech? Підтвердьте номер мобільного телефону, записаний у магазині, щоб переглянути телефони, аксесуари та ціни.',
-  pickup:'Самовивіз та оплата в магазині',help:'Ви новий клієнт або змінили номер? Зателефонуйте нам.',
+  pickup:'Ваш обліковий запис CellzTech',help:'Ви новий клієнт або змінили номер? Зателефонуйте нам.',
   login:'Увійти до магазину',phone:'Мобільний номер у США',send:'Отримати SMS із кодом',sms:'Запитуючи код, ви погоджуєтеся отримати одноразове SMS для перевірки. Оператор може стягувати плату за повідомлення та передачу даних.',
   pinTitle:'Перевірте SMS',hint:'Якщо ваш номер є в обліковому записі з доступом, ви отримаєте шестизначний код. Він дійсний 10 хвилин.',
   code:'Код перевірки',enter:'Переглянути товари',again:'Змінити номер або надіслати ще раз',wait:'Зачекайте…',
@@ -88,7 +89,7 @@ export function CustomerAccess({lang,state,refresh,logout}:{lang:SiteLanguage;st
       <section className="ctGateIntro">
         <div className="mkPin"><LockKeyhole size={17}/>{c.eyebrow}</div>
         <h1>{c.title}</h1><p>{c.intro}</p>
-        <strong><Store size={19}/>{c.pickup}</strong>
+        <strong><Store size={19}/>{demo?accountText(lang).receipts+' · '+accountText(lang).orders:c.pickup}</strong>
       </section>
       <section className="ctGateCard">
         <span className="ctGateIcon">{sent?<MessageSquareText/>:<ShieldCheck/>}</span>
