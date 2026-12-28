@@ -3,7 +3,7 @@
   "buildCommand": "npm test && npm run build",
   "functions": {
     "api/shop.js": { "maxDuration": 45, "includeFiles": "shared/store.json" },
-    "api/sim-request.js": { "includeFiles": "shared/campaign.json" },
+    "api/sim-request.js": { "includeFiles": "shared/*.json" },
     "api/promo.js": {
       "includeFiles": "shared/*.json"
     }

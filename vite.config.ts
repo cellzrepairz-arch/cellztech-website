@@ -1,4 +1,6 @@
 import { defineConfig } from 'vite';
+import { validatePromos } from './shared/ultra-schedule';
+import promos from './shared/ultra-promos.json';
 import react from '@vitejs/plugin-react';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -9,6 +11,7 @@ import { RepairStatus } from './src/Storefront';
 import { StaticHeader, StaticFooter } from './src/StaticShell';
 import { publicSeoPages, schemaFor, SITE_ORIGIN } from './src/site-seo';
 
+validatePromos(promos);
 const escapeHtml = (s:string) => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 // Pre-render the main storefront routes using the SAME React components/copy.
 // No extra service, browser executable, API credentials, or dependency is needed.

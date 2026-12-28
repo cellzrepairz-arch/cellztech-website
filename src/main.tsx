@@ -3133,6 +3133,7 @@ function FeatureGrid({ items }: { items: { icon: React.ElementType; title: strin
 }
 
 function Footer({ lang }: { lang: LanguageKey }) {
+  const {year} = useCampaign();
   const footerText = {
     en: { desc: 'Phone repair, Ultra Mobile, buyback, phones, and accessories in Chicago.', services: 'Services', visit: 'Visit', websites: 'Websites', operated: 'CellzTech is operated by Cellz Repairz LLC.', copyright: 'Operated by Cellz Repairz LLC.' },
     pl: { desc: 'Naprawa telefonów, Ultra Mobile, skup, telefony i akcesoria w Chicago.', services: 'Usługi', visit: 'Odwiedź nas', websites: 'Strony', operated: 'CellzTech jest prowadzony przez Cellz Repairz LLC.', copyright: 'Prowadzony przez Cellz Repairz LLC.' },
@@ -3164,7 +3165,7 @@ function Footer({ lang }: { lang: LanguageKey }) {
           <a href="https://www.serwiskomorkowy.com">serwiskomorkowy.com</a>
         </div>
       </div>
-      <div className="wrap footerBottom">© {new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'America/Chicago'}).format(Date.now())} CellzTech. {footerText.copyright}</div>
+      <div className="wrap footerBottom">© {year} CellzTech. {footerText.copyright}</div>
     </footer>
   );
 }
@@ -3225,7 +3226,7 @@ function App() {
 
   return (
     <>
-      {import.meta.env.CT_PREVIEW && ['book','sim','admin'].includes(page) && <div className="ctPreview">2027 preview · Forms are disabled. Please use sample details only.</div>}
+      {import.meta.env.CT_PREVIEW && ['book','sim','admin'].includes(page) && <div className="ctPreview">{{en:'2027 preview · Forms are disabled. Please use sample details only.',pl:'Podgląd 2027 · Wysyłka formularzy jest wyłączona. Używaj tylko przykładowych danych.',es:'Vista previa 2027 · Los envíos están desactivados. Usa solo datos de prueba.',uk:'Перегляд 2027 · Надсилання форм вимкнено. Вводьте лише тестові дані.'}[lang]}</div>}
       <Header page={page} setPage={setPage} lang={lang} setLang={setLang} />
       <PageDetail page={page} lang={lang} />
       <Footer lang={lang} />

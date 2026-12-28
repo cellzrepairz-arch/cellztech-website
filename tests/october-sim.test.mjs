@@ -16,3 +16,11 @@ test('shipping requires address before any external action',async()=>{const r=aw
 test('invalid email rejected before external action',async()=>{const r=await invoke({email:'bad'});assert.equal(r.statusCode,400);assert.equal(calls.length,0);});
 test('GET is rejected',async()=>{assert.equal((await invoke({},'GET')).statusCode,405);assert.equal(calls.length,0);});
 test('family preserves quantity four and total one hundred',async()=>{await invoke({planInterest:'Family 4 for $100',simQuantity:'4',selectedBilled:'$100'});assert.equal(calls[0].body.raw_payload.simQuantity,'4');assert.equal(calls[0].body.raw_payload.selectedBilled,'$100');});
+test('stale or missing scheduled offer IDs stop before any email or storage',async()=>{
+  for(const body of [{request:'ultra-promo'},{request:'ultra-promo',promoId:'_missing_'},{promoId:'_missing_'}]){
+    const result=await invoke(body);
+    assert.equal(result.statusCode,410);
+    assert.equal(result.body.error,'expired_offer');
+  }
+  assert.equal(calls.length,0);
+});

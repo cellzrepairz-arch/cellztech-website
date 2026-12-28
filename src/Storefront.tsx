@@ -8,6 +8,8 @@ import { repairIssues, displayBookingDevice, issueTranslations } from './booking
 import { deviceCatalog } from './deviceCatalog';
 import { RepairCoupon } from './RepairCoupon';
 import { useCampaign } from './useCampaign';
+import { UltraStrip, spotlight } from './UltraSpotlight';
+import { NewYearMark } from './NewYear';
 
 type Props = { lang: SiteLanguage };
 const paths = ['/repairs', '/shop?category=phones', '/ultra-mobile', '/xfinity-prepaid', '/buyback', '/shop?category=accessories'];
@@ -67,12 +69,13 @@ function Visit({lang}: Props) {
 
 export function HomePage({lang}: Props) {
   const c = shop[lang];
-  const { activation } = useCampaign();
+  const { activation, welcome, offers } = useCampaign();
   return <main className="ctShop" id="main-content">
     <section className="ctHero">
       <img className="ctStockPhoto" alt="" width="1536" height="1024" src="/iphone-stock.webp" />
+      {welcome&&<NewYearMark/>}
       <div className="ctWrap"><div className="ctLead">
-        <div className="ctOverline"><i/>{c.eyebrow}</div>
+        <div className={'ctOverline'+(welcome?' ctGreeting':'')}><i/>{welcome?spotlight[lang].greeting:c.eyebrow}</div>
         <h1>{c.first} <span>{c.second}</span></h1>
         <p>{c.intro}</p>
         <div className="ctActions">
@@ -82,6 +85,7 @@ export function HomePage({lang}: Props) {
         <a className="ctLink ctShopLink" href={localizedPath('/shop', lang)}><ShoppingBag size={18}/>{market[lang].browse} <ArrowRight size={17}/></a>
       </div></div>
     </section>
+    {!activation&&<UltraStrip lang={lang} offer={offers[0]}/>}
     <section className="ctServices ctWrap" aria-labelledby="ct-services">
       <h2 id="ct-services">{c.services}</h2>
       <div className="ctTiles">{c.links.map(([title,desc],i)=>{

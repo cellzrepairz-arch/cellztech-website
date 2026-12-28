@@ -1,5 +1,6 @@
 import { readCampaign } from './campaign-ref';
 import { useCampaign } from './useCampaign';
+import { promoDeadline, promoKey, spotlight } from './UltraSpotlight';
 import { shop } from './shop-copy';
 import { localizedPath } from './site-language';
 import React, { useMemo, useRef, useState } from 'react';
@@ -19,10 +20,15 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
   const t = siteCopy[lang]; const c = simRequestCopy[lang]; const x = extra[lang];
   const initial = useMemo(() => new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search), []);
   const oldRequest = initial.get('request') || '';
-  const {activation, renewal} = useCampaign();
+  const {activation, renewal, offers} = useCampaign();
   const [requested, setKind] = useState(initial.get('offer') || initial.get('octOffer') || (oldRequest === 'family' || oldRequest === 'august-family-plan' ? 'family' : 'help'));
-  const expiredLink = (!activation && ['holiday','25gb','family'].includes(requested)) || (!renewal && requested==='renewal');
-  const kind = expiredLink || !['holiday','25gb','family','renewal','roaming','switch'].includes(requested) ? 'help' : requested;
+  const [rejected, setRejected] = useState('');
+  const available=offers.filter(o=>promoKey(o)!==rejected);
+  const promo=available.find(o=>promoKey(o)===requested);
+  const special=promo?.copy[lang];
+  const unavailable=requested.startsWith('promo-') && !promo;
+  const expiredLink = unavailable || (!activation && ['holiday','25gb','family'].includes(requested)) || (!renewal && requested==='renewal');
+  const kind = promo ? requested : expiredLink || !['holiday','25gb','family','renewal','roaming','switch'].includes(requested) ? 'help' : requested;
   const [planId, setPlanId] = useState(initial.get('planId') || '8gb');
   const [months, setMonths] = useState(initial.get('months') || '1');
   const [familyLines, setFamilyLines] = useState(String(Math.min(4, Math.max(1, Math.trunc(Number(initial.get('lines')) || 4)))));
@@ -36,19 +42,22 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
   const oneTotal = kind === 'holiday' ? (holidayPlans.find(p => p.id === planId) || holidayPlans[0]).total : kind === '25gb' ? (monthly25Plans.find(p => p.duration === Number(months)) || monthly25Plans[0]).total : kind === 'family' ? familyTotals[Number(familyLines) - 1] : 0;
   const total = kind === 'family' ? familyTotals[Number(familyLines) - 1] : oneTotal * quantity;
   const expired = ['holiday','25gb','family'].includes(kind) ? Date.now() >= Date.parse(HOLIDAY_END) : kind === 'renewal' ? Date.now() >= Date.parse(RENEWAL_END) : false;
-  const offerOptions = [{ id: 'help', title: x.help }, { id: 'holiday', title: t.brief.holiday }, { id: '25gb', title: t.brief.monthly }, { id: 'family', title: t.brief.family }, { id: 'renewal', title: t.renewal.title }, { id: 'roaming', title: t.roam.title }, { id: 'switch', title: t.transfer.title }].filter(o => o.id==='renewal'?renewal:!['holiday','25gb','family'].includes(o.id) || activation);
+  const offerOptions = [{ id: 'help', title: x.help }, ...available.map(o=>({id:promoKey(o),title:o.copy[lang].title})), { id: 'holiday', title: t.brief.holiday }, { id: '25gb', title: t.brief.monthly }, { id: 'family', title: t.brief.family }, { id: 'renewal', title: t.renewal.title }, { id: 'roaming', title: t.roam.title }, { id: 'switch', title: t.transfer.title }].filter(o => o.id==='renewal'?renewal:!['holiday','25gb','family'].includes(o.id) || activation);
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (import.meta.env.CT_PREVIEW || sending.current || status === 'success' || expired) return;
     sending.current = true; setStatus('sending');
-    const plan = selection?.plan || x.help;
+    const plan = special?.title || selection?.plan || x.help;
     const notes = [selection?.notes, form.notes, `Website source: ${readCampaign() || 'cellztech'}; offer=${kind}; language=${lang}.`].filter(Boolean).join('\n');
     try {
       const response = await fetch('/api/sim-request', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, campaign:readCampaign(), simQuantity: String(quantity), planInterest: plan, selectedDuration: selection?.duration || '', selectedDurationKey: selection?.durationKey || '1', selectedPrice: selection?.price || '', selectedBilled: total ? `${money(total)} ${t.ui.tax}` : '', language: lang, request: selection?.request || 'ultra-general', notes })
+        body: JSON.stringify({ ...form, campaign:readCampaign(), simQuantity: String(quantity), planInterest: plan, selectedDuration: selection?.duration || '', selectedDurationKey: selection?.durationKey || '1', selectedPrice: selection?.price || '', selectedBilled: total ? `${money(total)} ${t.ui.tax}` : '', language: lang, request: promo ? 'ultra-promo' : selection?.request || 'ultra-general', promoId:promo?.id, notes })
       });
       const result = await response.json().catch(() => ({}));
+      if (promo && response.status===410) {
+        setRejected(promoKey(promo));setStatus('idle');return;
+      }
       if (!response.ok || !result.ok) throw new Error('Request not confirmed');
       setStatus('success');
       void fetch('/api/track-visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: '/event/ultra_request_saved', page: 'ultra_request_saved', language: lang }) }).catch(() => undefined);
@@ -57,7 +66,7 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
   if (status === 'success') return <main className="oct-page" id="main-content"><section className="oct-section"><div className="oct-container oct-inquiry-success" role="status"><CheckCircle2 size={40}/><h1>{x.sent}</h1><p>{x.next}</p><a className="oct-button" href={localizedPath('/ultra-mobile',lang)}>{t.ui.compare}<ArrowRight size={18}/></a><a className="oct-call-inline" href="tel:7734137489"><Phone size={16}/>773-413-7489</a></div></section></main>;
   return <main className="oct-page" id="main-content"><section className="oct-section oct-inquiry"><div className="oct-container">
     <span className="oct-eyebrow">ULTRA MOBILE · CELLZTECH</span><h1>{x.title}</h1><p className="oct-lede">{x.intro}</p>
-    {expiredLink && <p className="oct-notice" role="status">{shop[lang].closedOffer}</p>}
+    {expiredLink && <p className="oct-notice" role="status">{unavailable?spotlight[lang].unavailable:shop[lang].closedOffer}</p>}
     {oldRequest.includes('august') && oldRequest !== 'august-family-plan' && <p className="oct-notice">{x.legacy}</p>}
     <form className="oct-inquiry-grid" onSubmit={submit}>
       <section className="oct-inquiry-options" aria-labelledby="oct-request-title"><h2 id="oct-request-title">{x.current}</h2>
@@ -66,6 +75,10 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
         {kind === '25gb' && <label>{t.monthly.duration}<select value={months} onChange={e => setMonths(e.target.value)}>{monthly25Plans.map(p => <option key={p.duration} value={p.duration}>{periodLabel(p.duration,lang)} — {money(p.total)}</option>)}</select></label>}
         {kind === 'family' && <label>{x.cards}<select value={familyLines} onChange={e => setFamilyLines(e.target.value)}>{[1,2,3,4].map(n => <option key={n} value={n}>{n} - {money(familyTotals[n-1])}{t.ui.perMonth}</option>)}</select></label>}
         {kind !== 'family' && oneTotal > 0 && <label>{x.cards}<select value={form.simQuantity} onChange={e => update('simQuantity',e.target.value)}>{[1,2,3,4,5].map(n => <option key={n}>{n}</option>)}</select></label>}
+        {special && promo && <div className="oct-selected-offer">
+          <strong>{special.title}</strong><p>{special.details}</p>
+          <small>{promoDeadline(promo,lang)}</small><p>{special.terms}</p>
+        </div>}
         {selection && <div className="oct-selected-offer"><strong>{selection.plan}</strong><p>{selection.duration} {selection.price}</p>{total > 0 && <><small>{x.total}</small><b>{money(total)}</b><small>{kind === 'family' ? t.family.priceFor : t.ui.upfront} · {t.ui.tax}</small></>}<p>{selection.notes}</p></div>}
         {kind === '25gb' && <p className="oct-fine-print">{t.monthly.rule}</p>}
         <a className="oct-text-link" href={localizedPath('/ultra-mobile',lang)}>{t.ui.compare}<ArrowRight size={17}/></a>
