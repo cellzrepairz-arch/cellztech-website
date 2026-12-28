@@ -29,3 +29,7 @@ The following stock photographs are used under the [Unsplash License](https://un
 - USB-C — [Maxence Pira](https://unsplash.com/photos/a-close-up-of-a-white-cable-on-a-white-surface-OJJhibC7cEM)
 - Screen detail — [Jaime Marrero](https://unsplash.com/photos/a-cell-phone-sitting-on-top-of-a-table-next-to-a-charger-k5c-DFHdOoQ)
 - Handheld phone — [@hkmsaharan](https://unsplash.com/photos/a-person-holding-a-cell-phone-in-their-hand-JBOhl93-6yY)
+
+## Xfinity Prepaid equipment
+
+- `public/xfinity-prepaid-modem-kit.png` is Xfinity’s [XB6 product photograph](https://secure.xfinity.com/anon.comcastonline2/support/help/faqs/wireless_gateway/HOW5220_09262018_01.png), used unchanged. [Xfinity’s gateway comparison](https://www.xfinity.com/support/articles/broadband-gateways-userguides) lists dual-band Wi-Fi 5 and two Gigabit Ethernet ports for the XB6. The store identified its incoming model as XB6-A.

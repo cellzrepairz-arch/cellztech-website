@@ -2222,16 +2222,18 @@ function localizeBilled(value: string, lang: LanguageKey) {
 }
 
 
+const xfinityGatewayPhoto = '/xfinity-prepaid-modem-kit.png?v=xb6-a';
+
 const xfinityPageContent = {
   en: {
     heroEyebrow: 'Prepaid home internet at CellzTech',
     heroTitleTop: 'Live online for less.',
     heroTitleHighlight: '200 Mbps for $45/mo.',
-    heroText: 'Fast prepaid home internet with unlimited data, no annual contract, no credit check, and a free gateway/modem available in-store with your first 30-day purchase.',
+    heroText: 'Unlimited home internet with no annual contract or credit check. Pick up the XB6-A gateway at CellzTech at no extra cost with your first 30-day purchase.',
     call: 'Call 773-413-7489',
     visit: 'Visit CellzTech',
-    heroImageAlt: 'Xfinity Prepaid Internet modem kit box',
-    heroImageCaption: 'Actual modem kit style',
+    heroImageAlt: 'Xfinity XB6-A Wi-Fi gateway in dark gray',
+    heroImageCaption: 'Modem and Wi-Fi router',
     chooseSpeed: 'Choose your speed',
     availableNow: 'Available in store now',
     availableIntro: 'CellzTech currently carries the 200 Mbps NOW Internet by Xfinity prepaid option.',
@@ -2242,17 +2244,17 @@ const xfinityPageContent = {
     featuredBadge: 'Available at CellzTech',
     askNow: 'Ask in store / call now',
     pricingLink: 'Pricing & other info',
-    planBullets: ['Unlimited internet included', 'Free gateway/modem with first 30-day purchase', 'Works with smart TVs, phones, tablets, laptops, and more', 'No annual contract and no credit check'],
+    planBullets: ['Unlimited internet included', 'XB6-A gateway included with your first 30-day purchase', 'Works with smart TVs, phones, tablets, laptops, and more', 'No annual contract and no credit check'],
     localHelp: 'Local prepaid internet help',
     storeTitle: 'Walk in, pick up the modem, and get simple help before you buy.',
     storeText: 'The $45 plan is a strong option for apartments, families, students, streaming, school work, smart TVs, phones, tablets, and everyday home use. Many customers like it because it is prepaid, simple, and fast enough for multiple devices at home.',
     deviceCloud: ['Smart TVs', 'iPhones', 'Samsung phones', 'Tablets', 'Laptops', 'Streaming', 'School work', 'Apartments'],
-    productCardTitle: 'In-store modem kit',
-    productCardText: 'This is the Xfinity Prepaid Internet modem kit style customers can expect in-store. The modem itself is black and the gateway is included with the first 30-day purchase.',
+    productCardTitle: 'Xfinity XB6-A gateway',
+    productCardText: 'The XB6-A combines a modem and a dual-band Wi-Fi 5 router. Two Ethernet ports let you connect devices like a computer or TV by cable.',
     step1Title: 'Pick up in store',
-    step1Text: 'Ask CellzTech about the available 200 Mbps prepaid internet kit and modem availability.',
+    step1Text: 'Call CellzTech to confirm XB6-A availability before you visit.',
     step2Title: 'Set up at home',
-    step2Text: 'Self-install the gateway and connect your devices to your Wi-Fi network.',
+    step2Text: 'Install the XB6-A at home, activate your service and connect your devices to Wi-Fi.',
     step3Title: 'Future shipping',
     step3Text: 'Later, customers will be able to request modem ordering and shipping directly from the site.',
     factsLabel: 'Broadband Facts',
@@ -2265,7 +2267,7 @@ const xfinityPageContent = {
       ['Typical upload', '24 Mbps'],
       ['Typical latency', '21 ms'],
       ['Data included', 'Unlimited'],
-      ['Gateway', 'Included with first 30-day purchase'],
+      ['XB6-A gateway', 'Included with first 30-day purchase'],
       ['Contract', 'No annual term contract']
     ],
     factsFinePrint: 'This summary is based on the plan details provided for the NOW by Xfinity 200 Mbps prepaid internet option. Price, availability, equipment, and terms are subject to change and should be confirmed before purchase.',
@@ -2280,18 +2282,18 @@ const xfinityPageContent = {
     ],
     ctaLabel: 'Available at CellzTech',
     ctaTitle: 'Need prepaid home internet?',
-    ctaText: 'Call or stop by the store to ask about the $45 NOW Internet 200 Mbps prepaid plan and free gateway/modem availability.',
+    ctaText: 'Call or visit CellzTech to ask about the $45 NOW Internet 200 Mbps plan and check XB6-A availability.',
     storeInfo: 'Store info'
   },
   pl: {
     heroEyebrow: 'Internet domowy prepaid w CellzTech',
     heroTitleTop: 'Bądź online taniej.',
     heroTitleHighlight: '200 Mbps za $45/mies.',
-    heroText: 'Szybki internet domowy prepaid z nielimitowanymi danymi, bez rocznej umowy, bez sprawdzania kredytu i z darmowym gateway/modemem dostępnym w sklepie przy pierwszym zakupie 30 dni.',
+    heroText: 'Internet domowy bez limitu danych, rocznej umowy i sprawdzania historii kredytowej. Przy zakupie pierwszych 30 dni usługi odbierzesz modem XB6-A w CellzTech bez dopłaty.',
     call: 'Zadzwoń 773-413-7489',
     visit: 'Odwiedź CellzTech',
-    heroImageAlt: 'Pudełko zestawu modemowego Xfinity Prepaid Internet',
-    heroImageCaption: 'Rzeczywisty wygląd zestawu',
+    heroImageAlt: 'Ciemnoszary modem Xfinity XB6-A z routerem Wi-Fi',
+    heroImageCaption: 'Modem i router Wi-Fi',
     chooseSpeed: 'Wybierz prędkość',
     availableNow: 'Dostępne teraz w sklepie',
     availableIntro: 'CellzTech oferuje obecnie prepaid NOW Internet by Xfinity 200 Mbps.',
@@ -2302,17 +2304,17 @@ const xfinityPageContent = {
     featuredBadge: 'Dostępne w CellzTech',
     askNow: 'Zapytaj w sklepie / zadzwoń teraz',
     pricingLink: 'Cennik i inne informacje',
-    planBullets: ['Internet bez limitu w cenie', 'Darmowy gateway/modem przy pierwszym zakupie 30 dni', 'Działa ze Smart TV, telefonami, tabletami, laptopami i innymi urządzeniami', 'Bez rocznej umowy i bez sprawdzania kredytu'],
+    planBullets: ['Internet bez limitu w cenie', 'Modem XB6-A w cenie pierwszych 30 dni usługi', 'Działa ze Smart TV, telefonami, tabletami, laptopami i innymi urządzeniami', 'Bez rocznej umowy i bez sprawdzania kredytu'],
     localHelp: 'Lokalna pomoc z internetem prepaid',
     storeTitle: 'Wejdź do sklepu, odbierz modem i uzyskaj prostą pomoc przed zakupem.',
     storeText: 'Plan za $45 to bardzo dobra opcja do mieszkań, rodzin, studentów, streamingu, nauki, Smart TV, telefonów, tabletów i codziennego użytku domowego. Klienci lubią go, bo jest prepaid, prosty i wystarczająco szybki dla wielu urządzeń w domu.',
     deviceCloud: ['Smart TV', 'iPhone’y', 'Telefony Samsung', 'Tablety', 'Laptopy', 'Streaming', 'Nauka', 'Mieszkania'],
-    productCardTitle: 'Zestaw modemowy w sklepie',
-    productCardText: 'To jest styl zestawu Xfinity Prepaid Internet, którego klienci mogą oczekiwać w sklepie. Sam modem jest czarny, a gateway jest wliczony przy pierwszym zakupie 30 dni.',
+    productCardTitle: 'Modem Xfinity XB6-A',
+    productCardText: 'XB6-A łączy modem i dwupasmowy router Wi-Fi 5 w jednym urządzeniu. Dwa porty Ethernet pozwalają podłączyć kablem np. komputer i telewizor.',
     step1Title: 'Odbierz w sklepie',
-    step1Text: 'Zapytaj w CellzTech o dostępny zestaw prepaid 200 Mbps i dostępność modemu.',
+    step1Text: 'Przed wizytą zadzwoń do CellzTech i sprawdź, czy mamy modem XB6-A.',
     step2Title: 'Skonfiguruj w domu',
-    step2Text: 'Samodzielnie zainstaluj gateway i połącz swoje urządzenia z siecią Wi‑Fi.',
+    step2Text: 'Zainstaluj modem XB6-A w domu, aktywuj usługę i połącz urządzenia z siecią Wi-Fi.',
     step3Title: 'Wysyłka w przyszłości',
     step3Text: 'W przyszłości klienci będą mogli zamawiać modem i wysyłkę bezpośrednio ze strony.',
     factsLabel: 'Fakty o usłudze',
@@ -2325,27 +2327,27 @@ const xfinityPageContent = {
       ['Typowe wysyłanie', '24 Mbps'],
       ['Typowe opóźnienie', '21 ms'],
       ['Dane w cenie', 'Bez limitu'],
-      ['Gateway', 'Wliczony przy pierwszym zakupie 30 dni'],
+      ['Modem XB6-A', 'W cenie pierwszych 30 dni usługi'],
       ['Umowa', 'Bez rocznej umowy']
     ],
     factsFinePrint: 'To podsumowanie opiera się na podanych szczegółach planu NOW by Xfinity 200 Mbps prepaid internet. Cena, dostępność, sprzęt i warunki mogą się zmienić i powinny zostać potwierdzone przed zakupem.',
     finePrintLabel: 'Cennik i inne informacje',
     finePrintTitle: 'Ważne szczegóły przed zakupem',
-    finePrintItems: ['Obowiązują ograniczenia, a usługa nie jest dostępna we wszystkich lokalizacjach.', 'Usługa ograniczona do NOW Internet z prędkościami do 200 Mbps pobierania / 20 Mbps wysyłania. Rzeczywiste prędkości są różne i nie są gwarantowane.', 'Wymaga samodzielnej instalacji i aktywacji odnowionego gatewaya.', 'Płatności są dokonywane online kartą kredytową, debetową lub prepaid. Wymagany autopay i paperless billing.', 'Podatki są wliczone, dane są bez limitu, a opłata za dodatkowe dane w podanych szczegółach planu wynosi $0.'],
+    finePrintItems: ['Obowiązują ograniczenia, a usługa nie jest dostępna we wszystkich lokalizacjach.', 'Usługa ograniczona do NOW Internet z prędkościami do 200 Mbps pobierania / 20 Mbps wysyłania. Rzeczywiste prędkości są różne i nie są gwarantowane.', 'Wymaga samodzielnej instalacji i aktywacji odnowionego modemu.', 'Płatności są dokonywane online kartą kredytową, debetową lub prepaid. Wymagany autopay i paperless billing.', 'Podatki są wliczone, dane są bez limitu, a opłata za dodatkowe dane w podanych szczegółach planu wynosi $0.'],
     ctaLabel: 'Dostępne w CellzTech',
     ctaTitle: 'Potrzebujesz domowego internetu prepaid?',
-    ctaText: 'Zadzwoń lub odwiedź sklep, aby zapytać o plan NOW Internet 200 Mbps za $45 i dostępność darmowego gateway/modemu.',
+    ctaText: 'Zadzwoń lub odwiedź CellzTech, aby zapytać o plan NOW Internet 200 Mbps za $45 i dostępność modemu XB6-A.',
     storeInfo: 'Informacje o sklepie'
   },
   es: {
     heroEyebrow: 'Internet residencial prepago en CellzTech',
     heroTitleTop: 'Conéctate por menos.',
     heroTitleHighlight: '200 Mbps por $45/mes.',
-    heroText: 'Internet residencial prepago rápido con datos ilimitados, sin contrato anual, sin revisión de crédito y con gateway/módem gratis disponible en tienda con tu primera compra de 30 días.',
+    heroText: 'Internet en casa con datos ilimitados, sin contrato anual ni revisión de crédito. Al pagar los primeros 30 días, recoge el módem XB6-A en CellzTech sin costo adicional.',
     call: 'Llama al 773-413-7489',
     visit: 'Visita CellzTech',
-    heroImageAlt: 'Caja del kit de módem Xfinity Prepaid Internet',
-    heroImageCaption: 'Estilo real del kit de módem',
+    heroImageAlt: 'Módem Xfinity XB6-A de color gris oscuro con router Wi-Fi',
+    heroImageCaption: 'Módem y router Wi-Fi',
     chooseSpeed: 'Elige tu velocidad',
     availableNow: 'Disponible ahora en tienda',
     availableIntro: 'CellzTech actualmente ofrece la opción prepaga NOW Internet by Xfinity de 200 Mbps.',
@@ -2356,17 +2358,17 @@ const xfinityPageContent = {
     featuredBadge: 'Disponible en CellzTech',
     askNow: 'Pregunta en tienda / llama ahora',
     pricingLink: 'Precio y otra información',
-    planBullets: ['Internet ilimitado incluido', 'Gateway/módem gratis con la primera compra de 30 días', 'Funciona con Smart TVs, teléfonos, tabletas, laptops y más', 'Sin contrato anual y sin revisión de crédito'],
+    planBullets: ['Internet ilimitado incluido', 'Módem XB6-A incluido al pagar los primeros 30 días', 'Funciona con Smart TVs, teléfonos, tabletas, laptops y más', 'Sin contrato anual y sin revisión de crédito'],
     localHelp: 'Ayuda local con internet prepago',
     storeTitle: 'Entra a la tienda, recoge el módem y recibe ayuda sencilla antes de comprar.',
     storeText: 'El plan de $45 es una buena opción para apartamentos, familias, estudiantes, streaming, tareas escolares, Smart TVs, teléfonos, tabletas y uso diario en casa. A muchos clientes les gusta porque es prepago, simple y lo suficientemente rápido para varios dispositivos en casa.',
     deviceCloud: ['Smart TVs', 'iPhones', 'Teléfonos Samsung', 'Tabletas', 'Laptops', 'Streaming', 'Tareas escolares', 'Apartamentos'],
-    productCardTitle: 'Kit de módem en tienda',
-    productCardText: 'Este es el estilo del kit Xfinity Prepaid Internet que los clientes pueden esperar en tienda. El módem es negro y el gateway está incluido con la primera compra de 30 días.',
+    productCardTitle: 'Módem Xfinity XB6-A',
+    productCardText: 'El XB6-A combina un módem y un router Wi-Fi 5 de doble banda. Sus dos puertos Ethernet permiten conectar por cable una computadora o un televisor.',
     step1Title: 'Recógelo en tienda',
-    step1Text: 'Pregunta en CellzTech por el kit de internet prepago de 200 Mbps y la disponibilidad del módem.',
+    step1Text: 'Llama a CellzTech antes de venir para confirmar que tenemos el XB6-A.',
     step2Title: 'Instálalo en casa',
-    step2Text: 'Instala el gateway por tu cuenta y conecta tus dispositivos a tu red Wi‑Fi.',
+    step2Text: 'Instala el XB6-A en casa, activa el servicio y conecta tus dispositivos a la red Wi-Fi.',
     step3Title: 'Envíos en el futuro',
     step3Text: 'Más adelante, los clientes podrán pedir el módem y el envío directamente desde el sitio.',
     factsLabel: 'Datos de banda ancha',
@@ -2379,27 +2381,27 @@ const xfinityPageContent = {
       ['Carga típica', '24 Mbps'],
       ['Latencia típica', '21 ms'],
       ['Datos incluidos', 'Ilimitados'],
-      ['Gateway', 'Incluido con la primera compra de 30 días'],
+      ['Módem XB6-A', 'Incluido al pagar los primeros 30 días'],
       ['Contrato', 'Sin contrato anual']
     ],
     factsFinePrint: 'Este resumen se basa en los detalles proporcionados para la opción prepaga NOW by Xfinity Internet de 200 Mbps. El precio, la disponibilidad, el equipo y las condiciones pueden cambiar y deben confirmarse antes de comprar.',
     finePrintLabel: 'Precio y otra información',
     finePrintTitle: 'Detalles importantes antes de comprar',
-    finePrintItems: ['Aplican restricciones y el servicio no está disponible en todas las áreas.', 'Limitado al servicio NOW Internet con velocidades de hasta 200 Mbps de descarga / 20 Mbps de carga. Las velocidades reales varían y no están garantizadas.', 'Requiere auto instalación y activación de un gateway reacondicionado.', 'Los pagos se hacen en línea con tarjeta de crédito, débito o prepago. Se requiere autopay y facturación sin papel.', 'Los impuestos están incluidos, los datos son ilimitados y el cargo por uso adicional de datos aparece como $0 en los detalles del plan proporcionados.'],
+    finePrintItems: ['Aplican restricciones y el servicio no está disponible en todas las áreas.', 'Limitado al servicio NOW Internet con velocidades de hasta 200 Mbps de descarga / 20 Mbps de carga. Las velocidades reales varían y no están garantizadas.', 'Requiere auto instalación y activación de un módem reacondicionado.', 'Los pagos se hacen en línea con tarjeta de crédito, débito o prepago. Se requiere autopay y facturación sin papel.', 'Los impuestos están incluidos, los datos son ilimitados y el cargo por uso adicional de datos aparece como $0 en los detalles del plan proporcionados.'],
     ctaLabel: 'Disponible en CellzTech',
     ctaTitle: '¿Necesitas internet residencial prepago?',
-    ctaText: 'Llama o visita la tienda para preguntar por el plan prepago NOW Internet 200 Mbps de $45 y la disponibilidad del gateway/módem gratis.',
+    ctaText: 'Llama o visita CellzTech para preguntar por el plan NOW Internet de 200 Mbps por $45 y la disponibilidad del XB6-A.',
     storeInfo: 'Información de la tienda'
   },
   uk: {
     heroEyebrow: 'Домашній prepaid-інтернет у CellzTech',
     heroTitleTop: 'Будьте онлайн дешевше.',
     heroTitleHighlight: '200 Mbps за $45/міс.',
-    heroText: 'Швидкий prepaid-інтернет для дому з безлімітними даними, без річного контракту, без перевірки кредиту та з безкоштовним gateway/модемом у магазині при першій 30-денній покупці.',
+    heroText: 'Домашній інтернет без обмежень трафіку, річного контракту та перевірки кредитної історії. Оплатіть перші 30 днів і отримайте модем XB6-A у CellzTech без доплати.',
     call: 'Подзвонити 773-413-7489',
     visit: 'Відвідати CellzTech',
-    heroImageAlt: 'Коробка комплекту модема Xfinity Prepaid Internet',
-    heroImageCaption: 'Реальний вигляд комплекту',
+    heroImageAlt: 'Темно-сірий модем Xfinity XB6-A з Wi-Fi-роутером',
+    heroImageCaption: 'Модем і Wi-Fi-роутер',
     chooseSpeed: 'Оберіть швидкість',
     availableNow: 'Зараз доступно в магазині',
     availableIntro: 'CellzTech зараз пропонує prepaid-опцію NOW Internet by Xfinity 200 Mbps.',
@@ -2410,17 +2412,17 @@ const xfinityPageContent = {
     featuredBadge: 'Доступно в CellzTech',
     askNow: 'Запитайте в магазині / подзвоніть зараз',
     pricingLink: 'Ціни та інша інформація',
-    planBullets: ['Безлімітний інтернет включено', 'Безкоштовний gateway/модем із першою 30-денною покупкою', 'Працює зі Smart TV, телефонами, планшетами, ноутбуками та іншими пристроями', 'Без річного контракту і без кредитної перевірки'],
+    planBullets: ['Безлімітний інтернет включено', 'Модем XB6-A входить у вартість перших 30 днів послуги', 'Працює зі Smart TV, телефонами, планшетами, ноутбуками та іншими пристроями', 'Без річного контракту і без кредитної перевірки'],
     localHelp: 'Локальна допомога з prepaid-інтернетом',
     storeTitle: 'Зайдіть у магазин, заберіть модем і отримайте просту допомогу перед покупкою.',
     storeText: 'План за $45 — це хороший варіант для квартир, сімей, студентів, стримінгу, навчання, Smart TV, телефонів, планшетів і щоденного домашнього використання. Багатьом клієнтам він подобається, бо це prepaid, просто і достатньо швидко для кількох пристроїв удома.',
     deviceCloud: ['Smart TV', 'iPhone', 'Телефони Samsung', 'Планшети', 'Ноутбуки', 'Стримінг', 'Навчання', 'Квартири'],
-    productCardTitle: 'Комплект модема в магазині',
-    productCardText: 'Це стиль комплекту Xfinity Prepaid Internet, який клієнти можуть очікувати в магазині. Сам модем чорний, а gateway включений при першій 30-денній покупці.',
+    productCardTitle: 'Модем Xfinity XB6-A',
+    productCardText: 'XB6-A поєднує модем і дводіапазонний роутер Wi-Fi 5. До двох портів Ethernet можна під’єднати кабелем, наприклад, комп’ютер і телевізор.',
     step1Title: 'Заберіть у магазині',
-    step1Text: 'Запитайте в CellzTech про доступний prepaid-комплект 200 Mbps і наявність модема.',
+    step1Text: 'Перед візитом зателефонуйте до CellzTech і уточніть, чи є в наявності XB6-A.',
     step2Title: 'Налаштуйте вдома',
-    step2Text: 'Самостійно встановіть gateway і підключіть свої пристрої до мережі Wi‑Fi.',
+    step2Text: 'Встановіть модем XB6-A вдома, активуйте послугу та під’єднайте пристрої до мережі Wi-Fi.',
     step3Title: 'Доставка в майбутньому',
     step3Text: 'Пізніше клієнти зможуть замовляти модем і доставку безпосередньо з сайту.',
     factsLabel: 'Факти про інтернет',
@@ -2433,16 +2435,16 @@ const xfinityPageContent = {
       ['Типове відвантаження', '24 Mbps'],
       ['Типова затримка', '21 мс'],
       ['Дані в плані', 'Безлімітні'],
-      ['Gateway', 'Включено з першою 30-денною покупкою'],
+      ['Модем XB6-A', 'Входить у вартість перших 30 днів послуги'],
       ['Контракт', 'Без річного контракту']
     ],
     factsFinePrint: 'Це резюме базується на наданих деталях prepaid-варіанту NOW by Xfinity Internet 200 Mbps. Ціна, доступність, обладнання та умови можуть змінюватися і мають бути підтверджені перед покупкою.',
     finePrintLabel: 'Ціни та інша інформація',
     finePrintTitle: 'Важливі деталі перед покупкою',
-    finePrintItems: ['Діють обмеження, і послуга доступна не в усіх районах.', 'Обмежено послугою NOW Internet зі швидкістю до 200 Mbps завантаження / 20 Mbps відвантаження. Фактичні швидкості відрізняються і не гарантуються.', 'Потрібна самостійна установка та активація відновленого gateway.', 'Оплати здійснюються онлайн кредитною, дебетовою або prepaid-карткою. Потрібні autopay і paperless billing.', 'Податки включені, дані безлімітні, а плата за додаткове використання даних у наданих деталях плану вказана як $0.'],
+    finePrintItems: ['Діють обмеження, і послуга доступна не в усіх районах.', 'Обмежено послугою NOW Internet зі швидкістю до 200 Mbps завантаження / 20 Mbps відвантаження. Фактичні швидкості відрізняються і не гарантуються.', 'Потрібна самостійна установка та активація відновленого модема.', 'Оплати здійснюються онлайн кредитною, дебетовою або prepaid-карткою. Потрібні autopay і paperless billing.', 'Податки включені, дані безлімітні, а плата за додаткове використання даних у наданих деталях плану вказана як $0.'],
     ctaLabel: 'Доступно в CellzTech',
     ctaTitle: 'Потрібен домашній prepaid-інтернет?',
-    ctaText: 'Подзвоніть або завітайте до магазину, щоб дізнатися про prepaid-план NOW Internet 200 Mbps за $45 і наявність безкоштовного gateway/модема.',
+    ctaText: 'Зателефонуйте або завітайте до CellzTech, щоб дізнатися про тариф NOW Internet 200 Mbps за $45 і наявність модема XB6-A.',
     storeInfo: 'Інформація про магазин'
   }
 } satisfies Record<LanguageKey, {
@@ -2495,7 +2497,7 @@ function XfinityPrepaidPage({ lang }: { lang: LanguageKey }) {
   const copy = xfinityPageContent[lang];
 
   return (
-    <main className="xfinityPage">
+    <main id="main-content" className="xfinityPage">
       <section className="xfinityNowHero">
         <div className="wrap">
           <div className="xfinityNowHeroPanel">
@@ -2511,10 +2513,10 @@ function XfinityPrepaidPage({ lang }: { lang: LanguageKey }) {
                 </div>
               </div>
               <div className="xfinityHeroVisual">
-                <div className="xfinityProductCard">
-                  <span className="xfinityProductTag">{copy.heroImageCaption}</span>
-                  <img src="/xfinity-prepaid-modem-kit.png" alt={copy.heroImageAlt} />
-                </div>
+                <figure className="xfinityProductCard">
+                  <img src={xfinityGatewayPhoto} width={186} height={250} alt={copy.heroImageAlt} />
+                  <figcaption><strong>XB6-A</strong>{copy.heroImageCaption}</figcaption>
+                </figure>
               </div>
             </div>
           </div>
@@ -2568,10 +2570,12 @@ function XfinityPrepaidPage({ lang }: { lang: LanguageKey }) {
           <div className="xfinityStepCards refinedSteps">
             <article className="xfinityModemFeatureCard">
               <div className="xfinityModemImageWrap">
-                <img src="/xfinity-prepaid-modem-kit.png" alt={copy.heroImageAlt} />
+                <img src={xfinityGatewayPhoto} width={186} height={250} loading="lazy" alt="" />
               </div>
-              <h3>{copy.productCardTitle}</h3>
-              <p>{copy.productCardText}</p>
+              <div>
+                <h3>{copy.productCardTitle}</h3>
+                <p>{copy.productCardText}</p>
+              </div>
             </article>
             <article><Store size={25} /><h3>{copy.step1Title}</h3><p>{copy.step1Text}</p></article>
             <article><Wifi size={25} /><h3>{copy.step2Title}</h3><p>{copy.step2Text}</p></article>
