@@ -20,7 +20,7 @@ const en = {
     { q: 'Can I combine these offers?', a: 'The holiday and 25GB promotions cannot be combined with other customer offers. Family and renewal offers have their own eligibility rules. We will confirm the right option before activation.' },
     { q: 'How do I arrange a phone repair?', a: 'Use Request a repair to select your device, issue and preferred drop-off time. We contact you to confirm price, parts and timing. Lifetime warranty is available on select repairs; exact coverage is listed on your receipt.' }
   ],
-  seo: { homeTitle: 'Phone Repair Chicago & Ultra Mobile | CellzTech', homeDescription: 'iPhone and Samsung repair in Chicago. Compare December Ultra Mobile offers, buy unlocked phones and get local help at Cellz Repairz, 3412 N Harlem Ave.', ultraTitle: 'Ultra Mobile Chicago: December Holiday Offers | CellzTech', ultraDescription: 'Compare Ultra Mobile holiday plans from $102 upfront for 12 months, 25GB plans and 4 lines for $100. Local activation and number-transfer help in Chicago.' }
+  seo: { homeTitle: 'Phone, Tablet & Computer Repair in Chicago | CellzTech', homeDescription: 'Visit Cellz Repairz on N Harlem Ave for phone, tablet and computer repairs, unlocked phones, Ultra Mobile and Xfinity Prepaid.', ultraTitle: 'Ultra Mobile in Chicago | CellzTech', ultraDescription: 'Compare prepaid plans, transfer your phone number or ask about Ultra Mobile SIM and eSIM setup in Chicago.' }
 };
 
 const pl: typeof en = {
@@ -43,7 +43,7 @@ const pl: typeof en = {
     { q: 'Czy mogę łączyć promocje?', a: 'Promocji świątecznej i planu 25GB nie można łączyć z innymi ofertami dla klientów. Oferta rodzinna i odnowienia mają osobne warunki. Potwierdzimy odpowiednią opcję przed aktywacją.' },
     { q: 'Jak zgłosić telefon do naprawy?', a: 'Wybierz Zgłoś naprawę, wskaż model, problem i preferowaną godzinę przyjęcia. Potwierdzimy cenę, części i termin. Dożywotnia gwarancja jest dostępna na wybrane naprawy; szczegóły są na paragonie.' }
   ],
-  seo: { homeTitle: 'Naprawa telefonów w Chicago i Ultra Mobile | CellzTech', homeDescription: 'Naprawa iPhone i Samsung w Chicago. Grudniowe oferty Ultra Mobile, telefony bez blokady i lokalna pomoc w Cellz Repairz, 3412 N Harlem Ave.', ultraTitle: 'Ultra Mobile Chicago: oferty świąteczne | CellzTech', ultraDescription: 'Plany Ultra od $102 z góry za 12 miesięcy, oferty 25GB i 4 linie za $100. Aktywacja i pomoc z przeniesieniem numeru w Chicago.' }
+  seo: { homeTitle: 'Naprawa telefonów, tabletów i komputerów w Chicago | CellzTech', homeDescription: 'Cellz Repairz na N Harlem Ave w Chicago. Serwis telefonów i komputerów, odblokowane telefony, Ultra Mobile i Xfinity Prepaid.', ultraTitle: 'Ultra Mobile w Chicago | CellzTech', ultraDescription: 'Porównaj plany prepaid, przenieś numer i zapytaj o konfigurację SIM lub eSIM w Chicago.' }
 };
 
 const es: typeof en = {
@@ -66,7 +66,7 @@ const es: typeof en = {
     { q: '¿Puedo combinar las ofertas?', a: 'Las promociones de temporada y de 25GB no se combinan con otras ofertas. Los planes familiares y de renovación tienen sus propios requisitos. Confirmaremos la opción correcta antes de activar.' },
     { q: '¿Cómo solicito una reparación?', a: 'Usa Solicitar reparación para indicar el dispositivo, problema y hora preferida. Te contactamos para confirmar precio, piezas y tiempo. Hay garantía de por vida en reparaciones selectas; la cobertura exacta está en el recibo.' }
   ],
-  seo: { homeTitle: 'Reparación de teléfonos en Chicago y Ultra Mobile | CellzTech', homeDescription: 'Reparación de iPhone y Samsung en Chicago. Ofertas Ultra Mobile de diciembre, teléfonos desbloqueados y ayuda local en Cellz Repairz, 3412 N Harlem Ave.', ultraTitle: 'Ultra Mobile Chicago: ofertas navideñas | CellzTech', ultraDescription: 'Planes Ultra desde $102 por 12 meses prepagados, planes de 25GB y 4 líneas por $100. Activación y transferencia de número en Chicago.' }
+  seo: { homeTitle: 'Reparación de celulares, tabletas y computadoras en Chicago | CellzTech', homeDescription: 'Visita Cellz Repairz en N Harlem Ave para reparaciones, celulares desbloqueados, Ultra Mobile y Xfinity Prepaid.', ultraTitle: 'Ultra Mobile en Chicago | CellzTech', ultraDescription: 'Compara planes prepagados, transfiere tu número y pregunta por la configuración de SIM o eSIM en Chicago.' }
 };
 
 const uk: typeof en = {
@@ -89,7 +89,7 @@ const uk: typeof en = {
     { q: 'Чи можна поєднувати пропозиції?', a: 'Святкова пропозиція та план 25GB не поєднуються з іншими акціями. Сімейні плани та поновлення мають окремі умови. Підтвердимо правильний варіант перед активацією.' },
     { q: 'Як подати заявку на ремонт?', a: 'Виберіть Подати заявку на ремонт, вкажіть пристрій, проблему й бажаний час. Ми зв’яжемося для підтвердження ціни, запчастин і термінів. Довічна гарантія діє на окремі ремонти; точні умови зазначені в чеку.' }
   ],
-  seo: { homeTitle: 'Ремонт телефонів у Чикаго та Ultra Mobile | CellzTech', homeDescription: 'Ремонт iPhone і Samsung у Чикаго. Грудневі пропозиції Ultra Mobile, розблоковані телефони й місцева допомога в Cellz Repairz, 3412 N Harlem Ave.', ultraTitle: 'Ultra Mobile у Чикаго: святкові пропозиції | CellzTech', ultraDescription: 'Плани Ultra від $102 наперед за 12 місяців, плани 25GB і 4 лінії за $100. Активація та допомога з перенесенням номера в Чикаго.' }
+  seo: { homeTitle: 'Ремонт телефонів, планшетів і комп’ютерів у Чикаго | CellzTech', homeDescription: 'Cellz Repairz на N Harlem Ave у Чикаго. Ремонт техніки, розблоковані телефони, Ultra Mobile та Xfinity Prepaid.', ultraTitle: 'Ultra Mobile у Чикаго | CellzTech', ultraDescription: 'Порівняйте передплачені тарифи, перенесіть номер і дізнайтеся про налаштування SIM або eSIM у Чикаго.' }
 };
 
 export const siteCopy: Record<SiteLanguage, typeof en> = { en, pl, es, uk };

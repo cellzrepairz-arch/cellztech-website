@@ -17,3 +17,11 @@ Ultra Mobile, T-Mobile and product marks belong to their respective owners. The 
 
 ## November 2026 additions
 The three official Ultra Mobile social graphics in `public/november/` were supplied by the site owner in the November Drive-download ZIP. They are retained as customer-facing artwork, not dealer explainers. Existing licensed phone imagery remains unchanged. The November Open Graph card is an original CellzTech layout using that existing phone image. No Apple logos or Apple endorsement claims were added.
+
+## 2027 homepage
+
+- Homepage and sharing image, blue iPhone 13 — [Ash-Lab](https://unsplash.com/photos/a-close-up-of-an-iphone-on-a-table-Mi5tb_R1zzw) under the [Unsplash License](https://unsplash.com/license).
+
+## Xfinity Prepaid equipment
+
+- `public/xfinity-prepaid-modem-kit.png` is Xfinity’s [XB6 product photograph](https://secure.xfinity.com/anon.comcastonline2/support/help/faqs/wireless_gateway/HOW5220_09262018_01.png), used unchanged. [Xfinity’s gateway comparison](https://www.xfinity.com/support/articles/broadband-gateways-userguides) lists dual-band Wi-Fi 5 and two Gigabit Ethernet ports for the XB6. The store identified its incoming model as XB6-A.

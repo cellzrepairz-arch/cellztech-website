@@ -1,0 +1,175 @@
+/* CellzTech storefront */
+.ctShop,.ctBar,.ctFinder,.ctVisit,.ctServices{font-family:Inter,Arial,sans-serif;color:#0b1a31;background:#fff}
+.ctWrap{width:min(1220px,calc(100% - 88px));margin-inline:auto}
+.ctBar{background:#f2f6fb;color:#324760;font-size:13px}
+.ctBar .ctWrap,.ctBar a,.ctBar span,.ctActions,.ctAction,.ctLink,.ctOverline{display:flex;align-items:center}
+.ctBar .ctWrap{min-height:36px;gap:25px}
+.ctBar .ctWrap>span{margin-left:auto}
+.ctBar a:first-child span{display:inline}
+.ctBar svg{margin-right:7px;color:#076bce}
+.ctBar a:last-child{font-weight:750;color:#0b2546}
+.ctBar a:hover,.ctLink:hover{text-decoration:underline}
+.ctHero{position:relative;isolation:isolate;overflow:hidden;background:#051123;color:white}
+.ctHero .ctStockPhoto{position:absolute;z-index:-2;inset:0 0 0 auto;height:100%;width:67%;object-fit:cover;object-position:50% 49%;max-width:none}
+.ctHero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#051123 0%,#051123 33%,rgba(5,17,35,.92) 39%,rgba(5,17,35,.48) 50%,rgba(5,17,35,0) 66%)}
+.ctLead{padding:clamp(62px,5.2vw,94px) 0;width:49%}
+.ctOverline{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;gap:12px;color:#cfe6ff}
+.ctOverline i{width:26px;height:3px;background:#55b4ff;border-radius:1px}
+.ctHero h1,.ctSupport h1,.ctServices h2,.ctProcess h2,.ctFinder h2,.ctVisit h2,.ctProcess h3{margin:0;font-family:Inter,Arial,sans-serif;letter-spacing:-.049em;line-height:1.09;color:inherit;font-weight:750}
+.ctHero h1{margin:22px 0;color:white;font-size:clamp(58px,5.75vw,88px);letter-spacing:-.055em;line-height:1.01;max-width:none}
+.ctHero h1 span{display:block;color:#60b5ff}
+html:not(:lang(en)) .ctLead h1{font-size:clamp(45px,4.4vw,68px)}
+.ctLead p,.ctSupport p,.ctVisit p,.ctProcess p,.ctFinder p{margin:0;color:#465a70;font-size:16px;line-height:1.6}
+.ctLead p{color:#d4e0ed;max-width:475px;font-size:clamp(17px,1.28vw,20px);line-height:1.57;letter-spacing:-.012em}
+.ctActions{gap:15px;flex-wrap:wrap}
+.ctLead .ctActions{margin-top:32px}
+.ctAction,.ctLink{display:inline-flex;gap:10px;justify-content:center;min-height:46px;font-size:15px;font-weight:650;line-height:1.3;text-align:center;transition:background .2s,border-color .2s}
+.ctAction{padding:15px 23px;color:white;background:#076bdb;border:1px solid transparent;border-radius:999px}
+.ctLead .ctAction{min-height:54px;padding-inline:25px;background:#0870e4}
+.ctAction:hover,.ctLead .ctAction:hover{background:#0758b8}
+.ctLead .ctOutline{border-color:#72849b;background:#0d1d33a6}
+.ctLead .ctOutline:hover{background:#243a55;border-color:#c9deec}
+.ctLink{color:#075fb9}
+.ctLead .ctShopLink{color:#bde0ff;margin-top:10px;text-align:left;justify-content:flex-start}
+.ctServices,.ctProcess{padding-block:54px 62px}
+.ctServices h2,.ctProcess h2,.ctFinder h2,.ctVisit h2{font-size:clamp(30px,2.6vw,42px)}
+.ctTiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:28px}
+.ctTiles a{display:flex;flex-direction:column;color:#10233e;border:1px solid #dbe4ef;padding:22px 18px;border-radius:16px;box-shadow:0 3px 9px #163b5b07;transition:background .18s,border-color .18s}
+.ctTiles a:hover,.ctTiles a:focus-visible{border-color:#7fb7ef;background:#f2f8ff}
+.ctTiles a span{display:flex;justify-content:space-between;align-items:center;color:#086dd8;margin-bottom:21px}
+.ctTiles a span svg:last-child{color:#637790}
+.ctTiles strong{font-size:17px;line-height:1.25;letter-spacing:-.035em}
+.ctTiles small,.ctSupport small,.ctFinder small{font-size:14px;line-height:1.45;color:#51637a;margin-top:7px}
+.ctFinder,.ctVisit{background:#f0f6fe;padding:56px 0;scroll-margin-top:72px}
+.ctFinder .ctWrap,.ctVisit .ctWrap{display:flex;align-items:center;gap:5%;justify-content:space-between}
+.ctFinder .ctWrap>div:first-child{width:36%}
+.ctVisit .ctWrap>div:first-child{max-width:56%}
+.ctFinder h2,.ctVisit h2{margin-bottom:13px}
+.ctFinder .ctLink{margin-top:8px}
+.ctPicker{display:grid;gap:12px;grid-template-columns:1fr 1fr auto;align-items:end;width:60%}
+.ctPicker label,.ctPicker select{display:block;font-weight:600;font-size:15px;min-width:0}
+.ctPicker select{height:50px;border:1px solid #c5d4e5;padding:0 12px;width:100%;font-weight:450;border-radius:10px;background:white;color:#112844;margin-top:9px;text-overflow:ellipsis}
+.ctPicker .ctAction{border-radius:10px;min-height:50px;padding:12px 18px}
+.ctPicker small{grid-column:1/-1}
+.ctProcess ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:0;margin:30px 0 0}
+.ctProcess li{border-top:1px solid #dce6f1;padding-top:20px}
+.ctProcess li span{font-size:15px;font-weight:700;color:#076bdb}
+.ctProcess h3{font-size:22px;margin:15px 0 10px;letter-spacing:-.03em}
+.ctSupport{max-width:850px;padding-block:76px}
+.ctSupport>svg{color:#076bdb}
+.ctSupport h1{font-size:clamp(40px,5vw,64px);margin-top:22px}
+.ctSupport p{margin:20px 0;max-width:660px;font-size:19px}
+.ctSupport small{display:block;margin-top:22px}
+.ctUltra{background:#221444;color:#fff;padding:64px 0}
+.ctUltra .ctWrap{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:8%}
+.ctUltra h1{color:#fff;font:700 clamp(38px,4.25vw,64px)/1.08 Inter,Arial,sans-serif;letter-spacing:-.045em;margin:18px 0}
+.ctUltra p{font-size:18px;line-height:1.58;color:#f0eafc;margin:16px 0}
+.ctUltra h2{font-size:32px;color:#fff}
+.ctUltra .ctAction{background:#fff;color:#321859;margin-top:10px}
+.ctUltra .ctLink{color:#fff}
+.ctUltra .ctAction:hover{background:#e9defc}
+.ctChoice{display:flex;align-items:center;gap:9px}
+.ctChoice input{width:18px!important;height:18px!important}
+.ctShop :is(a,select):focus-visible,.ctFinder :is(a,select):focus-visible,.ctVisit a:focus-visible{outline:3px solid #0286ef;outline-offset:4px}
+@media(max-width:1180px){.ctTiles{grid-template-columns:repeat(3,1fr)}.ctLead{width:53%}.ctHero:after{background:linear-gradient(90deg,#051123 0%,#051123 33%,#051123d9 47%,transparent 76%)}.ctPicker{grid-template-columns:1fr 1fr}.ctPicker .ctAction{grid-column:1/-1;justify-self:start}.ctLead p{max-width:94%}}
+@media(max-width:900px){.ctWrap{width:calc(100% - 48px)}.ctLead{width:64%}.ctHero .ctStockPhoto{width:70%;right:-10%}.ctHero:after{background:linear-gradient(90deg,#051123 40%,#051123c2 60%,transparent 90%)}.ctBar .ctWrap>span{display:none}.ctBar a:last-child{margin-left:auto}.ctFinder .ctWrap,.ctVisit .ctWrap{display:grid;gap:20px}.ctFinder .ctWrap>div:first-child,.ctVisit .ctWrap>div:first-child,.ctPicker{width:100%;max-width:none}.ctPicker{grid-template-columns:1fr 1fr auto}.ctPicker .ctAction{grid-column:auto}.ctUltra .ctWrap{grid-template-columns:1fr;gap:24px}.ctLead .ctAction{padding:12px 15px;font-size:14px}}
+@media(max-width:680px){
+.ctWrap{width:calc(100% - 36px)}
+.ctBar .ctWrap{gap:4px;min-height:33px;font-size:12px}.ctBar a:first-child span{display:none}
+.ctHero{display:flex;flex-direction:column}.ctHero .ctStockPhoto{position:relative;width:100%;height:clamp(204px,55vw,310px);right:0;object-position:50% 44%}
+.ctHero:after{background:linear-gradient(0deg,#051123 0%,transparent 41%);height:clamp(205px,55vw + 1px,311px);inset:0 0 auto}
+.ctLead{width:100%;padding:0 0 36px;margin-top:-20px}.ctOverline{font-size:10px}
+.ctHero h1,html:not(:lang(en)) .ctLead h1{font-size:clamp(38px,10vw,60px);margin:14px 0;line-height:1.04}
+.ctHero:lang(en) h1{font-size:clamp(43px,12.4vw,63px)}
+.ctLead p{max-width:none;font-size:16px;line-height:1.46}
+.ctLead .ctActions{margin-top:24px;gap:9px}.ctLead .ctAction{flex:1 0 auto;min-height:48px;padding:11px;gap:7px}
+.ctTiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.ctTiles a{padding:16px 14px;border-radius:13px}.ctTiles a span{margin-bottom:16px}
+.ctTiles strong{font-size:16px}.ctTiles small{font-size:13px}
+.ctServices,.ctProcess,.ctFinder,.ctVisit,.ctSupport,.ctUltra{padding-block:35px}
+.ctProcess ol,.ctPicker{grid-template-columns:minmax(0,1fr);gap:16px}
+.ctPicker .ctAction{width:100%}.ctProcess h3{margin-top:8px}
+.ctFinder .ctWrap,.ctVisit .ctWrap{grid-template-columns:minmax(0,1fr)}.ctPicker select{font-size:16px}
+}
+@media(max-width:360px){.ctLead .ctActions{display:grid}.ctTiles strong{overflow-wrap:anywhere}.ctBar .ctWrap{font-size:11px}}
+.bmFields label.bmProtector{flex-direction:row;align-items:center;font-size:14px;line-height:1.45;cursor:pointer}
+.bmFields label.bmProtector input{min-height:20px;width:20px;height:20px;flex-shrink:0;accent-color:#006bd3}
+.ctDeskCheck{border:1px solid #6282ae;color:#10437f;background:white;border-radius:9px;font-size:13px;font-weight:700;padding:9px 12px}
+.ctAlert{display:flex;align-items:center;gap:12px;background:#fff3df;color:#763511;padding:16px;margin-bottom:18px;border-radius:12px;font-weight:650}
+#request-list{scroll-margin-top:100px}
+.ctServices h2,.ctProcess h2{text-wrap:balance}
+.ctPreview{background:#fff3d8;color:#693407;text-align:center;padding:12px;font:600 14px/1.4 Arial,sans-serif}
+.ctLinkLead{border-top:1px solid #dbe4f0;margin-top:16px;padding-top:12px;color:#173c6d;font-size:14px}
+.ctLinkLead summary{cursor:pointer;font-weight:650}
+.ctLinkLead p{font-size:14px;line-height:1.5;margin:12px 0}
+.ctLinkLead form{display:flex;gap:8px;flex-wrap:wrap}
+.ctLinkLead input,.ctLinkLead button{font:inherit;padding:10px 12px;border:1px solid #c3d2e4;border-radius:10px;color:#173c6d;background:white}
+.ctLinkLead input{min-width:0;flex:1 1 160px}
+.ctLinkLead button{cursor:pointer;font-weight:600;color:#fff;background:#0968cd}
+
+/* New Year's greeting and the Ultra Mobile feature */
+.ctNewYear{position:absolute;top:4%;right:clamp(24px,calc((100% - 1260px)/2),16%);width:clamp(184px,17vw,288px);pointer-events:none;text-align:center;z-index:1}
+.ctNewYear svg{display:block;width:100%;filter:drop-shadow(0 0 5px #f8be6244)}
+.ctNewYear b{display:block;color:#ffdb97;font:650 clamp(41px,4.05vw,68px)/1 Inter,Arial,sans-serif;letter-spacing:-.055em;text-shadow:0 2px 24px #031326;margin-top:-4%}
+.ctLead .ctGreeting{color:#ffe4ab;letter-spacing:.11em}
+.ctGreeting i{background:#ffc967}
+.ctUltraStrip{background:radial-gradient(ellipse at 0% 0%,#683490,transparent 63%),linear-gradient(113deg,#452072,#30205e 70%,#291752);color:#fff}
+.ctUltraStrip>.ctWrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(24px,3vw,46px);padding-block:26px}
+.ctUltraStrip img{width:100px;height:auto}
+.ctUltraStrip .ctWrap>div{border-left:1px solid #ffffff42;padding-left:clamp(24px,3vw,46px);min-width:0;overflow-wrap:anywhere}
+.ctUltraStrip span{display:block;color:#bee3ff;font-size:13px;font-weight:650;margin-bottom:5px}
+.ctUltraStrip h2{font:700 clamp(22px,1.95vw,32px)/1.16 Inter,Arial,sans-serif;letter-spacing:-.032em;color:white;margin:0;text-wrap:balance}
+.ctUltraStrip p{color:#efe9fc;font-size:16px;line-height:1.48;margin:6px 0 0}
+.ctUltraStrip .ctAction{background:white;color:#392067;font-weight:700;min-width:0}
+.ctUltraStrip .ctAction:hover{background:#efe8ff}
+.ctUltraStrip .ctAction svg,.ctUltra .ctActions svg{flex-shrink:0}
+.ctUltra{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 83% 86%,#713690,transparent 58%),linear-gradient(103deg,#1e113b 10%,#412063 72%,#43286a)}
+.ctUltra:before{content:"";position:absolute;z-index:-1;width:58%;height:210%;inset:-30% -5% auto auto;border-radius:50%;transform:rotate(-34deg);background:repeating-radial-gradient(ellipse at center,transparent 0 14px,#d4aaff2b 15px,transparent 16px 23px);mask-image:linear-gradient(190deg,#000,transparent 86%);pointer-events:none}
+.ctUltra .ctActions{gap:14px 26px;margin-top:23px}
+.ctUltra .ctAction{margin-top:0}
+.ctUltra .ctActions .ctLink{color:#e3ceff;text-align:left}
+.ctUltra .ctLink:hover{text-decoration:underline}
+.ctSimPanel{padding:clamp(25px,2.8vw,43px);background:linear-gradient(110deg,#311651f0,#47236ed9);border:1px solid #c7b0f966;border-radius:24px;box-shadow:0 20px 45px #11072a33}
+.ctSimPanel>svg{color:#acdcff}
+.ctSimPanel h2{letter-spacing:-.04em;margin:12px 0}
+.ctSimPanel p{font-size:17px}
+.ctSimPanel .ctLink{font-size:19px;min-height:34px}
+.ctUltra .ctWrap>div:first-child img{height:auto}
+.ctPromotions,#renewal,.ctPromotions article{scroll-margin-top:116px}
+.ctPromotions{padding-block:clamp(35px,5vw,70px);font-family:Inter,Arial,sans-serif;background:white}
+.ctPromotions h2,.ctPromotions h3{font:730 clamp(30px,3.1vw,48px)/1.15 Inter,Arial,sans-serif;letter-spacing:-.04em;color:#241341;margin:0}
+.ctPromotions .ctWrap>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:24px;margin-top:25px}
+.ctPromotions article{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(21px,3.3vw,44px);background:#f6f2fd;border:1px solid #e2d8f6;border-radius:18px;overflow-wrap:anywhere}
+.ctPromotions strong{color:#693598;display:flex;gap:8px;align-items:center;font-size:15px}
+.ctPromotions h3{font-size:clamp(26px,2.3vw,36px);margin:16px 0 8px}
+.ctPromotions p,.ctPromotions small{font-size:18px;color:#312049;margin:0 0 12px;line-height:1.5;max-width:74ch}
+.ctPromotions small{font-size:15px;color:#524464;margin-bottom:24px}
+.ctPromotions .ctAction{margin-top:auto;background:#572387}
+.ctPromotions .ctAction:hover{background:#341155}
+.oct-ultra-page[data-ultra-mode=standard] .oct-renewal{background:#f7f5fc}
+.oct-ultra-page[data-ultra-mode=standard] .oct-renewal .oct-eyebrow{color:#61318b}
+.oct-ultra-page[data-ultra-mode=standard] .oct-renewal .oct-section-heading h2{color:#25173d}
+@media(max-width:1000px){
+  .ctNewYear{width:160px;right:2%}.ctNewYear b{font-size:37px}
+  .ctUltraStrip>.ctWrap{gap:20px}.ctUltraStrip img{width:82px}
+  .ctUltraStrip .ctAction{max-width:192px;font-size:14px;padding:12px 17px}
+  .ctUltraStrip p{font-size:15px}
+}
+@media(max-width:760px){
+  .ctUltraStrip>.ctWrap{grid-template-columns:auto 1fr;gap:10px 20px;padding-block:24px}
+  .ctUltraStrip .ctWrap>div{padding:0;border:none}
+  .ctUltraStrip .ctAction{grid-column:2;justify-self:start;max-width:100%;margin-top:6px}
+  .ctUltraStrip img{width:72px;align-self:start;margin-top:4px}
+  .ctSimPanel p{font-size:16px}
+}
+@media(max-width:680px){
+  .ctNewYear{top:1%;right:0;width:clamp(100px,27vw,140px)}
+  .ctNewYear b{font-size:clamp(25px,6vw,32px)}
+  .ctUltraStrip>.ctWrap{gap:10px 14px}
+  .ctUltraStrip h2{font-size:20px}
+  .ctUltraStrip img{width:60px}
+  .ctUltraStrip .ctAction{padding:11px 16px}
+  .ctLead .ctGreeting{font-size:11px;line-height:1.4;letter-spacing:.08em}
+  .ctGreeting i{flex-shrink:0}
+  .ctUltra .ctActions{gap:8px 16px}
+}

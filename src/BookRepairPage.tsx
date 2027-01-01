@@ -5,6 +5,7 @@ import { bookText, bookingEnhancementCopy, repairIssues, issueTranslations, disp
 import { bookingModernCopy } from './booking-modern-copy';
 import { bookingSlots, chicagoNow, lastBookingDate, parseCalendarDate, windowLabel, validateRepairRequest } from '../shared/booking-rules.js';
 import { RepairCoupon } from './RepairCoupon';
+import { useCampaign } from './useCampaign';
 import { contactFieldErrors, savedRepairCoupon, initialBookingSelection } from './public-form-helpers';
 import { localizedPath } from './site-language';
 import './booking-modern.css';
@@ -24,6 +25,7 @@ function displayDate(value:string,lang:LanguageKey,short=false) {
 }
 
 export function BookRepairPage({lang}:{lang:LanguageKey}) {
+  const { activation } = useCampaign();
   const b=bookText[lang], x=bookingModernCopy[lang], e=bookingEnhancementCopy[lang];
   const initial=useMemo(initialRequest,[]);
   const [booking,setBooking]=useState<Booking>(initial.booking);
@@ -79,7 +81,7 @@ export function BookRepairPage({lang}:{lang:LanguageKey}) {
     if(step<3){if(canReach(step+1))move(step+1);return;}
     const invalid=validateRepairRequest(booking);
     if(invalid){move(2);setTouched({name:true,phone:true,email:true});setMessage(invalid.code==='invalid_window'?'changed':'detailsError');return;}
-    if(!confirmed)return;
+    if(import.meta.env.CT_PREVIEW || !confirmed)return;
     sending.current=true;setStatus('sending');setMessage('');
     try {
       const response=await fetch('/api/repair-request',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(45000),body:JSON.stringify({...booking,website,language:lang,contactConsent:true,requestedTimeLabel:windowLabel(booking.requestedTime),notes:[booking.notes,coupon?`Repair coupon supplied: ${coupon}. Staff must verify and redeem; no automatic invoice discount.`:''].filter(Boolean).join('\n'),source:`CellzTech website: ${initial.source}`})});
@@ -89,7 +91,7 @@ export function BookRepairPage({lang}:{lang:LanguageKey}) {
     } catch {setStatus('error');setMessage('error');}
     finally {sending.current=false;}
   };
-  if(status==='success') return <main id="main-content" className="bookingModern"><div className="bmWrap bmSuccess"><CheckCircle2 className="bmSuccessIcon" size={54}/><span className="bmEyebrow">CELLZTECH</span><h1 ref={heading} tabIndex={-1}>{x.success}</h1><p className="bmIntro">{x.successText}</p><div className="bmSuccessReceipt"><strong>{displayBookingDevice(booking.model,lang)}</strong><span>{issueLabel}</span><span>{displayDate(booking.requestedDate,lang)} &middot; {displayBookingWindow(booking.requestedTime,lang)}</span><small>3412 N Harlem Ave, STE A &middot; Chicago, IL 60634</small></div><h2>{x.next}</h2><ol className="bmNextSteps">{x.nextSteps.map((text,i)=><li key={text}><span>{i+1}</span>{text}</li>)}</ol><div className="bmSuccessActions"><a className="bmPrimary" href={localizedPath('/',lang)}>{x.home}<ArrowRight size={17}/></a><a className="bmTextLink" href="tel:7734137489"><Phone size={16}/>773-413-7489</a></div><RepairCoupon lang={lang} compact initialEmail={booking.email} navigatePath={path=>window.location.assign(localizedPath(path,lang))}/></div></main>;
+  if(status==='success') return <main id="main-content" className="bookingModern"><div className="bmWrap bmSuccess"><CheckCircle2 className="bmSuccessIcon" size={54}/><span className="bmEyebrow">CELLZTECH</span><h1 ref={heading} tabIndex={-1}>{x.success}</h1><p className="bmIntro">{x.successText}</p><div className="bmSuccessReceipt"><strong>{displayBookingDevice(booking.model,lang)}</strong><span>{issueLabel}</span><span>{displayDate(booking.requestedDate,lang)} &middot; {displayBookingWindow(booking.requestedTime,lang)}</span><small>3412 N Harlem Ave, STE A &middot; Chicago, IL 60634</small></div><h2>{x.next}</h2><ol className="bmNextSteps">{x.nextSteps.map((text,i)=><li key={text}><span>{i+1}</span>{text}</li>)}</ol><div className="bmSuccessActions"><a className="bmPrimary" href={localizedPath('/',lang)}>{x.home}<ArrowRight size={17}/></a><a className="bmTextLink" href="tel:7734137489"><Phone size={16}/>773-413-7489</a></div>{activation && <RepairCoupon lang={lang} compact initialEmail={booking.email} navigatePath={path=>window.location.assign(localizedPath(path,lang))}/>}</div></main>;
   return <main id="main-content" className="bookingModern"><div className="bmWrap">
     <div className="bmHeader"><div><span className="bmEyebrow"><Wrench size={15}/>{x.source}</span><h1>{b.title}</h1><p className="bmIntro">{x.subtitle}</p></div><span className="bmLocation"><MapPin size={16}/>3412 N Harlem Ave &middot; Chicago</span></div>
     <nav className="bmProgress" aria-label={e.progressAria}>{x.steps.map((label,index)=><button type="button" key={label} disabled={!canReach(index) || status==='sending'} aria-current={step===index?'step':undefined} onClick={()=>move(index)} className={step===index?'isActive':completed[index] && index<step?'isDone':''}><span>{completed[index] && index<step ? <CheckCircle2 size={17}/> : index+1}</span>{label}</button>)}</nav>
@@ -124,9 +126,9 @@ export function BookRepairPage({lang}:{lang:LanguageKey}) {
         <div className="bmHoneypot" aria-hidden="true"><label>Website<input name="website" value={website} onChange={ev=>setWebsite(ev.target.value)} autoComplete="off" tabIndex={-1}/></label></div>
         {message && <div className="bmError" role="alert">{x[message]}<div><a href={sms}>{b.textInstead}</a><a href="tel:7734137489">773-413-7489</a></div></div>}
       </div>
-      <div className="bmControls"><button type="button" className="bmBack" disabled={step===0 || status==='sending'} onClick={()=>move(step-1)}>{b.back}</button><button type="submit" className="bmPrimary" disabled={step<3?!canReach(step+1):!canReach(3) || !confirmed || status==='sending'}>{step===3?(status==='sending'?b.sending:b.submit):step===2?x.review:b.next}<ArrowRight size={17}/></button></div>
+      <div className="bmControls"><button type="button" className="bmBack" disabled={step===0 || status==='sending'} onClick={()=>move(step-1)}>{b.back}</button><button type="submit" className="bmPrimary" disabled={step<3?!canReach(step+1):import.meta.env.CT_PREVIEW || !canReach(3) || !confirmed || status==='sending'}>{step===3?(status==='sending'?b.sending:b.submit):step===2?x.review:b.next}<ArrowRight size={17}/></button></div>
     </form>
-    <aside className="bmSidebar"><div className="bmSummary"><div className="bmSummaryIcon"><Smartphone size={30} strokeWidth={1.3}/></div><span className="bmEyebrow">{x.requestSummary}</span><h2>{displayBookingDevice(booking.model || booking.device,lang)}</h2><p>{issueLabel || x.choose}</p><dl>{summary.slice(2).filter(item=>item.value).map(item=><div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl><div className="bmSummaryFoot"><ShieldCheck size={18}/><span>{x.safe}</span></div></div><div className="bmHelp"><strong>{x.contact}</strong><p>{x.help}</p><a href="tel:7734137489"><Phone size={17}/>773-413-7489</a><small>{e.hoursSummary}</small></div><RepairCoupon lang={lang} compact initialEmail={booking.email} navigatePath={path=>{if(path.startsWith('/book-repair'))return;window.location.assign(localizedPath(path,lang));}}/></aside>
+    <aside className="bmSidebar"><div className="bmSummary"><div className="bmSummaryIcon"><Smartphone size={30} strokeWidth={1.3}/></div><span className="bmEyebrow">{x.requestSummary}</span><h2>{displayBookingDevice(booking.model || booking.device,lang)}</h2><p>{issueLabel || x.choose}</p><dl>{summary.slice(2).filter(item=>item.value).map(item=><div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl><div className="bmSummaryFoot"><ShieldCheck size={18}/><span>{x.safe}</span></div></div><div className="bmHelp"><strong>{x.contact}</strong><p>{x.help}</p><a href="tel:7734137489"><Phone size={17}/>773-413-7489</a><small>{e.hoursSummary}</small></div>{activation && <RepairCoupon lang={lang} compact initialEmail={booking.email} navigatePath={path=>{if(path.startsWith('/book-repair'))return;window.location.assign(localizedPath(path,lang));}}/>}</aside>
     </div><p className="bmBottomNote">{e.noticeText}</p>
   </div></main>;
 }
