@@ -1,3 +1,4 @@
+import { storeDirections, storeProfile } from './store-map';
 import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight, CircleDollarSign, Clock3, Headphones, MapPin, Navigation, Phone, RadioTower, ShoppingBag, Wifi, Wrench } from 'lucide-react';
 import { localizedPath } from './site-language';
@@ -13,7 +14,6 @@ import { NewYearMark } from './NewYear';
 type Props = { lang: SiteLanguage };
 const paths = ['/repairs', '/phones', '/ultra-mobile', '/xfinity-prepaid', '/buyback', '/accessories'];
 const icons = [Wrench, ShoppingBag, RadioTower, Wifi, CircleDollarSign, Headphones];
-const directions = 'https://www.google.com/maps/dir/?api=1&destination=Cellz+Repairz+3412+N+Harlem+Ave+STE+A+Chicago+IL+60634';
 // Put devices without a model list in reach before the long phone catalog.
 const groups = [...deviceCatalog].sort((a,b)=>Number(b.brand==='Other / not sure')-Number(a.brand==='Other / not sure'));
 const devices = groups.flatMap(brand => brand.series.flatMap(series =>
@@ -23,7 +23,7 @@ const devices = groups.flatMap(brand => brand.series.flatMap(series =>
 export function StoreBar({ lang }: Props) {
   const c = shop[lang];
   return <div className="ctBar"><div className="ctWrap">
-    <a href={directions}><MapPin size={15}/>3412 N Harlem Ave<span>, STE A · Chicago, IL 60634</span></a>
+    <a href={storeProfile}><MapPin size={15}/>3412 N Harlem Ave<span>, STE A · Chicago, IL 60634</span></a>
     <span><Clock3 size={15}/>{c.hours}</span>
     <a href="tel:7734137489"><Phone size={14}/>773-413-7489</a>
   </div></div>;
@@ -60,7 +60,7 @@ function Visit({lang}: Props) {
   const c = shop[lang], details = siteCopy[lang].contact;
   return <section className="ctVisit"><div className="ctWrap">
     <div><h2>{c.visit}</h2><p>{details.address}</p><p>{details.hours}</p></div>
-    <div className="ctActions"><a className="ctAction" href={directions}><Navigation size={17}/>{c.directions}</a>
+    <div className="ctActions"><a className="ctAction" href={storeDirections}><Navigation size={17}/>{c.directions}</a>
     <a className="ctLink" href="tel:7734137489"><Phone size={17}/>773-413-7489</a></div>
   </div></section>;
 }

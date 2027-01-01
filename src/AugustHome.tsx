@@ -1,3 +1,4 @@
+import { storeDirections } from './store-map';
 import React, { useState } from 'react';
 import {
   ArrowRight,
@@ -1097,7 +1098,6 @@ export function SeptemberHome({
   navigatePath: (path: string) => void;
 }) {
   const copy = augustCopy[lang] || augustCopy.en;
-  const directionsUrl = 'https://maps.google.com/?q=3412+N+Harlem+Ave+STE+A+Chicago+IL+60634';
   const [activeHeroOffer, setActiveHeroOffer] = useState(2);
 
   const handleHeroPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -1435,7 +1435,7 @@ export function SeptemberHome({
           </div>
           <div className="augustContactActions">
             <a className="primaryBtn" href="tel:7734137489" onClick={() => trackHomepageAction('homepage_august_call_click')}><Phone size={17} /> {copy.contact.call}</a>
-            <a className="secondaryBtn" href={directionsUrl} target="_blank" rel="noreferrer" onClick={() => trackHomepageAction('homepage_august_directions_click')}><Navigation size={17} /> {copy.contact.directions}</a>
+            <a className="secondaryBtn" href={storeDirections} target="_blank" rel="noreferrer" onClick={() => trackHomepageAction('homepage_august_directions_click')}><Navigation size={17} /> {copy.contact.directions}</a>
             <button className="secondaryBtn" type="button" onClick={() => startRepair()}>{copy.contact.book}</button>
             <button className="secondaryBtn" type="button" onClick={() => startUltra('general-august-inquiry', 'September Ultra Mobile Offers', 'homepage_august_ultra_inquiry_click')}>{copy.contact.ultra}</button>
           </div>

@@ -1,3 +1,4 @@
+import { storeDirections } from './store-map';
 import { localizedPath } from './site-language';
 export { HomePage } from './Storefront';
 import { shop } from './shop-copy';
@@ -9,7 +10,6 @@ import { ArrowDown, SmartphoneNfc, ArrowRight, BatteryCharging, CheckCircle2, Ch
 import { siteCopy, type SiteLanguage, type SiteCopy } from './site-copy';
 import { familyTotals, holidayPlans, monthly25Plans, money, offerHref, periodLabel } from './ultra-offers';
 
-const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Cellz+Repairz+3412+N+Harlem+Ave+Chicago+IL+60634';
 function track(name: string, lang: SiteLanguage) {
   if (typeof window === 'undefined') return;
   void fetch('/api/track-visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ path: `/event/${name}`, page: name, language: lang, referrer: window.location.origin + window.location.pathname }) }).catch(() => undefined);
@@ -25,7 +25,7 @@ function Eligibility({ children, t }: { children: React.ReactNode; t: SiteCopy }
 }
 function ContactBlock({ lang }: { lang: SiteLanguage }) {
   const t = siteCopy[lang];
-  return <section className="oct-contact" aria-labelledby="oct-contact-title"><div className="oct-container oct-contact-grid"><div><span className="oct-eyebrow">CELLZ REPAIRZ / CELLZTECH</span><h2 id="oct-contact-title">{t.contact.title}</h2><p>{t.contact.intro}</p><div className="oct-actions"><Cta href="tel:7734137489" lang={lang} event="ultra_call_click">773-413-7489</Cta><Cta href={mapUrl} lang={lang} secondary event="ultra_directions_click">{t.ui.directions}</Cta></div></div><address><MapPin size={25} aria-hidden="true" /><strong>3412 N Harlem Ave, STE A</strong><span>Chicago, IL 60634</span><span>{t.contact.hours}</span><a href={localizedPath('/contact',lang)}>{t.ui.contactDetails} <ArrowRight size={15} /></a></address></div></section>;
+  return <section className="oct-contact" aria-labelledby="oct-contact-title"><div className="oct-container oct-contact-grid"><div><span className="oct-eyebrow">CELLZ REPAIRZ / CELLZTECH</span><h2 id="oct-contact-title">{t.contact.title}</h2><p>{t.contact.intro}</p><div className="oct-actions"><Cta href="tel:7734137489" lang={lang} event="ultra_call_click">773-413-7489</Cta><Cta href={storeDirections} lang={lang} secondary event="ultra_directions_click">{t.ui.directions}</Cta></div></div><address><MapPin size={25} aria-hidden="true" /><strong>3412 N Harlem Ave, STE A</strong><span>Chicago, IL 60634</span><span>{t.contact.hours}</span><a href={localizedPath('/contact',lang)}>{t.ui.contactDetails} <ArrowRight size={15} /></a></address></div></section>;
 }
 function Faq({ lang, active }: { lang: SiteLanguage; active: boolean }) {
   const t = siteCopy[lang];
