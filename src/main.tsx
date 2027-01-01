@@ -1,5 +1,7 @@
 import { storeDirections } from './store-map';
 import { RepairCoupon } from './RepairCoupon';
+import { BuybackPage } from './BuybackPage';
+import { buyCopy } from './buyback-copy';
 import { BookRepairPage } from './BookRepairPage';
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -40,6 +42,7 @@ import './november-polish.css';
 import './repair-offer.css';
 import './site-header.css';
 import './storefront.css';
+import './buyback.css';
 import { PromoAdmin } from './PromoAdmin';
 import { StoreBar } from './Storefront';
 import { useCampaign } from './useCampaign';
@@ -109,7 +112,7 @@ const serviceCards = [
     key: 'buyback' as PageKey,
     icon: DollarSign,
     title: 'Buyback',
-    text: 'Have an iPhone sitting in a drawer? Get an instant quote through Apex Tech Exchange and turn it into cash.',
+    text: 'Check the value of your iPhone, Galaxy or Pixel before you visit.',
     cta: 'Get instant quote'
   },
   {
@@ -153,12 +156,17 @@ const featuredReviews = [
   }
 ];
 
-const pageData: Record<PageKey, { eyebrow: string; title: string; text: string; bullets: string[]; cta?: string; external?: string }> = {
+function buybackInfo(lang:LanguageKey) {
+  const copy=buyCopy[lang];
+  return {eyebrow:copy.brand,title:copy.title+' '+copy.accent,text:copy.intro,bullets:copy.tips};
+}
+
+const pageData: Record<PageKey, { eyebrow: string; title: string; text: string; bullets: string[]; cta?: string }> = {
   home: {
     eyebrow: 'Chicago local tech shop',
     title: 'Phone repair, wireless plans, phones, accessories, and buyback in Chicago.',
-    text: 'CellzTech brings repair help, Ultra Mobile activations, Xfinity Prepaid Internet, used phones, accessories, and Apex Tech Exchange buyback into one simple local experience.',
-    bullets: ['iPhone, Samsung, iPad, Motorola, and Google Pixel repair', 'Ultra Mobile activations, Xfinity Prepaid Internet, and number transfer help', 'Used phones, accessories, and instant iPhone buyback quotes']
+    text: 'CellzTech brings repair help, Ultra Mobile activations, Xfinity Prepaid Internet, used phones, accessories, and CellzTech buyback into one simple local experience.',
+    bullets: ['iPhone, Samsung, iPad, Motorola, and Google Pixel repair', 'Ultra Mobile activations, Xfinity Prepaid Internet, and number transfer help', 'Used phones, accessories, and phone buyback estimates']
   },
   repairs: {
     eyebrow: 'Phone repair in Chicago',
@@ -181,14 +189,7 @@ const pageData: Record<PageKey, { eyebrow: string; title: string; text: string; 
     bullets: ['$45/month 200 Mbps prepaid internet', 'Unlimited data included', 'Free gateway with first 30-day purchase, limit one per household', 'No annual contract and no credit check', 'Available in-store now; online modem ordering can be added later'],
     cta: 'Ask about Xfinity Prepaid'
   },
-  buyback: {
-    eyebrow: 'Apex Tech Exchange',
-    title: 'Sell your iPhone with an instant buyback quote.',
-    text: 'Apex Tech Exchange is our buyback system for quick iPhone estimates. Start online, then contact or visit the store to complete the process.',
-    bullets: ['Instant iPhone quote', 'Simple local process', 'Powered by Apex Tech Exchange'],
-    cta: 'Get instant quote',
-    external: 'https://www.apextechexchange.com'
-  },
+  buyback: buybackInfo('en'),
   phones: {
     eyebrow: 'Phones for sale',
     title: 'Used and unlocked phones available in-store.',
@@ -244,11 +245,11 @@ const pageData: Record<PageKey, { eyebrow: string; title: string; text: string; 
 const localizedPageData: Record<LanguageKey, typeof pageData> = {
   en: pageData,
   pl: {
-    home: { eyebrow: 'Lokalny serwis technologiczny w Chicago', title: 'Naprawa telefonów, plany komórkowe, telefony, akcesoria i skup w Chicago.', text: 'CellzTech łączy naprawy telefonów, aktywacje Ultra Mobile, sprzedaż używanych telefonów, akcesoria oraz wyceny skupu iPhone’ów przez Apex Tech Exchange w jednym, prostym miejscu.', bullets: ['Naprawa iPhone, Samsung, iPad, Motorola i Google Pixel', 'Aktywacje Ultra Mobile oraz pomoc przy przenoszeniu numeru', 'Telefony używane, akcesoria i szybkie wyceny skupu iPhone’ów'] },
+    home: { eyebrow: 'Lokalny serwis technologiczny w Chicago', title: 'Naprawa telefonów, plany komórkowe, telefony, akcesoria i skup w Chicago.', text: 'CellzTech łączy naprawy telefonów, aktywacje Ultra Mobile, sprzedaż używanych telefonów, akcesoria oraz wyceny skupu iPhone’ów przez CellzTech w jednym, prostym miejscu.', bullets: ['Naprawa iPhone, Samsung, iPad, Motorola i Google Pixel', 'Aktywacje Ultra Mobile oraz pomoc przy przenoszeniu numeru', 'Telefony używane, akcesoria i szybkie wyceny skupu iPhone’ów'] },
     repairs: { eyebrow: 'Naprawa telefonów w Chicago', title: 'Naprawa telefonów w Chicago — zrobiona rzetelnie.', text: 'Pomagamy przy pękniętych ekranach, słabych bateriach, problemach z ładowaniem, tylnej szybce, aparatach, tabletach i wielu innych usterkach. W CellzTech jasno wyjaśniamy dostępne opcje przed rozpoczęciem naprawy.', bullets: ['iPhone, Samsung, iPad, Motorola, Google Pixel i tablety', 'Ekrany, baterie, porty ładowania, tylne szybki, aparaty i diagnostyka', 'Jasna informacja przed rozpoczęciem pracy', 'Dobrej jakości części i podejście nastawione na gwarancję'], cta: 'Zadzwoń w sprawie naprawy' },
     ultra: { eyebrow: 'Ultra Mobile w CellzTech', title: 'Przestań przepłacać za telefon i skorzystaj z lokalnej pomocy przy zmianie operatora.', text: 'Pomagamy porównać plany Ultra Mobile, sprawdzić kompatybilność telefonu, przenieść numer i aktywować usługę w sklepie.', bullets: ['Plany od 15 USD miesięcznie', '4 linie Ultra Unlimited za 100 USD miesięcznie', 'Połączenia międzynarodowe do Polski i ponad 90 krajów', 'Działa w sieci T-Mobile 5G', 'Darmowa karta SIM w CellzTech', 'Przynieś numer konta, transfer PIN i odblokowany kompatybilny telefon'], cta: 'Zapytaj o Ultra Mobile' },
     xfinity: { eyebrow: 'Xfinity Prepaid w CellzTech', title: 'Szybki internet domowy prepaid z darmowym modemem w sklepie.', text: 'Pomagamy klientom z planem NOW Internet by Xfinity 200 Mbps, zestawem startowym i podstawową aktywacją w sklepie.', bullets: ['$45 miesięcznie za 200 Mbps', 'Nielimitowany internet', 'Darmowy gateway/modem przy pierwszym zakupie 30 dni, limit jeden na gospodarstwo domowe', 'Bez rocznej umowy i bez sprawdzania kredytu', 'Dostępne w sklepie CellzTech'], cta: 'Zapytaj o Xfinity Prepaid' },
-    buyback: { eyebrow: 'Apex Tech Exchange', title: 'Sprzedaj iPhone’a i otrzymaj szybką wycenę skupu.', text: 'Apex Tech Exchange to nasz system wyceny skupu iPhone’ów. Zacznij online, a następnie skontaktuj się z nami lub odwiedź sklep, aby dokończyć proces.', bullets: ['Natychmiastowa wycena iPhone’a', 'Prosty lokalny proces', 'Obsługiwane przez Apex Tech Exchange'], cta: 'Sprawdź wycenę', external: 'https://www.apextechexchange.com' },
+    buyback: buybackInfo('pl'),
     phones: { eyebrow: 'Telefony na sprzedaż', title: 'Telefony używane i odblokowane dostępne w sklepie.', text: 'Kup lokalnie telefon używany z pomocą przy konfiguracji, przenoszeniu danych i wyborze odpowiedniego planu komórkowego.', bullets: ['Używane iPhone’y i inne telefony zależnie od dostępności', 'Odblokowane modele', 'Lokalna pomoc przy konfiguracji i jasne informacje o gwarancji'], cta: 'Zadzwoń w sprawie telefonów' },
     accessories: { eyebrow: 'Akcesoria', title: 'Codzienne akcesoria do telefonu bez zgadywania.', text: 'W sklepie znajdziesz ładowarki, kable, etui, szkła ochronne i inne praktyczne akcesoria.', bullets: ['Ładowarki i kable', 'Etui i szkła ochronne', 'Lokalna pomoc w dobraniu odpowiedniego produktu'], cta: 'Zadzwoń w sprawie akcesoriów' },
     about: { eyebrow: 'O CellzTech', title: 'Nowoczesna marka prowadzona przez Cellz Repairz LLC.', text: 'CellzTech to nowoczesne centrum usług Cellz Repairz. Cel jest prosty: ułatwić klientom naprawę telefonu, usługę komórkową, zakup telefonu, akcesoria i skup.', bullets: ['Lokalny sklep w Chicago', 'Prowadzone przez Cellz Repairz LLC', 'Praktyczna pomoc zamiast korporacyjnego zamieszania'], cta: 'Skontaktuj się z nami' },
@@ -258,11 +259,11 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     admin: pageData.admin
   },
   es: {
-    home: { eyebrow: 'Tienda local de tecnología en Chicago', title: 'Reparación de teléfonos, planes móviles, teléfonos, accesorios y recompra en Chicago.', text: 'CellzTech reúne reparación de dispositivos, activaciones de Ultra Mobile, teléfonos usados, accesorios y cotizaciones instantáneas de iPhone mediante Apex Tech Exchange en una experiencia local y sencilla.', bullets: ['Reparación de iPhone, Samsung, iPad, Motorola y Google Pixel', 'Activaciones de Ultra Mobile y ayuda para transferir tu número', 'Teléfonos usados, accesorios y cotizaciones instantáneas para iPhone'] },
+    home: { eyebrow: 'Tienda local de tecnología en Chicago', title: 'Reparación de teléfonos, planes móviles, teléfonos, accesorios y recompra en Chicago.', text: 'CellzTech reúne reparación de dispositivos, activaciones de Ultra Mobile, teléfonos usados, accesorios y cotizaciones instantáneas de iPhone mediante CellzTech en una experiencia local y sencilla.', bullets: ['Reparación de iPhone, Samsung, iPad, Motorola y Google Pixel', 'Activaciones de Ultra Mobile y ayuda para transferir tu número', 'Teléfonos usados, accesorios y cotizaciones instantáneas para iPhone'] },
     repairs: { eyebrow: 'Reparación de teléfonos en Chicago', title: 'Reparación de teléfonos en Chicago, hecha correctamente.', text: 'Te ayudamos con pantallas rotas, baterías débiles, problemas de carga, cristal trasero, cámaras, tabletas y más. En CellzTech explicamos tus opciones con claridad antes de empezar.', bullets: ['iPhone, Samsung, iPad, Motorola, Google Pixel y tabletas', 'Pantallas, baterías, puertos de carga, cristal trasero, cámaras y diagnóstico', 'Consejo claro antes de comenzar la reparación', 'Piezas de calidad y servicio enfocado en garantía'], cta: 'Llamar por reparación' },
     ultra: { eyebrow: 'Ultra Mobile en CellzTech', title: 'Deja de pagar de más por tu servicio móvil y recibe ayuda local para cambiarte.', text: 'Ayudamos a comparar planes de Ultra Mobile, revisar compatibilidad, transferir tu número y activar el servicio en la tienda.', bullets: ['Planes desde $15 al mes', '4 líneas Ultra Unlimited por $100 al mes', 'Llamadas internacionales a más de 90 destinos', 'Funciona en la red 5G de T-Mobile', 'Tarjeta SIM gratis en CellzTech', 'Trae tu número de cuenta, PIN de transferencia y un teléfono desbloqueado compatible'], cta: 'Preguntar por Ultra Mobile' },
     xfinity: { eyebrow: 'Xfinity Prepaid en CellzTech', title: 'Internet residencial prepago rápido con módem gratis en tienda.', text: 'Ayudamos con el plan NOW Internet by Xfinity de 200 Mbps, el kit inicial y preguntas básicas de activación en tienda.', bullets: ['$45 al mes por 200 Mbps', 'Internet ilimitado incluido', 'Gateway/módem gratis con la primera compra de 30 días, límite uno por hogar', 'Sin contrato anual y sin revisión de crédito', 'Disponible en CellzTech'], cta: 'Preguntar por Xfinity Prepaid' },
-    buyback: { eyebrow: 'Apex Tech Exchange', title: 'Vende tu iPhone con una cotización instantánea.', text: 'Apex Tech Exchange es nuestro sistema de recompra para estimaciones rápidas de iPhone. Empieza en línea y luego contáctanos o visita la tienda para completar el proceso.', bullets: ['Cotización instantánea para iPhone', 'Proceso local sencillo', 'Impulsado por Apex Tech Exchange'], cta: 'Obtener cotización', external: 'https://www.apextechexchange.com' },
+    buyback: buybackInfo('es'),
     phones: { eyebrow: 'Teléfonos en venta', title: 'Teléfonos usados y desbloqueados disponibles en tienda.', text: 'Compra localmente con ayuda para configurar tu dispositivo, transferir información y elegir el plan móvil adecuado.', bullets: ['iPhones usados y otros dispositivos según disponibilidad', 'Opciones de teléfonos desbloqueados', 'Ayuda local de configuración e información clara de garantía'], cta: 'Llamar por teléfonos' },
     accessories: { eyebrow: 'Accesorios', title: 'Accesorios diarios para tu teléfono sin complicaciones.', text: 'Encuentra cargadores, cables, fundas, protectores de pantalla y otros accesorios prácticos en tienda.', bullets: ['Cargadores y cables', 'Fundas y protectores de pantalla', 'Ayuda local para elegir el producto correcto'], cta: 'Llamar por accesorios' },
     about: { eyebrow: 'Acerca de CellzTech', title: 'Una marca moderna operada por Cellz Repairz LLC.', text: 'CellzTech es el centro moderno de servicios de Cellz Repairz. El objetivo es simple: hacer más fácil la reparación, el servicio móvil, la compra de teléfonos, los accesorios y la recompra.', bullets: ['Tienda local en Chicago', 'Operada por Cellz Repairz LLC', 'Ayuda práctica sin confusión corporativa'], cta: 'Contáctanos' },
@@ -272,11 +273,11 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
     admin: pageData.admin
   },
   uk: {
-    home: { eyebrow: 'Місцева технічна майстерня в Чикаго', title: 'Ремонт телефонів, мобільні плани, телефони, аксесуари та викуп у Чикаго.', text: 'CellzTech поєднує ремонт пристроїв, активації Ultra Mobile, вживані телефони, аксесуари та миттєві оцінки iPhone через Apex Tech Exchange в одному зручному місцевому сервісі.', bullets: ['Ремонт iPhone, Samsung, iPad, Motorola та Google Pixel', 'Активації Ultra Mobile і допомога з перенесенням номера', 'Вживані телефони, аксесуари та швидка оцінка iPhone для викупу'] },
+    home: { eyebrow: 'Місцева технічна майстерня в Чикаго', title: 'Ремонт телефонів, мобільні плани, телефони, аксесуари та викуп у Чикаго.', text: 'CellzTech поєднує ремонт пристроїв, активації Ultra Mobile, вживані телефони, аксесуари та миттєві оцінки iPhone через CellzTech в одному зручному місцевому сервісі.', bullets: ['Ремонт iPhone, Samsung, iPad, Motorola та Google Pixel', 'Активації Ultra Mobile і допомога з перенесенням номера', 'Вживані телефони, аксесуари та швидка оцінка iPhone для викупу'] },
     repairs: { eyebrow: 'Ремонт телефонів у Чикаго', title: 'Ремонт телефонів у Чикаго — якісно та чесно.', text: 'Ми допомагаємо з розбитими екранами, слабкими батареями, проблемами заряджання, заднім склом, камерами, планшетами та іншими несправностями. У CellzTech ми зрозуміло пояснюємо варіанти до початку ремонту.', bullets: ['iPhone, Samsung, iPad, Motorola, Google Pixel і планшети', 'Екрани, батареї, порти заряджання, заднє скло, камери та діагностика', 'Чітка консультація перед початком роботи', 'Якісні деталі та сервіс із увагою до гарантії'], cta: 'Зателефонувати щодо ремонту' },
     ultra: { eyebrow: 'Ultra Mobile у CellzTech', title: 'Не переплачуйте за мобільний зв’язок — отримайте місцеву допомогу з переходом.', text: 'Ми допомагаємо порівняти плани Ultra Mobile, перевірити сумісність телефону, перенести номер і активувати послугу в магазині.', bullets: ['Плани від $15 на місяць', '4 лінії Ultra Unlimited за $100 на місяць', 'Міжнародні дзвінки до понад 90 напрямків', 'Працює в мережі T-Mobile 5G', 'Безкоштовна SIM-картка в CellzTech', 'Принесіть номер облікового запису, transfer PIN і розблокований сумісний телефон'], cta: 'Запитати про Ultra Mobile' },
     xfinity: { eyebrow: 'Xfinity Prepaid у CellzTech', title: 'Швидкий домашній prepaid-інтернет із безкоштовним модемом у магазині.', text: 'Допомагаємо з планом NOW Internet by Xfinity 200 Mbps, стартовим комплектом і базовими питаннями активації в магазині.', bullets: ['$45 на місяць за 200 Mbps', 'Безлімітний інтернет', 'Безкоштовний gateway/модем із першою 30-денною покупкою, один на домогосподарство', 'Без річного контракту і без кредитної перевірки', 'Доступно в CellzTech'], cta: 'Запитати про Xfinity Prepaid' },
-    buyback: { eyebrow: 'Apex Tech Exchange', title: 'Продайте свій iPhone з миттєвою оцінкою.', text: 'Apex Tech Exchange — це наша система швидкої оцінки iPhone для викупу. Почніть онлайн, а потім зв’яжіться з нами або завітайте до магазину.', bullets: ['Миттєва оцінка iPhone', 'Простий місцевий процес', 'Працює через Apex Tech Exchange'], cta: 'Отримати оцінку', external: 'https://www.apextechexchange.com' },
+    buyback: buybackInfo('uk'),
     phones: { eyebrow: 'Телефони у продажу', title: 'Вживані та розблоковані телефони доступні в магазині.', text: 'Купуйте локально з допомогою в налаштуванні, перенесенні даних і виборі правильного мобільного плану.', bullets: ['Вживані iPhone та інші пристрої за наявності', 'Розблоковані моделі', 'Місцева допомога з налаштуванням і зрозуміла інформація про гарантію'], cta: 'Зателефонувати щодо телефонів' },
     accessories: { eyebrow: 'Аксесуари', title: 'Щоденні аксесуари для телефону без зайвих сумнівів.', text: 'У магазині є зарядні пристрої, кабелі, чохли, захисне скло та інші практичні аксесуари.', bullets: ['Зарядні пристрої та кабелі', 'Чохли та захисне скло', 'Місцева допомога з вибором потрібного товару'], cta: 'Зателефонувати щодо аксесуарів' },
     about: { eyebrow: 'Про CellzTech', title: 'Сучасний бренд, яким керує Cellz Repairz LLC.', text: 'CellzTech — це сучасний сервісний центр Cellz Repairz. Мета проста: зробити ремонт телефонів, мобільний зв’язок, продаж телефонів, аксесуари та викуп зручнішими для місцевих клієнтів.', bullets: ['Місцевий магазин у Чикаго', 'Керується Cellz Repairz LLC', 'Практична допомога без корпоративної плутанини'], cta: 'Зв’язатися з нами' },
@@ -288,10 +289,10 @@ const localizedPageData: Record<LanguageKey, typeof pageData> = {
 };
 
 const homeText = {
-  en: { eyebrow: 'Chicago local tech shop', title: 'Phone repair, wireless plans, phones, accessories, and buyback in Chicago.', text: 'CellzTech is a modern local hub for repairs, Ultra Mobile activations, used phones, accessories, and instant iPhone buyback quotes through Apex Tech Exchange.', book: 'Book a repair', call: 'Call CellzTech', ultra: 'Switch to Ultra Mobile', sell: 'Sell your iPhone', trust: ['High-quality parts', 'Clear local service', 'Warranty-focused repairs'], start: 'Start here', need: 'What do you need today?', note: 'Fast help for common phone problems, upgrades, and wireless questions.', choose: 'Choose a service', servicesTitle: 'Everything customers ask for most, organized in one place.', servicesText: 'Repairs, wireless savings, buyback, phones, and accessories are separated clearly so customers can get to the right page fast.', why: 'Why customers choose CellzTech', whyTitle: 'Built for practical local service, not corporate store confusion.', whyText: 'The website should feel like the shop: clear, helpful, professional, and focused on getting the customer to the right solution.', visit: 'Visit the store', ready: 'Ready when you are', readyTitle: 'Call or stop in for repair help, Ultra Mobile, buyback, phones, and accessories.' },
-  pl: { eyebrow: 'Lokalny serwis technologiczny w Chicago', title: 'Naprawa telefonów, plany komórkowe, telefony, akcesoria i skup w Chicago.', text: 'CellzTech to nowoczesne lokalne miejsce dla napraw, aktywacji Ultra Mobile, telefonów używanych, akcesoriów i natychmiastowych wycen skupu iPhone’ów przez Apex Tech Exchange.', book: 'Zgłoś naprawę', call: 'Zadzwoń do CellzTech', ultra: 'Przejdź na Ultra Mobile', sell: 'Sprzedaj iPhone’a', trust: ['Dobrej jakości części', 'Jasna lokalna obsługa', 'Naprawy z naciskiem na gwarancję'], start: 'Zacznij tutaj', need: 'Czego dziś potrzebujesz?', note: 'Szybka pomoc przy typowych problemach z telefonem, zmianie urządzenia i pytaniach o usługę komórkową.', choose: 'Wybierz usługę', servicesTitle: 'Najczęstsze potrzeby klientów, uporządkowane w jednym miejscu.', servicesText: 'Naprawy, oszczędności na telefonie, skup, telefony i akcesoria są rozdzielone jasno, aby klient szybko trafił na właściwą stronę.', why: 'Dlaczego klienci wybierają CellzTech', whyTitle: 'Stworzone dla praktycznej lokalnej obsługi, nie dla zamieszania jak w korporacyjnym salonie.', whyText: 'Strona powinna działać tak jak sklep: jasno, pomocnie, profesjonalnie i z naciskiem na znalezienie właściwego rozwiązania.', visit: 'Odwiedź sklep', ready: 'Jesteśmy gotowi, kiedy Ty jesteś', readyTitle: 'Zadzwoń lub wpadnij po pomoc z naprawą, Ultra Mobile, skupem, telefonami i akcesoriami.' },
-  es: { eyebrow: 'Tienda local de tecnología en Chicago', title: 'Reparación de teléfonos, planes móviles, teléfonos, accesorios y recompra en Chicago.', text: 'CellzTech es un centro local moderno para reparaciones, activaciones de Ultra Mobile, teléfonos usados, accesorios y cotizaciones instantáneas para iPhone mediante Apex Tech Exchange.', book: 'Solicitar reparación', call: 'Llamar a CellzTech', ultra: 'Cambiar a Ultra Mobile', sell: 'Vender tu iPhone', trust: ['Piezas de calidad', 'Servicio local claro', 'Reparaciones enfocadas en garantía'], start: 'Empieza aquí', need: '¿Qué necesitas hoy?', note: 'Ayuda rápida para problemas comunes de teléfonos, cambios de equipo y preguntas sobre servicio móvil.', choose: 'Elige un servicio', servicesTitle: 'Lo que más piden los clientes, organizado en un solo lugar.', servicesText: 'Reparaciones, ahorro móvil, recompra, teléfonos y accesorios están separados claramente para llegar rápido a la página correcta.', why: 'Por qué los clientes eligen CellzTech', whyTitle: 'Creado para un servicio local práctico, no para la confusión de una tienda corporativa.', whyText: 'El sitio debe sentirse como la tienda: claro, útil, profesional y enfocado en llevar al cliente a la solución correcta.', visit: 'Visitar la tienda', ready: 'Listos cuando tú lo estés', readyTitle: 'Llama o visítanos para reparaciones, Ultra Mobile, recompra, teléfonos y accesorios.' },
-  uk: { eyebrow: 'Місцева технічна майстерня в Чикаго', title: 'Ремонт телефонів, мобільні плани, телефони, аксесуари та викуп у Чикаго.', text: 'CellzTech — сучасний місцевий центр для ремонту, активацій Ultra Mobile, вживаних телефонів, аксесуарів і миттєвих оцінок iPhone через Apex Tech Exchange.', book: 'Заявка на ремонт', call: 'Зателефонувати до CellzTech', ultra: 'Перейти на Ultra Mobile', sell: 'Продати iPhone', trust: ['Якісні деталі', 'Зрозумілий місцевий сервіс', 'Ремонт із увагою до гарантії'], start: 'Почніть тут', need: 'Що вам потрібно сьогодні?', note: 'Швидка допомога з типовими проблемами телефонів, оновленням пристрою та питаннями мобільного зв’язку.', choose: 'Виберіть послугу', servicesTitle: 'Найпоширеніші запити клієнтів, зібрані в одному місці.', servicesText: 'Ремонт, економія на мобільному зв’язку, викуп, телефони та аксесуари розділені чітко, щоб клієнт швидко знайшов потрібну сторінку.', why: 'Чому клієнти обирають CellzTech', whyTitle: 'Створено для практичного місцевого сервісу, а не для плутанини корпоративного магазину.', whyText: 'Сайт має відчуватися як магазин: зрозуміло, корисно, професійно та з фокусом на правильне рішення.', visit: 'Відвідати магазин', ready: 'Ми готові, коли готові ви', readyTitle: 'Зателефонуйте або завітайте щодо ремонту, Ultra Mobile, викупу, телефонів та аксесуарів.' }
+  en: { eyebrow: 'Chicago local tech shop', title: 'Phone repair, wireless plans, phones, accessories, and buyback in Chicago.', text: 'CellzTech is a modern local hub for repairs, Ultra Mobile activations, used phones, accessories, and phone buyback estimates through CellzTech.', book: 'Book a repair', call: 'Call CellzTech', ultra: 'Switch to Ultra Mobile', sell: 'Sell your iPhone', trust: ['High-quality parts', 'Clear local service', 'Warranty-focused repairs'], start: 'Start here', need: 'What do you need today?', note: 'Fast help for common phone problems, upgrades, and wireless questions.', choose: 'Choose a service', servicesTitle: 'Everything customers ask for most, organized in one place.', servicesText: 'Repairs, wireless savings, buyback, phones, and accessories are separated clearly so customers can get to the right page fast.', why: 'Why customers choose CellzTech', whyTitle: 'Built for practical local service, not corporate store confusion.', whyText: 'The website should feel like the shop: clear, helpful, professional, and focused on getting the customer to the right solution.', visit: 'Visit the store', ready: 'Ready when you are', readyTitle: 'Call or stop in for repair help, Ultra Mobile, buyback, phones, and accessories.' },
+  pl: { eyebrow: 'Lokalny serwis technologiczny w Chicago', title: 'Naprawa telefonów, plany komórkowe, telefony, akcesoria i skup w Chicago.', text: 'CellzTech to nowoczesne lokalne miejsce dla napraw, aktywacji Ultra Mobile, telefonów używanych, akcesoriów i natychmiastowych wycen skupu iPhone’ów przez CellzTech.', book: 'Zgłoś naprawę', call: 'Zadzwoń do CellzTech', ultra: 'Przejdź na Ultra Mobile', sell: 'Sprzedaj iPhone’a', trust: ['Dobrej jakości części', 'Jasna lokalna obsługa', 'Naprawy z naciskiem na gwarancję'], start: 'Zacznij tutaj', need: 'Czego dziś potrzebujesz?', note: 'Szybka pomoc przy typowych problemach z telefonem, zmianie urządzenia i pytaniach o usługę komórkową.', choose: 'Wybierz usługę', servicesTitle: 'Najczęstsze potrzeby klientów, uporządkowane w jednym miejscu.', servicesText: 'Naprawy, oszczędności na telefonie, skup, telefony i akcesoria są rozdzielone jasno, aby klient szybko trafił na właściwą stronę.', why: 'Dlaczego klienci wybierają CellzTech', whyTitle: 'Stworzone dla praktycznej lokalnej obsługi, nie dla zamieszania jak w korporacyjnym salonie.', whyText: 'Strona powinna działać tak jak sklep: jasno, pomocnie, profesjonalnie i z naciskiem na znalezienie właściwego rozwiązania.', visit: 'Odwiedź sklep', ready: 'Jesteśmy gotowi, kiedy Ty jesteś', readyTitle: 'Zadzwoń lub wpadnij po pomoc z naprawą, Ultra Mobile, skupem, telefonami i akcesoriami.' },
+  es: { eyebrow: 'Tienda local de tecnología en Chicago', title: 'Reparación de teléfonos, planes móviles, teléfonos, accesorios y recompra en Chicago.', text: 'CellzTech es un centro local moderno para reparaciones, activaciones de Ultra Mobile, teléfonos usados, accesorios y cotizaciones instantáneas para iPhone mediante CellzTech.', book: 'Solicitar reparación', call: 'Llamar a CellzTech', ultra: 'Cambiar a Ultra Mobile', sell: 'Vender tu iPhone', trust: ['Piezas de calidad', 'Servicio local claro', 'Reparaciones enfocadas en garantía'], start: 'Empieza aquí', need: '¿Qué necesitas hoy?', note: 'Ayuda rápida para problemas comunes de teléfonos, cambios de equipo y preguntas sobre servicio móvil.', choose: 'Elige un servicio', servicesTitle: 'Lo que más piden los clientes, organizado en un solo lugar.', servicesText: 'Reparaciones, ahorro móvil, recompra, teléfonos y accesorios están separados claramente para llegar rápido a la página correcta.', why: 'Por qué los clientes eligen CellzTech', whyTitle: 'Creado para un servicio local práctico, no para la confusión de una tienda corporativa.', whyText: 'El sitio debe sentirse como la tienda: claro, útil, profesional y enfocado en llevar al cliente a la solución correcta.', visit: 'Visitar la tienda', ready: 'Listos cuando tú lo estés', readyTitle: 'Llama o visítanos para reparaciones, Ultra Mobile, recompra, teléfonos y accesorios.' },
+  uk: { eyebrow: 'Місцева технічна майстерня в Чикаго', title: 'Ремонт телефонів, мобільні плани, телефони, аксесуари та викуп у Чикаго.', text: 'CellzTech — сучасний місцевий центр для ремонту, активацій Ultra Mobile, вживаних телефонів, аксесуарів і миттєвих оцінок iPhone через CellzTech.', book: 'Заявка на ремонт', call: 'Зателефонувати до CellzTech', ultra: 'Перейти на Ultra Mobile', sell: 'Продати iPhone', trust: ['Якісні деталі', 'Зрозумілий місцевий сервіс', 'Ремонт із увагою до гарантії'], start: 'Почніть тут', need: 'Що вам потрібно сьогодні?', note: 'Швидка допомога з типовими проблемами телефонів, оновленням пристрою та питаннями мобільного зв’язку.', choose: 'Виберіть послугу', servicesTitle: 'Найпоширеніші запити клієнтів, зібрані в одному місці.', servicesText: 'Ремонт, економія на мобільному зв’язку, викуп, телефони та аксесуари розділені чітко, щоб клієнт швидко знайшов потрібну сторінку.', why: 'Чому клієнти обирають CellzTech', whyTitle: 'Створено для практичного місцевого сервісу, а не для плутанини корпоративного магазину.', whyText: 'Сайт має відчуватися як магазин: зрозуміло, корисно, професійно та з фокусом на правильне рішення.', visit: 'Відвідати магазин', ready: 'Ми готові, коли готові ви', readyTitle: 'Зателефонуйте або завітайте щодо ремонту, Ultra Mobile, викупу, телефонів та аксесуарів.' }
 };
 
 
@@ -301,7 +302,7 @@ const localizedServiceCards: Record<LanguageKey, typeof serviceCards> = {
     { key: 'repairs', icon: Wrench, title: 'Naprawy', text: 'iPhone, Samsung, iPad, Motorola, Google Pixel, ekrany, baterie, porty ładowania, aparaty, tylne szybki i odzyskiwanie danych.', cta: 'Napraw moje urządzenie' },
     { key: 'ultra', icon: Wifi, title: 'Ultra Mobile', text: 'Przestań przepłacać za telefon. Pomagamy zmienić operatora, zachować numer, sprawdzić kompatybilność i wybrać plan.', cta: 'Zmień i oszczędzaj' },
     { key: 'xfinity', icon: Wifi, title: 'Xfinity Prepaid', text: 'Internet domowy prepaid 200 Mbps za $45/mies. z darmowym modemem dostępnym w sklepie.', cta: 'Zobacz internet' },
-    { key: 'buyback', icon: DollarSign, title: 'Skup', text: 'Masz iPhone’a, który leży w szufladzie? Sprawdź natychmiastową wycenę przez Apex Tech Exchange.', cta: 'Sprawdź wycenę' },
+    { key: 'buyback', icon: DollarSign, title: 'Skup', text: 'Masz iPhone’a, który leży w szufladzie? Sprawdź natychmiastową wycenę przez CellzTech.', cta: 'Sprawdź wycenę' },
     { key: 'phones', icon: Smartphone, title: 'Telefony', text: 'Używane i odblokowane telefony dostępne w sklepie z pomocą przy konfiguracji i praktyczną informacją o gwarancji.', cta: 'Zobacz telefony' },
     { key: 'accessories', icon: ShoppingBag, title: 'Akcesoria', text: 'Ładowarki, kable, etui, szkła ochronne i codzienne akcesoria do telefonu dostępne lokalnie.', cta: 'Zobacz akcesoria' }
   ],
@@ -309,7 +310,7 @@ const localizedServiceCards: Record<LanguageKey, typeof serviceCards> = {
     { key: 'repairs', icon: Wrench, title: 'Reparaciones', text: 'iPhone, Samsung, iPad, Motorola, Google Pixel, pantallas, baterías, puertos de carga, cámaras, cristal trasero y recuperación de datos.', cta: 'Reparar mi dispositivo' },
     { key: 'ultra', icon: Wifi, title: 'Ultra Mobile', text: 'Deja de pagar de más. Te ayudamos a cambiarte, conservar tu número, revisar compatibilidad y elegir un plan.', cta: 'Cambiar y ahorrar' },
     { key: 'xfinity', icon: Wifi, title: 'Xfinity Prepaid', text: 'Internet prepago residencial de 200 Mbps por $45/mes con módem gratis en tienda.', cta: 'Ver internet' },
-    { key: 'buyback', icon: DollarSign, title: 'Recompra', text: '¿Tienes un iPhone guardado en un cajón? Obtén una cotización instantánea con Apex Tech Exchange.', cta: 'Obtener cotización' },
+    { key: 'buyback', icon: DollarSign, title: 'Recompra', text: '¿Tienes un iPhone guardado en un cajón? Obtén una cotización instantánea con CellzTech.', cta: 'Obtener cotización' },
     { key: 'phones', icon: Smartphone, title: 'Teléfonos', text: 'Teléfonos usados y desbloqueados disponibles en tienda con ayuda local de configuración y garantía práctica.', cta: 'Ver teléfonos' },
     { key: 'accessories', icon: ShoppingBag, title: 'Accesorios', text: 'Cargadores, cables, fundas, protectores de pantalla y accesorios diarios disponibles localmente.', cta: 'Ver accesorios' }
   ],
@@ -317,7 +318,7 @@ const localizedServiceCards: Record<LanguageKey, typeof serviceCards> = {
     { key: 'repairs', icon: Wrench, title: 'Ремонт', text: 'iPhone, Samsung, iPad, Motorola, Google Pixel, екрани, батареї, порти заряджання, камери, заднє скло та відновлення даних.', cta: 'Відремонтувати пристрій' },
     { key: 'ultra', icon: Wifi, title: 'Ultra Mobile', text: 'Не переплачуйте за зв’язок. Ми допоможемо перейти, зберегти номер, перевірити сумісність і вибрати план.', cta: 'Перейти й заощадити' },
     { key: 'xfinity', icon: Wifi, title: 'Xfinity Prepaid', text: 'Домашній prepaid-інтернет 200 Mbps за $45/міс. із безкоштовним модемом у магазині.', cta: 'Переглянути інтернет' },
-    { key: 'buyback', icon: DollarSign, title: 'Викуп', text: 'Маєте iPhone, який лежить без діла? Отримайте миттєву оцінку через Apex Tech Exchange.', cta: 'Отримати оцінку' },
+    { key: 'buyback', icon: DollarSign, title: 'Викуп', text: 'Маєте iPhone, який лежить без діла? Отримайте миттєву оцінку через CellzTech.', cta: 'Отримати оцінку' },
     { key: 'phones', icon: Smartphone, title: 'Телефони', text: 'Вживані й розблоковані телефони в магазині з місцевою допомогою в налаштуванні та гарантії.', cta: 'Переглянути телефони' },
     { key: 'accessories', icon: ShoppingBag, title: 'Аксесуари', text: 'Зарядні пристрої, кабелі, чохли, захисне скло та щоденні аксесуари доступні локально.', cta: 'Переглянути аксесуари' }
   ]
@@ -1381,6 +1382,7 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
     return <HomePage lang={lang} />;
   }
 
+  if (page === 'buyback') return <BuybackPage lang={lang} />;
   if (page === 'repairs') return <RepairsPage lang={lang} />;
   if (page === 'book') return <BookRepairPage lang={lang} />;
   if (page === 'admin') return import.meta.env.CT_PREVIEW ? null : <AdminDashboard />;
@@ -1397,11 +1399,7 @@ function PageDetail({ page, lang }: { page: PageKey; lang: LanguageKey }) {
             <h1>{data.title}</h1>
             <p>{data.text}</p>
             <div className="pageActions">
-              {data.external ? (
-                <a className="primaryBtn" href={data.external} target="_blank" rel="noreferrer">{data.cta} <ArrowRight size={18} /></a>
-              ) : (
-                <a className="primaryBtn" href="tel:7734137489">{data.cta || shellCopy[lang].call} <ArrowRight size={18} /></a>
-              )}
+              <a className="primaryBtn" href="tel:7734137489">{data.cta || shellCopy[lang].call} <ArrowRight size={18} /></a>
               <button className="secondaryBtn" onClick={() => goTo('contact')}>{homeText[lang].visit}</button>
             </div>
           </div>
@@ -3075,7 +3073,6 @@ function Footer({ lang }: { lang: LanguageKey }) {
         <div>
           <h3>{footerText.websites}</h3>
           <a href={localizedPath('/', lang)}>cellztech.com</a>
-          <a href="https://www.apextechexchange.com">apextechexchange.com</a>
           <a href="https://www.serwiskomorkowy.com">serwiskomorkowy.com</a>
         </div>
       </div>
@@ -3144,7 +3141,7 @@ function App() {
       <Header page={page} setPage={setPage} lang={lang} setLang={setLang} />
       <PageDetail page={page} lang={lang} />
       <Footer lang={lang} />
-      {activation && !['home', 'repairs', 'book', 'sim', 'admin'].includes(page) && <RepairCoupon lang={lang} dialogOnly navigatePath={goToPath} />}
+      {activation && !['home', 'repairs', 'book', 'sim', 'admin','buyback'].includes(page) && <RepairCoupon lang={lang} dialogOnly navigatePath={goToPath} />}
     </>
   );
 }
