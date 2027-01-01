@@ -6,3 +6,5 @@ dist/
 .env.*
 !.env.example
 tsconfig.tsbuildinfo
+lib/store-offers*.json
+*-buyback-prices*.json
