@@ -40,3 +40,19 @@ test('January renewal closes on February 1 in Chicago', async t => {
   assert.equal((await invoke({request:'ultra-renewal'})).statusCode, 410);
   assert.equal(calls.length, 0);
 });
+
+test('January inquiry saves only the selected plan and verified price, and stops on February 1',async t=>{
+  let clock=Date.parse('2027-01-01T06:00:00Z');
+  t.mock.method(Date,'now',()=>clock);
+  const input={request:'ultra-promo',promoId:'jan27-annual',choiceId:'unlimited',language:'pl',selectedBilled:'$1'};
+  assert.equal((await invoke(input)).statusCode,200);
+  const saved=calls[0].body;
+  assert.match(saved.plan_interest,/Ultra Unlimited/);
+  assert.match(saved.raw_payload.selectedBilled,/^\$204 /);
+  assert.equal(saved.raw_payload.selectedDurationKey,'12');
+  const count=calls.length;
+  assert.equal((await invoke({...input,choiceId:'12m'})).statusCode,410);
+  clock=Date.parse('2027-02-01T06:00:00Z');
+  assert.equal((await invoke(input)).statusCode,410);
+  assert.equal(calls.length,count);
+});

@@ -3,7 +3,7 @@ import { localizedPath } from './site-language';
 export { HomePage } from './Storefront';
 import { shop } from './shop-copy';
 import { useCampaign } from './useCampaign';
-import { UltraPromotions, spotlight } from './UltraSpotlight';
+import { UltraPromotions, spotlight, promoDeadline } from './UltraSpotlight';
 import React, { useState } from 'react';
 import { AutumnLeaf } from './SeasonDetails';
 import { ArrowDown, SmartphoneNfc, ArrowRight, BatteryCharging, CheckCircle2, ChevronDown, Globe2, MapPin, Phone, ShieldCheck, Smartphone, Users, Wifi, Wrench, Camera, Plug, MessageCircle, ShoppingBag } from 'lucide-react';
@@ -55,6 +55,7 @@ export function UltraPage({ lang }: { lang: SiteLanguage }) {
     return ()=>window.cancelAnimationFrame(frame);
   },[]);
   const c=shop[lang];
+  const featured=offers[0];
   return <main className="oct-page oct-ultra-page nov-modern" id="main-content" data-ultra-mode={active?'holiday':'standard'}>
     {active ? <><section className="oct-ultra-hero"><div className="oct-container oct-ultra-grid"><div className="nov-ultra-copy"><img className="oct-ultra-logo" src="/october/ultra-logo-white.png" width="140" height="80" alt="Ultra Mobile"/><span className="oct-eyebrow oct-season-label"><AutumnLeaf />{t.ui.season}</span><h1>{t.holiday.title}<span>{t.holiday.accent}</span></h1><p className="oct-lede">{t.holiday.intro}</p><div className="oct-actions"><Cta href="#holiday" lang={lang}>{t.ui.allPlans}</Cta><Cta href="tel:7734137489" lang={lang} secondary event="ultra_call_click">{t.ui.call}</Cta></div><p className="oct-ultra-hero-note">{t.ui.newCustomer} · {t.ui.offerEnds}</p></div><div className="oct-plan-preview"><div className="oct-plan-top"><span>{t.holiday.badge}</span><Wifi size={22}/></div><h2>{t.ui.choose}</h2><div className="oct-plan-chips" role="group" aria-label={t.ui.choose}>{holidayPlans.map((p,i)=><button key={p.id} type="button" className={selected===i?'is-active':''} aria-pressed={selected===i} onClick={()=>setSelected(i)}>{p.name}</button>)}</div><div className="oct-preview-price" aria-live="polite"><strong>{money(plan.monthly)}<small>{t.ui.perMonth}</small></strong><span>{t.ui.equivalent}</span><p><b>{money(plan.total)}</b> {t.ui.upfront} · {periodLabel(12,lang)}</p></div><div className="oct-mini-renewal"><span>{t.ui.standard}</span><b>{money(plan.standard)}</b></div><p className="oct-fine-print">{t.ui.newCustomer}. {t.ui.tax} {t.ui.priceNote}</p>{active?<Cta href={offerHref('holiday',plan.id)} lang={lang}>{t.ui.ask}</Cta>:<p>{t.ui.expired}</p>}</div></div></section>
     <nav className="oct-subnav" aria-label={t.ui.compare}><div className="oct-container">{[['holiday',t.holiday.badge],['monthly','25GB'],['family',t.family.badge],['renewal',t.renewal.badge],['roaming','Go Roam'],['ultra-faq',t.ui.faqLabel]].map(([id,label])=><a key={id} href={`#${id}`}>{label}</a>)}</div></nav>
@@ -63,13 +64,14 @@ export function UltraPage({ lang }: { lang: SiteLanguage }) {
     <section className="oct-section" id="family"><div className="oct-container oct-dual"><div className="oct-family-visual"><div className="oct-family-visual-copy"><span>{t.family.badge}</span><strong>$100<small>{t.ui.perMonth}</small></strong><p>{t.family.totalLabel}</p></div><img src="/october/family-devices.webp" alt={t.family.features[0]} width="461" height="379" loading="lazy"/><small>{t.ui.priceNote}</small></div><div><SectionHeading label={t.family.badge} title={t.family.title} text={t.family.intro}/><div className="oct-family-controls"><label htmlFor="oct-lines">{t.family.lineCount}</label><select id="oct-lines" value={lines} onChange={e=>setLines(Number(e.target.value))}>{[1,2,3,4].map(n=><option key={n} value={n}>{n}</option>)}</select><div aria-live="polite"><strong>{money(familyTotals[lines-1])}<small>{t.ui.perMonth}</small></strong><span>{t.family.priceFor}</span></div></div><div className="oct-line-breakdown">{[49,24,12,15].slice(0,lines).map((n,i)=><div key={i}><span>{t.family.lineLabels[i]}</span><b>{money(n)}</b></div>)}</div><Cta href={offerHref('family', undefined, undefined, lines)} lang={lang}>{t.ui.check}</Cta><p className="oct-fine-print">{t.family.terms}</p></div><div className="oct-dual-full"><Eligibility t={t}><p>{t.family.eligibility}</p></Eligibility></div></div></section>
     </> : <section className="ctUltra"><div className="ctWrap">
       <div><img width="122" height="70" src="/october/ultra-logo-white.png" alt="Ultra Mobile"/>
-      <h1>{c.ultra}</h1><p>{c.ultraBody}</p>
+      {featured && <span className="ctHeroDeadline">{promoDeadline(featured,lang)}</span>}
+      <h1>{featured?.copy[lang].title||c.ultra}</h1><p>{featured?.copy[lang].details||c.ultraBody}</p>
       <div className="ctActions">
-        <a className="ctAction" href={localizedPath('/ultra-sim?offer=help',lang)}>{c.ultraHelp}<ArrowRight size={18}/></a>
-        {offers.length>0?<a className="ctLink" href="#offers">{t.ui.compare}<ArrowDown size={17}/></a>:
-          renewalActive&&<a className="ctLink" href="#renewal">{spotlight[lang].renewal}<ArrowDown size={17}/></a>}
+        {featured ? <a className="ctAction" href="#offers">{t.ui.compare}<ArrowDown size={17}/></a> :
+          <a className="ctAction" href={localizedPath('/ultra-sim?offer=help',lang)}>{c.ultraHelp}<ArrowRight size={18}/></a>}
+        {renewalActive&&<a className="ctLink" href="#renewal">{spotlight[lang].renewal}<ArrowDown size={17}/></a>}
       </div></div>
-      <div className="ctSimPanel"><SmartphoneNfc aria-hidden="true" size={38} strokeWidth={1.45}/><h2>{c.sim}</h2><p>{c.simBody}</p><p>{c.price}</p>
+      <div className="ctSimPanel"><SmartphoneNfc aria-hidden="true" size={38} strokeWidth={1.45}/><h2>{c.sim}</h2><p>{c.simBody}</p>{featured ? <a className="ctLink ctSimHelp" href={localizedPath('/ultra-sim?offer=help',lang)}>{c.ultraHelp}<ArrowRight size={17}/></a> : <p>{c.price}</p>}
       <a className="ctLink" href="tel:7734137489"><Phone size={17}/>773-413-7489</a></div>
     </div></section>}
     <UltraPromotions lang={lang} offers={offers}/>

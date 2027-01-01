@@ -1,14 +1,14 @@
 # Updating CellzTech's Ultra Mobile offers
 
-The 2027 homepage can launch with no new activation offer. The purple banner links to Ultra Mobile plan help, SIM and eSIM options and number transfers. The current seasonal schedule uses Chicago time.
+The homepage highlights the first active offer. When no offers are active, the banner links to Ultra Mobile plan help, SIM and eSIM options and number transfers. All dates use Chicago time.
 
 | Date | What visitors see |
 | --- | --- |
 | Through December 31, 2026 | The existing December activation offers and repair coupon signup remain eligible under their own terms. |
-| January 1–10, 2027 | The homepage shows a New Year greeting and the Ultra Mobile banner. |
-| January 11 onward | The usual Chicago repair headline and Ultra Mobile banner remain. |
+| January 1–10, 2027 | The homepage shows a New Year greeting. The usual Chicago repair headline resumes January 11. |
+| January 1–31, 2027 | The homepage features 50% off eligible annual plans. The Ultra page also lists the separate 25GB and four-line promotions. |
 | Through January 31, 2027 | Eligible 2025 holiday customers can check the separate renewal offer on the Ultra Mobile page. |
-| February 1 onward | The renewal table closes. General Ultra Mobile help stays available. |
+| February 1 onward | The January offers and renewal table close. General Ultra Mobile help stays available. |
 
 These changes run in the new build after it has been deployed to production. Opening a draft pull request does not replace the live site. Older offer links fall back to a plan inquiry.
 
@@ -42,4 +42,6 @@ The following placeholder illustrates the fields. Replace every placeholder befo
 }
 ```
 
-The website creates inquiries only. Staff confirm the customer's eligibility and final price. The server checks the offer ID and date again at submission, then uses the approved copy for the plan name and summary. If the offer requires an interactive calculator or different signup fields, review those separately.
+An optional `choices` object can group plans by monthly data (`by: "data"`) or prepayment period (`by: "term"`). Set `default` to a row ID and give each entry in `rows` an `id`, `plan`, `months` and `total` in whole US dollars upfront. The site calculates the monthly equivalent. Review campaign-specific wording and the family line selector separately before reusing them.
+
+The website creates inquiries only. Staff confirm eligibility and the final price. The server checks the offer ID, date and any selected row again at submission and records the scheduled price. The January family offer counts new lines separately from the four-line monthly total.

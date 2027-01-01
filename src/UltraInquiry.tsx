@@ -26,6 +26,9 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
   const available=offers.filter(o=>promoKey(o)!==rejected);
   const promo=available.find(o=>promoKey(o)===requested);
   const special=promo?.copy[lang];
+  const choices=promo?.choices;
+  const [choiceId,setChoiceId]=useState(initial.get('choice')||'');
+  const chosen=choices?.rows.find(row=>row.id===choiceId) || choices?.rows.find(row=>row.id===choices.default);
   const unavailable=requested.startsWith('promo-') && !promo;
   const expiredLink = unavailable || (!activation && ['holiday','25gb','family'].includes(requested)) || (!renewal && requested==='renewal');
   const kind = promo ? requested : expiredLink || !['holiday','25gb','family','renewal','roaming','switch'].includes(requested) ? 'help' : requested;
@@ -38,7 +41,7 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
   const sending = useRef(false);
   const [form, setForm] = useState({ requestType: 'pickup', simQuantity: String(Math.min(5, Math.max(1, Math.trunc(Number(initial.get('lines')) || 1)))), needsActivationHelp: true, name: '', phone: '', email: '', shippingAddress: '', shippingCity: '', shippingState: '', shippingZip: '', notes: '' });
   const update = (key: keyof typeof form, value: string | boolean) => setForm(f => ({ ...f, [key]: value }));
-  const quantity = kind === 'family' ? Number(familyLines) : Math.max(1, Math.min(5, Number(form.simQuantity) || 1));
+  const quantity = kind === 'family' || promo?.id === 'jan27-family' ? Number(familyLines) : Math.max(1, Math.min(5, Number(form.simQuantity) || 1));
   const oneTotal = kind === 'holiday' ? (holidayPlans.find(p => p.id === planId) || holidayPlans[0]).total : kind === '25gb' ? (monthly25Plans.find(p => p.duration === Number(months)) || monthly25Plans[0]).total : kind === 'family' ? familyTotals[Number(familyLines) - 1] : 0;
   const total = kind === 'family' ? familyTotals[Number(familyLines) - 1] : oneTotal * quantity;
   const expired = ['holiday','25gb','family'].includes(kind) ? Date.now() >= Date.parse(HOLIDAY_END) : kind === 'renewal' ? Date.now() >= Date.parse(RENEWAL_END) : false;
@@ -52,7 +55,7 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
     try {
       const response = await fetch('/api/sim-request', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, campaign:readCampaign(), simQuantity: String(quantity), planInterest: plan, selectedDuration: selection?.duration || '', selectedDurationKey: selection?.durationKey || '1', selectedPrice: selection?.price || '', selectedBilled: total ? `${money(total)} ${t.ui.tax}` : '', language: lang, request: promo ? 'ultra-promo' : selection?.request || 'ultra-general', promoId:promo?.id, notes })
+        body: JSON.stringify({ ...form, campaign:readCampaign(), simQuantity: String(quantity), planInterest: plan, selectedDuration: selection?.duration || '', selectedDurationKey: selection?.durationKey || '1', selectedPrice: selection?.price || '', selectedBilled: total ? `${money(total)} ${t.ui.tax}` : '', language: lang, request: promo ? 'ultra-promo' : selection?.request || 'ultra-general', promoId:promo?.id, choiceId:chosen?.id, notes })
       });
       const result = await response.json().catch(() => ({}));
       if (promo && response.status===410) {
@@ -70,13 +73,31 @@ export function UltraInquiry({ lang }: { lang: SiteLanguage }) {
     {oldRequest.includes('august') && oldRequest !== 'august-family-plan' && <p className="oct-notice">{x.legacy}</p>}
     <form className="oct-inquiry-grid" onSubmit={submit}>
       <section className="oct-inquiry-options" aria-labelledby="oct-request-title"><h2 id="oct-request-title">{x.current}</h2>
-        <label>{x.promo}<select value={kind} onChange={e => setKind(e.target.value)}>{offerOptions.map(o => <option key={o.id} value={o.id}>{o.title}</option>)}</select></label>
+        <label>{x.promo}<select value={kind} onChange={e => {setKind(e.target.value);setChoiceId('');}}>{offerOptions.map(o => <option key={o.id} value={o.id}>{o.title}</option>)}</select></label>
+        {choices&&chosen&&<label>{choices.by==='data'?t.ui.plan:t.monthly.duration}
+          <select value={chosen.id} onChange={e=>setChoiceId(e.target.value)}>
+            {choices.rows.map(row=><option key={row.id} value={row.id}>
+              {row.plan} · {periodLabel(row.months,lang)} — {money(row.total)}
+            </option>)}
+          </select>
+        </label>}
+        {promo?.id==='jan27-family' && <label>{spotlight[lang].newLines}
+          <select value={familyLines} onChange={e=>setFamilyLines(e.target.value)}>
+            {[1,2,3,4].map(n=><option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>}
         {kind === 'holiday' && <label>{t.ui.plan}<select value={planId} onChange={e => setPlanId(e.target.value)}>{holidayPlans.map(p => <option key={p.id} value={p.id}>{p.name} — {money(p.total)} / {periodLabel(12,lang)}</option>)}</select></label>}
         {kind === '25gb' && <label>{t.monthly.duration}<select value={months} onChange={e => setMonths(e.target.value)}>{monthly25Plans.map(p => <option key={p.duration} value={p.duration}>{periodLabel(p.duration,lang)} — {money(p.total)}</option>)}</select></label>}
         {kind === 'family' && <label>{x.cards}<select value={familyLines} onChange={e => setFamilyLines(e.target.value)}>{[1,2,3,4].map(n => <option key={n} value={n}>{n} - {money(familyTotals[n-1])}{t.ui.perMonth}</option>)}</select></label>}
         {kind !== 'family' && oneTotal > 0 && <label>{x.cards}<select value={form.simQuantity} onChange={e => update('simQuantity',e.target.value)}>{[1,2,3,4,5].map(n => <option key={n}>{n}</option>)}</select></label>}
         {special && promo && <div className="oct-selected-offer">
-          <strong>{special.title}</strong><p>{special.details}</p>
+          {chosen ? <>
+            <strong>Ultra {chosen.plan} · {periodLabel(chosen.months,lang)}</strong>
+            <p>{t.ui.newCustomer} · {choices?.by==='data'?t.ui.total:t.monthly.badge}</p>
+            <b>{money(chosen.total)}</b><small>{t.ui.upfront} · {t.ui.tax}</small>
+            <p>{money(chosen.total/chosen.months)}{t.ui.perMonth} ({t.ui.equivalent})</p>
+            <p>{choices?.by==='data'?t.holiday.after:t.monthly.intro}</p>
+          </> : <><strong>{special.title}</strong><p>{special.details}</p></>}
           <small>{promoDeadline(promo,lang)}</small><p>{special.terms}</p>
         </div>}
         {selection && <div className="oct-selected-offer"><strong>{selection.plan}</strong><p>{selection.duration} {selection.price}</p>{total > 0 && <><small>{x.total}</small><b>{money(total)}</b><small>{kind === 'family' ? t.family.priceFor : t.ui.upfront} · {t.ui.tax}</small></>}<p>{selection.notes}</p></div>}
