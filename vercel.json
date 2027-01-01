@@ -2,6 +2,7 @@
   "installCommand": "npm ci --registry=https://registry.npmjs.org/ --no-audit --no-fund --prefer-online",
   "buildCommand": "npm test && npm run build",
   "functions": {
+    "api/sim-request.js": { "includeFiles": "shared/*.json" },
     "api/promo.js": {
       "includeFiles": "shared/*.json"
     }

@@ -8,10 +8,15 @@ import { HomePage, UltraPage } from './src/SitePages';
 import { StaticHeader, StaticFooter } from './src/StaticShell';
 import { publicSeoPages, schemaFor, SITE_ORIGIN } from './src/site-seo';
 
+import { validatePromos } from './shared/ultra-schedule';
+import promos from './shared/ultra-promos.json';
+
+validatePromos(promos);
 const escapeHtml = (s:string) => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 // Pre-render the two redesigned pages using the SAME React components/copy.
 // No extra service, browser executable, API credentials, or dependency is needed.
 export default defineConfig({
+  define: { 'import.meta.env.CT_PREVIEW': JSON.stringify(process.env.VERCEL_ENV === 'preview') },
   plugins: [react(), {
     name: 'cellztech-public-prerender',
     apply: 'build',
