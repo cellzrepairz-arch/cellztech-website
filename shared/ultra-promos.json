@@ -1,3 +1,151 @@
 {
-  "offers": []
+  "offers": [
+    {
+      "id": "jan27-annual",
+      "startsOn": "2027-01-01",
+      "endsOn": "2027-01-31",
+      "copy": {
+        "en": {
+          "title": "50% off select 12-month plans",
+          "details": "New customers get Ultra Unlimited for $204 upfront, equivalent to $17/month for the first 12 months only. Taxes and fees extra. Standard rates apply at renewal.",
+          "terms": "Activate and pay by January 31. Neither your number nor your phone can have been active with Ultra in the past 90 days. Keep your account active. The 25GB promotion is separate. Offers cannot be combined. On Unlimited and Unlimited+, speeds may slow after 35GB in a month when the network is busy."
+        },
+        "pl": {
+          "title": "50% zniżki na wybrane plany na 12 miesięcy",
+          "details": "Nowi klienci płacą za Ultra Unlimited $204 z góry, czyli równowartość $17 miesięcznie tylko przez pierwsze 12 miesięcy. Podatki i opłaty dodatkowo. Przy odnowieniu obowiązują standardowe ceny.",
+          "terms": "Aktywuj i opłać plan do 31 stycznia. Ani numer, ani telefon nie mogły być aktywne w Ultra w ciągu ostatnich 90 dni. Konto musi pozostać aktywne. Promocja 25GB jest osobną ofertą. Promocji nie można łączyć. W planach Unlimited i Unlimited+ po wykorzystaniu 35GB w miesiącu internet może zwolnić przy dużym obciążeniu sieci."
+        },
+        "es": {
+          "title": "50% de descuento en planes selectos de 12 meses",
+          "details": "Los clientes nuevos pagan $204 por adelantado por Ultra Unlimited, el equivalente a $17 al mes solo durante los primeros 12 meses. Impuestos y cargos aparte. Al renovar se aplica la tarifa regular.",
+          "terms": "Activa y paga el plan a más tardar el 31 de enero. Ni tu número ni tu teléfono pueden haber estado activos en Ultra en los últimos 90 días. Mantén tu cuenta activa. La promoción de 25GB es independiente. No se pueden combinar ofertas. En Unlimited y Unlimited+, la velocidad puede bajar después de usar 35GB en un mes si la red está congestionada."
+        },
+        "uk": {
+          "title": "Знижка 50% на окремі тарифи на 12 місяців",
+          "details": "Нові клієнти сплачують $204 наперед за Ultra Unlimited. Це еквівалент $17 на місяць лише протягом перших 12 місяців. Податки та збори оплачуються окремо. При поновленні діє стандартна ціна.",
+          "terms": "Активуйте й оплатіть тариф до 31 січня включно. Протягом останніх 90 днів ані номер, ані телефон не мали бути активними в Ultra. Рахунок має залишатися активним. Пропозиція на 25GB діє окремо. Акції не сумуються. На тарифах Unlimited та Unlimited+ після використання 35GB за місяць швидкість може знижуватися під час перевантаження мережі."
+        }
+      },
+      "choices": {
+        "by": "data",
+        "default": "unlimited",
+        "rows": [
+          {
+            "id": "8gb",
+            "plan": "8GB",
+            "months": 12,
+            "total": 102
+          },
+          {
+            "id": "12gb",
+            "plan": "12GB",
+            "months": 12,
+            "total": 120
+          },
+          {
+            "id": "24gb",
+            "plan": "24GB",
+            "months": 12,
+            "total": 162
+          },
+          {
+            "id": "unlimited",
+            "plan": "Unlimited",
+            "months": 12,
+            "total": 204
+          },
+          {
+            "id": "unlimited-plus",
+            "plan": "Unlimited+",
+            "months": 12,
+            "total": 246
+          }
+        ]
+      }
+    },
+    {
+      "id": "jan27-25gb",
+      "startsOn": "2027-01-01",
+      "endsOn": "2027-01-31",
+      "copy": {
+        "en": {
+          "title": "25GB for $29 on the monthly plan",
+          "details": "New customers can keep their price by staying active on the same 25GB plan. Choose how many months to prepay when you sign up. Taxes and fees extra.",
+          "terms": "Activate and pay by January 31. Your phone and number must have been off Ultra for the past 90 days. Renew on time and keep the same term. Switching or pausing plans or disconnecting ends the promotional rate. This offer cannot be combined with the 50% discount or other promotions."
+        },
+        "pl": {
+          "title": "25GB za $29 w planie miesięcznym",
+          "details": "Nowi klienci zachowują cenę, dopóki korzystają z tego samego aktywnego planu 25GB. Przy aktywacji wybierz, za ile miesięcy zapłacisz z góry. Podatki i opłaty dodatkowo.",
+          "terms": "Aktywuj i opłać plan do 31 stycznia. Numer i telefon nie mogły być aktywne w Ultra przez ostatnie 90 dni. Odnawiaj plan na czas na ten sam okres. Zmiana lub wstrzymanie planu albo rezygnacja z usługi kończą promocję. Oferty nie można łączyć ze zniżką 50% ani z innymi promocjami."
+        },
+        "es": {
+          "title": "25GB por $29 en el plan mensual",
+          "details": "Los clientes nuevos conservan el precio mientras mantengan activo el mismo plan de 25GB. Elige cuántos meses pagar por adelantado al activar el servicio. Impuestos y cargos aparte.",
+          "terms": "Activa y paga a más tardar el 31 de enero. Ni el teléfono ni el número pueden haber estado activos en Ultra en los últimos 90 días. Renueva a tiempo por el mismo plazo. Si cambias o pausas el plan o cancelas el servicio, pierdes el precio promocional. No se combina con el descuento del 50% ni con otras ofertas."
+        },
+        "uk": {
+          "title": "25GB за $29 на місячному тарифі",
+          "details": "Нові клієнти зберігають ціну, поки користуються тим самим активним тарифом 25GB. Під час активації виберіть, за скільки місяців заплатити наперед. Податки та збори окремо.",
+          "terms": "Активуйте й оплатіть тариф до 31 січня включно. Номер і телефон не мали бути активними в Ultra протягом останніх 90 днів. Вчасно поновлюйте тариф на той самий строк. Зміна або призупинення тарифу чи відключення послуги скасовує знижку. Не поєднується зі знижкою 50% чи іншими акціями."
+        }
+      },
+      "choices": {
+        "by": "term",
+        "default": "1m",
+        "rows": [
+          {
+            "id": "1m",
+            "plan": "25GB",
+            "months": 1,
+            "total": 29
+          },
+          {
+            "id": "3m",
+            "plan": "25GB",
+            "months": 3,
+            "total": 78
+          },
+          {
+            "id": "6m",
+            "plan": "25GB",
+            "months": 6,
+            "total": 138
+          },
+          {
+            "id": "12m",
+            "plan": "25GB",
+            "months": 12,
+            "total": 240
+          }
+        ]
+      }
+    },
+    {
+      "id": "jan27-family",
+      "startsOn": "2027-01-01",
+      "endsOn": "2027-01-31",
+      "copy": {
+        "en": {
+          "title": "4 Unlimited lines for $100 a month",
+          "details": "Pay $100 upfront per month for all four lines, plus taxes and fees. New and existing customers qualify by activating a new fourth line on Ultra’s 1-month Unlimited Add-A-Line plan. Eligible tablets count too.",
+          "terms": "Add the new fourth line by January 31. The monthly charges are $49, $24, $12 and $15. Keep all four lines active on the qualifying plan to keep the rate. Adding a fifth line to an existing four-line account does not qualify. Speeds may slow after 35GB per line in a month when the network is busy."
+        },
+        "pl": {
+          "title": "4 linie Unlimited za $100 miesięcznie",
+          "details": "Za wszystkie cztery linie płacisz z góry $100 miesięcznie plus podatki i opłaty. Oferta dla nowych i obecnych klientów, którzy aktywują nową czwartą linię w miesięcznym planie Unlimited Add-A-Line. Można też dodać zgodny tablet.",
+          "terms": "Dodaj nową czwartą linię do 31 stycznia. Kolejne linie kosztują $49, $24, $12 i $15 miesięcznie. Cena obowiązuje, dopóki wszystkie cztery linie są aktywne w tym planie. Dodanie piątej linii do czterech już aktywnych nie uprawnia do zniżki. Po wykorzystaniu 35GB miesięcznie na danej linii internet może zwolnić przy dużym obciążeniu sieci."
+        },
+        "es": {
+          "title": "4 líneas Unlimited por $100 al mes",
+          "details": "Paga $100 al mes por adelantado por las cuatro líneas, más impuestos y cargos. Para clientes nuevos y actuales que activen una nueva cuarta línea en el plan Unlimited Add-A-Line de un mes. Puedes incluir tabletas compatibles.",
+          "terms": "Agrega la nueva cuarta línea a más tardar el 31 de enero. Las líneas cuestan $49, $24, $12 y $15 al mes. Mantén activas las cuatro líneas en el plan elegible para conservar el precio. Agregar una quinta línea a una cuenta que ya tiene cuatro no califica. Después de usar 35GB por línea al mes, la velocidad puede bajar si la red está congestionada."
+        },
+        "uk": {
+          "title": "4 лінії Unlimited за $100 на місяць",
+          "details": "Передоплата за всі чотири лінії становить $100 на місяць плюс податки та збори. Для нових і чинних клієнтів, які активують нову четверту лінію на місячному тарифі Unlimited Add-A-Line. Можна додати сумісні планшети.",
+          "terms": "Додайте нову четверту лінію до 31 січня включно. Щомісячна ціна кожної лінії становить $49, $24, $12 і $15 відповідно. Щоб зберегти ціну, усі чотири лінії мають залишатися активними на цьому тарифі. Додавання п’ятої лінії до чотирьох наявних права на знижку не дає. Після використання 35GB за місяць на одній лінії швидкість може знижуватися під час перевантаження мережі."
+        }
+      }
+    }
+  ]
 }

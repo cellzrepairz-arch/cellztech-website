@@ -173,3 +173,60 @@ html:not(:lang(en)) .ctLead h1{font-size:clamp(45px,4.4vw,68px)}
   .ctGreeting i{flex-shrink:0}
   .ctUltra .ctActions{gap:8px 16px}
 }
+
+/* Scheduled Ultra plans use the same options as the SIM request form. */
+.ctHeroDeadline{color:#eedfff;font-size:15px;display:inline-block;vertical-align:middle;margin:0 0 0 20px}
+.ctUltra .ctWrap>div:first-child img{vertical-align:middle}
+.ctSimPanel .ctLink.ctSimHelp{display:flex;justify-content:flex-start;width:fit-content;color:#cceaff;font-size:16px;margin-bottom:8px}
+.ctPromotions article>div{width:100%;min-width:0}
+.ctPromotions .ctOfferMore{margin-top:auto;padding-top:18px}
+.ctOfferMore details{margin-bottom:20px}
+.ctOfferMore summary{color:#512281;cursor:pointer;font-size:15px;font-weight:650;line-height:1.45;min-height:30px}
+.ctOfferMore small{display:block;margin:8px 0 0}
+.ctPromotions .ctAction{max-width:100%}
+.ctOfferMore svg{flex-shrink:0}
+.ctRates{padding:0;border:none;width:100%;margin:10px 0;min-width:0}
+.ctRates legend{font:700 16px/1.3 Inter,Arial,sans-serif;color:#241341;padding:0;margin-bottom:10px}
+.ctRates label,.ctRateHead{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,.9fr) minmax(0,1fr);align-items:center;gap:6px;text-align:right;padding:11px 14px}
+.ctRateHead{font-size:13px;color:#605174;line-height:1.35;align-items:end;padding-block:4px 6px}
+.ctRateHead span:first-child{text-align:left}
+.ctRates label{font:550 15px/1.4 Inter,Arial,sans-serif;letter-spacing:-.02em;border:1px solid #e5e0ee;background:#fff;color:#251536;min-height:50px;border-radius:11px;margin-top:5px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ctRates label:hover{border-color:#9160bd}
+.ctRates label:focus-within{outline:3px solid #0075bf;outline-offset:1px}
+.ctRates label.isPicked{background:#502088;color:#fff;border-color:#502088}
+.ctRates label span:first-child{display:flex;align-items:center;gap:9px;text-align:left}
+.ctRates input{accent-color:#542981;position:static;width:16px;height:16px;flex-shrink:0;margin:0;padding:0;cursor:pointer}
+.ctRates .isPicked input{accent-color:white}
+.ctRates label b{font-size:18px;line-height:1.2;letter-spacing:-.01em}
+.ctLineCharges{padding:6px 18px;border:1px solid #e2d8f6;background:white;border-radius:15px;width:100%;margin:16px 0 10px;line-height:1.4}
+.ctLineCharges div{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:54px;padding-block:10px;border-bottom:1px solid #edeaf5;color:#251536;font-size:15px}
+.ctLineCharges div:last-child{border:none;color:#612a92;font-weight:700}
+.ctLineCharges dd{margin:0;font-weight:700;white-space:nowrap}
+@media(min-width:960px){
+  .ctPromotions .ctWrap>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctPromotions .ctYearOffer{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);grid-template-rows:auto 1fr;gap:0 clamp(28px,5vw,74px);align-items:start}
+  .ctYearOffer .ctRates{grid-column:2;grid-row:1/3;margin:0}
+  .ctYearOffer .ctOfferMore{grid-column:1;margin-top:0}
+  .ctYearOffer h3{font-size:clamp(30px,3vw,42px)}
+}
+@media(max-width:959px){
+  .ctPromotions .ctWrap>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .ctHeroDeadline{display:block;margin:6px 0 0}
+  .ctPromotions article{padding:20px 16px}
+  .ctPromotions p{font-size:16px}
+  .ctRates label,.ctRateHead{gap:4px;padding-inline:8px;grid-template-columns:minmax(0,1.21fr) minmax(0,.7fr) minmax(0,1.07fr)}
+  .ctRateHead{font-size:12px}
+  .ctRates label{font-size:14px}
+  .ctRates label span:first-child{gap:5px}
+  .ctRates label b{font-size:16px}
+  .ctRates input{width:14px;height:14px}
+  .ctPromotions .ctAction{font-size:14px;padding:13px 15px}
+}
+@media(max-width:389px){
+  .ctRates label,.ctRateHead{font-size:12px;padding-inline:4px}
+  .ctRates label b{font-size:14px}
+  .ctRates label span:first-child{gap:3px}
+  .ctRates input{width:12px;height:12px}
+}

@@ -54,3 +54,64 @@ test('inquiries use the current public offer in the chosen language and ignore s
   const regular={request:'ultra-general'};
   assert.equal(resolvePromo(config,regular,date),regular);
 });
+
+const jan=data('shared/ultra-promos.json');
+const date=Date.parse('2027-01-07T19:00:00Z');
+test('January activation offers open and close in Chicago independently of renewals and repair coupons',()=>{
+  const names=iso=>activePromos(jan,Date.parse(iso)).map(o=>o.id).filter(id=>id.startsWith('jan27-'));
+  const live=['jan27-annual','jan27-25gb','jan27-family'];
+  assert.deepEqual(names('2027-01-01T05:59:59.999Z'),[]);
+  assert.deepEqual(names('2027-01-01T06:00:00.000Z'),live);
+  assert.deepEqual(names('2027-02-01T05:59:59.999Z'),live);
+  assert.deepEqual(names('2027-02-01T06:00:00.000Z'),[]);
+  const campaign=data('shared/campaign.json');
+  assert.equal(Date.parse(campaign.repairCoupon.signupEnd),Date.parse('2027-01-01T06:00:00Z'));
+  assert.equal(Date.parse(campaign.ultraActivationEnd),Date.parse('2027-01-01T06:00:00Z'));
+});
+test('all January plan prices are server-selected in each language',()=>{
+  const [year,data25,family]=activePromos(jan,date);
+  assert.equal(year.choices.default,'unlimited');
+  assert.deepEqual(year.choices.rows.map(r=>[r.plan,r.total,r.total/r.months]),[
+    ['8GB',102,8.5],['12GB',120,10],['24GB',162,13.5],['Unlimited',204,17],['Unlimited+',246,20.5]
+  ]);
+  assert.deepEqual(data25.choices.rows.map(r=>[r.months,r.total,r.total/r.months]),[
+    [1,29,29],[3,78,26],[6,138,23],[12,240,20]
+  ]);
+  for(const language of ['en','pl','es','uk']){
+    assert.match(year.copy[language].details,/\$204.*\$17/);
+    assert.match(data25.copy[language].details,/25GB/);
+    assert.match(family.copy[language].title,/4.*\$100/);
+    for(const offer of [year,data25])for(const row of offer.choices.rows){
+      const input={language,request:'ultra-promo',promoId:offer.id,choiceId:row.id,
+        selectedPrice:'incorrect',selectedBilled:'incorrect',planInterest:'incorrect',simQuantity:'99'};
+      const result=resolvePromo(jan,input,date);
+      assert.equal(result.selectedBilled,'$'+row.total+' upfront, plus taxes and fees');
+      assert.equal(result.selectedPrice,'$'+(row.total/row.months).toFixed(2)+' / month equivalent');
+      assert.equal(result.selectedDurationKey,String(row.months));
+      assert.equal(result.simQuantity,'1');
+      assert.ok(result.planInterest.includes(row.plan));
+      assert.ok(result.notes.includes(offer.copy[language].terms));
+      assert.equal(resolvePromo(jan,input,Date.parse('2027-02-01T06:00:00Z')),null);
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(jan),/mcusercontent|\.pdf|\bMRC\b|spiff|payout|retailer|commission|bonus|dealer|2026/i);
+});
+test('the four-line price stays fixed whether one or four lines need activation',()=>{
+  const request={request:'ultra-promo',promoId:'jan27-family',selectedBilled:'$400'};
+  for(const simQuantity of ['1','2','3','4']){
+    const result=resolvePromo(jan,{...request,simQuantity},date);
+    assert.equal(result.simQuantity,simQuantity);
+    assert.equal(result.selectedBilled,'$100 total for four lines, plus taxes and fees');
+  }
+  for(const simQuantity of ['0','5','4.5','two']) assert.equal(resolvePromo(jan,{...request,simQuantity},date),null);
+});
+test('unavailable choices, incorrect combinations and invalid prices fail safely',()=>{
+  const base={request:'ultra-promo',promoId:'jan27-annual'};
+  for(const extra of [{},{choiceId:'1m'},{choiceId:'8gb',promoId:'jan27-family'},{choiceId:'8gb',promoId:'jan27-25gb'}])
+    assert.equal(resolvePromo(jan,{...base,...extra},date),null);
+  for(const change of [{id:'12gb'},{total:0},{months:0},{total:1},{plan:'<x>'},{private:1}]){
+    const copy=structuredClone(jan);
+    Object.assign(copy.offers[0].choices.rows[0],change);
+    assert.throws(()=>validatePromos(copy));
+  }
+});
