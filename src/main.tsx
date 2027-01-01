@@ -1,3 +1,4 @@
+import { storeDirections } from './store-map';
 import { RepairCoupon } from './RepairCoupon';
 import { BookRepairPage } from './BookRepairPage';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -1660,7 +1661,7 @@ function RepairsPage({ lang }: { lang: LanguageKey }) {
             <div className="pageActions">
               <button className="primaryBtn" onClick={() => startRequest()}>{rt.heroCta} <ArrowRight size={18} /></button>
               <a className="secondaryBtn" href="tel:7734137489">{rt.call}</a>
-              <a className="secondaryBtn" href="https://maps.google.com/?q=3412+N+Harlem+Ave+STE+A+Chicago+IL+60634" target="_blank" rel="noreferrer">{rt.directions}</a>
+              <a className="secondaryBtn" href={storeDirections} target="_blank" rel="noreferrer">{rt.directions}</a>
             </div>
           </div>
           <div className="repairSummaryCard">
@@ -1791,7 +1792,7 @@ function RepairsPage({ lang }: { lang: LanguageKey }) {
           <div className="ctaButtonsStack">
             <button className="primaryBtn" onClick={() => startRequest()}>{rt.heroCta} <ArrowRight size={18} /></button>
             <a className="secondaryBtn" href="tel:7734137489">{rt.callNow}</a>
-            <a className="secondaryBtn" href="https://maps.google.com/?q=3412+N+Harlem+Ave+STE+A+Chicago+IL+60634" target="_blank" rel="noreferrer">{rt.directions}</a>
+            <a className="secondaryBtn" href={storeDirections} target="_blank" rel="noreferrer">{rt.directions}</a>
           </div>
         </div>
       </section>
@@ -3015,7 +3016,7 @@ function ContactDetails({ lang }: { lang: LanguageKey }) {
         <div className="contactBox">
           <h2>{copy.visit}</h2>
           <p>3412 N Harlem Ave STE A<br />Chicago, IL 60634</p>
-          <a className="primaryBtn compact" href="https://maps.google.com/?q=3412+N+Harlem+Ave+STE+A+Chicago+IL+60634" target="_blank" rel="noreferrer">{copy.directions}</a>
+          <a className="primaryBtn compact" href={storeDirections} target="_blank" rel="noreferrer">{copy.directions}</a>
         </div>
         <div className="contactBox">
           <h2>{copy.call}</h2>
